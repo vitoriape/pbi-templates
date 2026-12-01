@@ -1,0 +1,317 @@
+{
+  "title": "Headcount",
+  "subtitle": "Quadro de pessoal, admissões, desligamentos e turnover",
+  "core": "dp",
+  "coreLabel": "Departamento Pessoal",
+  "database": "headcount",
+  "layout": "lateral",
+  "kicker": "Gestão de pessoas",
+  "theme": {
+    "light": {
+      "bg": "#f3f5f7",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f6f8f9",
+      "border": "#e0e6ea",
+      "rule": "#c5d1d7",
+      "text": "#1c2830",
+      "text2": "#4c5b66",
+      "text3": "#6d7c87",
+      "accent": "#1f7a8c",
+      "accentSoft": "#dff0f3",
+      "track": "#e8eef1"
+    },
+    "dark": {
+      "bg": "#0f1518",
+      "onAccent": "#0f1518",
+      "surface": "#162024",
+      "surface2": "#1b272c",
+      "border": "#28373d",
+      "rule": "#35474e",
+      "text": "#e6eef1",
+      "text2": "#abbcc3",
+      "text3": "#82949b",
+      "accent": "#5cc0d1",
+      "accentSoft": "#173238",
+      "track": "#22323a"
+    },
+    "palette": [
+      "#1f7a8c",
+      "#e07a5f",
+      "#3d5a80",
+      "#81b29a",
+      "#e9b872",
+      "#6d597a",
+      "#98c1d9",
+      "#bc6c25"
+    ],
+    "icon": "<circle cx='9' cy='8' r='3.2'/><path d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6'/><circle cx='17' cy='9' r='2.4'/><path d='M15.5 14.2c3 .2 5.5 2.6 5.5 5.8'/>",
+    "chrome": {
+      "banner": "#1f7a8c",
+      "band": "#16424c",
+      "onChrome": "#ffffff",
+      "sidebar": "#16424c"
+    }
+  },
+  "latest_sql": "SELECT (SELECT MAX(fim) FROM meses)",
+  "filters": [
+    {
+      "id": "ano",
+      "label": "Ano",
+      "options_sql": "WITH RECURSIVE y(v) AS (SELECT 2023 UNION ALL SELECT v + 1 FROM y WHERE v < 2025) SELECT CAST(v AS TEXT), (SELECT COUNT(*) FROM tb_colaboradores WHERE strftime('%Y', data_admissao) = CAST(v AS TEXT)) FROM y"
+    },
+    {
+      "id": "unidade",
+      "label": "Unidade",
+      "options_sql": "SELECT unidade, COUNT(*) FROM tb_colaboradores GROUP BY unidade ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "centro",
+      "label": "Centro de resultado",
+      "options_sql": "SELECT centro_resultado, COUNT(*) FROM tb_colaboradores GROUP BY centro_resultado ORDER BY COUNT(*) DESC, 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "meses",
+      "sql": "WITH RECURSIVE m(d) AS (SELECT '2023-01-01' UNION ALL SELECT date(d, '+1 month') FROM m WHERE d < '2025-12-01') SELECT d AS inicio, date(d, '+1 month', '-1 day') AS fim, strftime('%Y', d) AS ano FROM m",
+      "where": {
+        "ano": "ano"
+      }
+    },
+    {
+      "name": "colaboradores",
+      "sql": "SELECT * FROM tb_colaboradores",
+      "where": {
+        "unidade": "unidade",
+        "centro": "centro_resultado"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "Headcount",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)), SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)), (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(CASE WHEN data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) THEN salario END) / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores",
+          "options": {
+            "items": [
+              {
+                "label": "Headcount",
+                "fmt": "#,0",
+                "note": "ativos no fim do período",
+                "note_fmt": null,
+                "icon": "users"
+              },
+              {
+                "label": "Admissões",
+                "fmt": "#,0",
+                "note": "no período",
+                "note_fmt": null,
+                "icon": "trend"
+              },
+              {
+                "label": "Desligamentos",
+                "fmt": "#,0",
+                "note": "no período",
+                "note_fmt": null,
+                "icon": "users"
+              },
+              {
+                "label": "Turnover",
+                "fmt": "0.0%",
+                "note": "média de entradas e saídas",
+                "note_fmt": null,
+                "icon": "percent"
+              },
+              {
+                "label": "Salário médio",
+                "fmt": "R$ #,0",
+                "note": "dos ativos",
+                "note_fmt": null,
+                "icon": "money"
+              }
+            ]
+          }
+        },
+        {
+          "id": "evolucao",
+          "kind": "timeseries",
+          "title": "Evolução do headcount",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', m.inicio) AS INTEGER), substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', m.inicio) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(m.ano, 3, 2), (SELECT COUNT(*) FROM colaboradores WHERE data_admissao <= m.fim AND (data_desligamento IS NULL OR data_desligamento > m.fim)) FROM meses m",
+          "options": {
+            "series": [
+              {
+                "name": "Headcount",
+                "kind": "line"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        },
+        {
+          "id": "movimentacao",
+          "kind": "timeseries",
+          "title": "Admissões e desligamentos",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', m.inicio) AS INTEGER), substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', m.inicio) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(m.ano, 3, 2), NULLIF((SELECT COUNT(*) FROM colaboradores WHERE data_admissao BETWEEN m.inicio AND m.fim), 0), NULLIF((SELECT COUNT(*) FROM colaboradores WHERE data_desligamento BETWEEN m.inicio AND m.fim), 0) FROM meses m",
+          "options": {
+            "series": [
+              {
+                "name": "Admissões",
+                "kind": "bar"
+              },
+              {
+                "name": "Desligamentos",
+                "kind": "bar"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        },
+        {
+          "id": "centro",
+          "kind": "bars",
+          "title": "Headcount por centro de resultado",
+          "span": 1,
+          "sql": "SELECT centro_resultado, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY centro_resultado",
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 0
+          }
+        },
+        {
+          "id": "vinculo",
+          "kind": "donut",
+          "title": "Vínculo empregatício",
+          "span": 1,
+          "sql": "SELECT vinculo, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY vinculo",
+          "options": {
+            "fmt": "#,0",
+            "center": "ativos",
+            "colours": {}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quadro de pessoal",
+      "visuals": [
+        {
+          "id": "kpis_quadro",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT COUNT(*), SUM(salario), AVG(sexo = 'Feminino'), SUM(pcd = 'Sim'), AVG(pcd = 'Sim') FROM colaboradores WHERE data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))",
+          "options": {
+            "items": [
+              {
+                "label": "Headcount",
+                "fmt": "#,0",
+                "note": "ativos",
+                "note_fmt": null,
+                "icon": "users"
+              },
+              {
+                "label": "Folha mensal",
+                "fmt": "R$ #,0",
+                "note": "salários dos ativos",
+                "note_fmt": null,
+                "icon": "money"
+              },
+              {
+                "label": "Mulheres",
+                "fmt": "0.0%",
+                "note": "do quadro",
+                "note_fmt": null,
+                "icon": "users"
+              },
+              {
+                "label": "PcD",
+                "fmt": "#,0",
+                "note": "{} do quadro",
+                "note_fmt": "0.0%",
+                "icon": "check"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cargo",
+          "kind": "bars",
+          "title": "Headcount por grupo de cargo",
+          "span": 1,
+          "sql": "SELECT cargo_grupo, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY cargo_grupo",
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 2
+          }
+        },
+        {
+          "id": "idade",
+          "kind": "bars",
+          "title": "Faixa etária",
+          "span": 1,
+          "sql": "SELECT faixa_etaria, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY faixa_etaria",
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 3
+          }
+        },
+        {
+          "id": "tempo_casa",
+          "kind": "donut",
+          "title": "Tempo de casa",
+          "span": 1,
+          "sql": "SELECT faixa_tempo_casa, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY faixa_tempo_casa",
+          "options": {
+            "fmt": "#,0",
+            "center": "ativos",
+            "colours": {}
+          }
+        },
+        {
+          "id": "unidades",
+          "kind": "table",
+          "title": "Quadro por unidade",
+          "span": 1,
+          "sql": "SELECT unidade, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(CASE WHEN data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) THEN salario END) / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) AND sexo = 'Feminino') * 1.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY unidade",
+          "options": {
+            "groups": [
+              {
+                "label": "Unidade"
+              }
+            ],
+            "values": [
+              {
+                "label": "Headcount",
+                "fmt": "#,0"
+              },
+              {
+                "label": "Salário médio",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "Mulheres",
+                "fmt": "0.0%"
+              },
+              {
+                "label": "Turnover",
+                "fmt": "0.0%"
+              }
+            ],
+            "top": null
+          }
+        }
+      ]
+    }
+  ]
+}

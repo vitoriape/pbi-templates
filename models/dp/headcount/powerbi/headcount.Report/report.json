@@ -30,7 +30,7 @@
           "z": 0,
           "width": 642,
           "height": 64,
-          "config": "{\"name\": \"0c18165b18ac51ff862e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 642, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Headcount\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1f2a33\"}}]}, {\"textRuns\": [{\"value\": \"Quadro de pessoal, admissões, desligamentos e turnover\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#51606b\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "config": "{\"name\": \"0c18165b18ac51ff862e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 642, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Headcount\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1c2830\"}}]}, {\"textRuns\": [{\"value\": \"Quadro de pessoal, admissões, desligamentos e turnover\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#4c5b66\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -159,7 +159,7 @@
           "z": 0,
           "width": 642,
           "height": 64,
-          "config": "{\"name\": \"4244cd79b9fb5db8b55e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 642, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Headcount\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1f2a33\"}}]}, {\"textRuns\": [{\"value\": \"Quadro de pessoal, admissões, desligamentos e turnover\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#51606b\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "config": "{\"name\": \"4244cd79b9fb5db8b55e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 642, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Headcount\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1c2830\"}}]}, {\"textRuns\": [{\"value\": \"Quadro de pessoal, admissões, desligamentos e turnover\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#4c5b66\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {

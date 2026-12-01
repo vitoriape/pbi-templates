@@ -96,11 +96,19 @@ table tb_lotes
 
 		annotation SummarizationSetBy = Automatic
 
+	column poligono
+		dataType: string
+		lineageTag: 665a6642-4b3d-5601-8fe9-b2cf1b7ce5ad
+		summarizeBy: none
+		sourceColumn: poligono
+
+		annotation SummarizationSetBy = Automatic
+
 	partition tb_lotes = m
 		mode: import
 		source =
 				let
 				    Source = SQLiteTable("tb_lotes"),
-				    Typed = Table.TransformColumnTypes(Source, {{"lote", type text}, {"quadra", type text}, {"zona", type text}, {"area_m2", type number}, {"frente_m", type number}, {"valor_m2", type number}, {"valor_total", type number}, {"status", type text}, {"latitude", type number}, {"longitude", type number}, {"data_venda", type date}})
+				    Typed = Table.TransformColumnTypes(Source, {{"lote", type text}, {"quadra", type text}, {"zona", type text}, {"area_m2", type number}, {"frente_m", type number}, {"valor_m2", type number}, {"valor_total", type number}, {"status", type text}, {"latitude", type number}, {"longitude", type number}, {"data_venda", type date}, {"poligono", type text}})
 				in
 				    Typed

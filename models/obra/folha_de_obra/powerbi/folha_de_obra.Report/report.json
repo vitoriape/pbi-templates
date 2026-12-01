@@ -30,7 +30,7 @@
           "z": 0,
           "width": 440,
           "height": 64,
-          "config": "{\"name\": \"c94488d4be905fd2b49e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 440, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Folha de Obra\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#252a31\"}}]}, {\"textRuns\": [{\"value\": \"Custos de mão de obra por projeto, centro de custos e função\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#565e68\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "config": "{\"name\": \"c94488d4be905fd2b49e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 440, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Folha de Obra\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#22272e\"}}]}, {\"textRuns\": [{\"value\": \"Custos de mão de obra por projeto, centro de custos e função\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#525a64\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -168,7 +168,7 @@
           "z": 0,
           "width": 440,
           "height": 64,
-          "config": "{\"name\": \"7722ae122d2f59659ca8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 440, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Folha de Obra\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#252a31\"}}]}, {\"textRuns\": [{\"value\": \"Custos de mão de obra por projeto, centro de custos e função\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#565e68\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "config": "{\"name\": \"7722ae122d2f59659ca8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 440, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Folha de Obra\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#22272e\"}}]}, {\"textRuns\": [{\"value\": \"Custos de mão de obra por projeto, centro de custos e função\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#525a64\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {

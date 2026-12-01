@@ -1,0 +1,324 @@
+{
+  "title": "Resultado da Desmama",
+  "subtitle": "Rebanho, venda de bezerros na desmama e perdas",
+  "core": "agro",
+  "coreLabel": "Agro",
+  "database": "resultado_desmama",
+  "layout": "operacional",
+  "kicker": "Acompanhamento operacional",
+  "theme": {
+    "light": {
+      "bg": "#ffffff",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f7f5ef",
+      "border": "#e2dccd",
+      "rule": "#8c8166",
+      "text": "#2a2119",
+      "text2": "#5c5145",
+      "text3": "#857a6c",
+      "accent": "#3e5a2b",
+      "accentSoft": "#e8ecdf",
+      "track": "#efebe1"
+    },
+    "dark": {
+      "bg": "#16130f",
+      "onAccent": "#16130f",
+      "surface": "#1d1913",
+      "surface2": "#241f18",
+      "border": "#382f24",
+      "rule": "#6b5e48",
+      "text": "#efe8db",
+      "text2": "#c4b8a3",
+      "text3": "#978a75",
+      "accent": "#9cbf6e",
+      "accentSoft": "#2a2f1d",
+      "track": "#2d271f"
+    },
+    "palette": [
+      "#3e5a2b",
+      "#b5701e",
+      "#3d2216",
+      "#a08800",
+      "#8a6a3a",
+      "#6f8f4e",
+      "#c9a15a",
+      "#5a3a26"
+    ],
+    "icon": "<path d='M12 21v-8'/><path d='M12 13C12 8 8 5 3 5c0 5 4 8 9 8z'/><path d='M12 11c0-4 3-7 9-7 0 5-3 8-9 8'/>",
+    "chrome": {
+      "banner": "#9c8500",
+      "band": "#3b2418",
+      "onChrome": "#ffffff",
+      "sidebar": "#3b2418"
+    }
+  },
+  "latest_sql": "SELECT MAX(data_venda) FROM desmame",
+  "filters": [
+    {
+      "id": "ano",
+      "label": "Ano",
+      "options_sql": "SELECT strftime('%Y', data_venda) AS y, COUNT(*) FROM tb_desmame WHERE data_venda IS NOT NULL GROUP BY y ORDER BY y"
+    },
+    {
+      "id": "raca",
+      "label": "Raça",
+      "options_sql": "SELECT raca, COUNT(*) FROM tb_rebanho GROUP BY raca ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "sexo",
+      "label": "Sexo",
+      "options_sql": "SELECT sexo, COUNT(*) FROM tb_rebanho GROUP BY sexo ORDER BY 1"
+    },
+    {
+      "id": "manejo",
+      "label": "Manejo",
+      "options_sql": "SELECT manejo, COUNT(*) FROM tb_rebanho GROUP BY manejo ORDER BY COUNT(*) DESC, 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "rebanho",
+      "sql": "SELECT * FROM tb_rebanho",
+      "where": {
+        "raca": "raca",
+        "sexo": "sexo",
+        "manejo": "manejo"
+      }
+    },
+    {
+      "name": "desmame",
+      "sql": "SELECT * FROM tb_desmame WHERE id_animal IN (SELECT id_animal FROM rebanho)",
+      "where": {
+        "ano": "strftime('%Y', data_venda)"
+      }
+    },
+    {
+      "name": "baixas",
+      "sql": "SELECT * FROM tb_baixas WHERE id_animal IN (SELECT id_animal FROM rebanho)",
+      "where": {
+        "ano": "strftime('%Y', data)"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "Visão geral",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT (SELECT COUNT(*) FROM rebanho), (SELECT COUNT(data_venda) FROM desmame), (SELECT SUM(valor_venda) FROM desmame), (SELECT AVG(peso_venda) FROM desmame), (SELECT COUNT(*) FROM baixas) * 1.0 / (SELECT COUNT(*) FROM rebanho), (SELECT SUM(valor_venda) FROM desmame) / (SELECT SUM(peso_venda) FROM desmame), (SELECT COUNT(*) FROM baixas)",
+          "options": {
+            "items": [
+              {
+                "label": "Rebanho",
+                "fmt": "#,0",
+                "note": "animais cadastrados",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Desmamados",
+                "fmt": "#,0",
+                "note": "vendidos na desmama",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Faturamento",
+                "fmt": "R$ #,0",
+                "note": "preço médio {}/kg",
+                "note_fmt": "R$ #,0.00",
+                "icon": null
+              },
+              {
+                "label": "Peso médio",
+                "fmt": "#,0.0 kg",
+                "note": "na venda",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Mortalidade",
+                "fmt": "0.0%",
+                "note": "{} baixas",
+                "note_fmt": "#,0",
+                "icon": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "faturamento_mensal",
+          "kind": "timeseries",
+          "title": "Faturamento mensal",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data_venda) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data_venda), 3, 2) AS l, SUM(valor_venda) FROM desmame WHERE data_venda IS NOT NULL GROUP BY k",
+          "options": {
+            "series": [
+              {
+                "name": "Faturamento",
+                "kind": "bar"
+              }
+            ],
+            "fmt": "R$ #,0"
+          }
+        },
+        {
+          "id": "metas",
+          "kind": "progress",
+          "title": "Metas",
+          "span": 1,
+          "sql": "SELECT (SELECT SUM(valor_venda) FROM desmame), (SELECT COUNT(*) FROM rebanho) * 3500, (SELECT COUNT(data_venda) FROM desmame), (SELECT COUNT(*) FROM rebanho) * 0.85",
+          "options": {
+            "items": [
+              {
+                "label": "Faturamento (R$ 3.500 por animal)",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "Animais desmamados (85% do rebanho)",
+                "fmt": "#,0"
+              }
+            ]
+          }
+        },
+        {
+          "id": "raca",
+          "kind": "donut",
+          "title": "Rebanho por raça",
+          "span": 1,
+          "sql": "SELECT raca, COUNT(*) FROM rebanho GROUP BY raca",
+          "options": {
+            "fmt": "#,0",
+            "center": "animais",
+            "colours": {}
+          }
+        },
+        {
+          "id": "baixas",
+          "kind": "bars",
+          "title": "Baixas por causa",
+          "span": 1,
+          "sql": "SELECT causa, COUNT(*) FROM baixas GROUP BY causa",
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manejo",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT (SELECT COUNT(*) FROM rebanho), (SELECT COUNT(data_venda) FROM desmame), (SELECT SUM(valor_venda) FROM desmame), (SELECT AVG(peso_venda) FROM desmame), (SELECT COUNT(*) FROM baixas) * 1.0 / (SELECT COUNT(*) FROM rebanho), (SELECT SUM(valor_venda) FROM desmame) / (SELECT SUM(peso_venda) FROM desmame), (SELECT COUNT(*) FROM baixas)",
+          "options": {
+            "items": [
+              {
+                "label": "Rebanho",
+                "fmt": "#,0",
+                "note": "animais cadastrados",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Desmamados",
+                "fmt": "#,0",
+                "note": "vendidos na desmama",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Faturamento",
+                "fmt": "R$ #,0",
+                "note": "preço médio {}/kg",
+                "note_fmt": "R$ #,0.00",
+                "icon": null
+              },
+              {
+                "label": "Peso médio",
+                "fmt": "#,0.0 kg",
+                "note": "na venda",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Mortalidade",
+                "fmt": "0.0%",
+                "note": "{} baixas",
+                "note_fmt": "#,0",
+                "icon": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "peso_manejo",
+          "kind": "bars",
+          "title": "Peso médio por manejo",
+          "span": 1,
+          "sql": "SELECT r.manejo, AVG(d.peso_venda) FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.manejo",
+          "options": {
+            "fmt": "#,0.0 kg",
+            "top": null,
+            "tone": 1
+          }
+        },
+        {
+          "id": "sexo",
+          "kind": "donut",
+          "title": "Desmamados por sexo",
+          "span": 1,
+          "sql": "SELECT r.sexo, COUNT(d.data_venda) FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.sexo",
+          "options": {
+            "fmt": "#,0",
+            "center": "bezerros",
+            "colours": {}
+          }
+        },
+        {
+          "id": "resultado_manejo",
+          "kind": "table",
+          "title": "Resultado por manejo",
+          "span": 2,
+          "sql": "SELECT r.manejo, SUM(d.valor_venda), COUNT(d.data_venda), AVG(d.peso_venda), SUM(d.valor_venda) / SUM(d.peso_venda) FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.manejo",
+          "options": {
+            "groups": [
+              {
+                "label": "Manejo"
+              }
+            ],
+            "values": [
+              {
+                "label": "Faturamento",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "Desmamados",
+                "fmt": "#,0"
+              },
+              {
+                "label": "Peso médio",
+                "fmt": "#,0.0 kg"
+              },
+              {
+                "label": "R$/kg",
+                "fmt": "R$ #,0.00"
+              }
+            ],
+            "top": null
+          }
+        }
+      ]
+    }
+  ]
+}

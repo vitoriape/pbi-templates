@@ -1,33 +1,33 @@
 {
   "name": "Vendas template",
   "dataColors": [
-    "#4255d4",
-    "#e0457b",
-    "#14a38b",
-    "#f0a202",
-    "#8a5cf6",
-    "#2b9fd8",
-    "#ef6f3c",
-    "#64748b"
+    "#5b2a86",
+    "#d1495b",
+    "#2a2a35",
+    "#9a8fa8",
+    "#e0a500",
+    "#8f5fc2",
+    "#3f7cac",
+    "#e07a5f"
   ],
   "background": "#ffffff",
-  "foreground": "#1e2333",
-  "tableAccent": "#4255d4",
+  "foreground": "#1d1b2e",
+  "tableAccent": "#5b2a86",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 11,
-      "color": "#525a72"
+      "fontSize": 12,
+      "color": "#1d1b2e"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 24,
-      "color": "#1e2333"
+      "fontSize": 26,
+      "color": "#1d1b2e"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 10,
-      "color": "#525a72"
+      "fontSize": 11,
+      "color": "#504d66"
     }
   },
   "visualStyles": {
@@ -38,10 +38,10 @@
             "show": true,
             "fontColor": {
               "solid": {
-                "color": "#525a72"
+                "color": "#1d1b2e"
               }
             },
-            "fontSize": 11
+            "fontSize": 12
           }
         ],
         "background": [
@@ -60,10 +60,10 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#e2e5ef"
+                "color": "#e5e5ef"
               }
             },
-            "radius": 12
+            "radius": 10
           }
         ],
         "visualHeader": [
@@ -79,7 +79,7 @@
           {
             "color": {
               "solid": {
-                "color": "#f4f5fa"
+                "color": "#ffffff"
               }
             },
             "transparency": 0

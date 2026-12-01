@@ -11,23 +11,23 @@
     "#bc6c25"
   ],
   "background": "#ffffff",
-  "foreground": "#1f2a33",
+  "foreground": "#1c2830",
   "tableAccent": "#1f7a8c",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 11,
-      "color": "#51606b"
+      "fontSize": 12,
+      "color": "#1c2830"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 24,
-      "color": "#1f2a33"
+      "fontSize": 26,
+      "color": "#1c2830"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 10,
-      "color": "#51606b"
+      "fontSize": 11,
+      "color": "#4c5b66"
     }
   },
   "visualStyles": {
@@ -38,10 +38,10 @@
             "show": true,
             "fontColor": {
               "solid": {
-                "color": "#51606b"
+                "color": "#1c2830"
               }
             },
-            "fontSize": 11
+            "fontSize": 12
           }
         ],
         "background": [
@@ -63,7 +63,7 @@
                 "color": "#e0e6ea"
               }
             },
-            "radius": 12
+            "radius": 10
           }
         ],
         "visualHeader": [

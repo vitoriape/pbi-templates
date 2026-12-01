@@ -30,7 +30,7 @@
           "z": 0,
           "width": 642,
           "height": 64,
-          "config": "{\"name\": \"1766f2924db05599bc50\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 642, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Loteamento\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#252a31\"}}]}, {\"textRuns\": [{\"value\": \"Mapa de lotes, vendas e valor geral de vendas (VGV)\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#565e68\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "config": "{\"name\": \"1766f2924db05599bc50\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 642, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Loteamento\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#22272e\"}}]}, {\"textRuns\": [{\"value\": \"Mapa de lotes, vendas e valor geral de vendas (VGV)\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#525a64\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {

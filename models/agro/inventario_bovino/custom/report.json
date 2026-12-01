@@ -1,0 +1,222 @@
+{
+  "title": "Inventário Bovino",
+  "subtitle": "Rebanho por propriedade, categoria, raça e regime",
+  "core": "agro",
+  "coreLabel": "Agro",
+  "database": "inventario_bovino",
+  "layout": "operacional",
+  "kicker": "Acompanhamento operacional",
+  "theme": {
+    "light": {
+      "bg": "#ffffff",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f7f5ef",
+      "border": "#e2dccd",
+      "rule": "#8c8166",
+      "text": "#2a2119",
+      "text2": "#5c5145",
+      "text3": "#857a6c",
+      "accent": "#3e5a2b",
+      "accentSoft": "#e8ecdf",
+      "track": "#efebe1"
+    },
+    "dark": {
+      "bg": "#16130f",
+      "onAccent": "#16130f",
+      "surface": "#1d1913",
+      "surface2": "#241f18",
+      "border": "#382f24",
+      "rule": "#6b5e48",
+      "text": "#efe8db",
+      "text2": "#c4b8a3",
+      "text3": "#978a75",
+      "accent": "#9cbf6e",
+      "accentSoft": "#2a2f1d",
+      "track": "#2d271f"
+    },
+    "palette": [
+      "#3e5a2b",
+      "#b5701e",
+      "#3d2216",
+      "#a08800",
+      "#8a6a3a",
+      "#6f8f4e",
+      "#c9a15a",
+      "#5a3a26"
+    ],
+    "icon": "<path d='M12 21v-8'/><path d='M12 13C12 8 8 5 3 5c0 5 4 8 9 8z'/><path d='M12 11c0-4 3-7 9-7 0 5-3 8-9 8'/>",
+    "chrome": {
+      "banner": "#9c8500",
+      "band": "#3b2418",
+      "onChrome": "#ffffff",
+      "sidebar": "#3b2418"
+    }
+  },
+  "latest_sql": "SELECT MAX(data) FROM mensal",
+  "filters": [
+    {
+      "id": "propriedade",
+      "label": "Propriedade",
+      "options_sql": "SELECT propriedade, COUNT(*) FROM tb_bovinos GROUP BY propriedade ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "regime",
+      "label": "Regime",
+      "options_sql": "SELECT regime, COUNT(*) FROM tb_bovinos GROUP BY regime ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "categoria",
+      "label": "Categoria",
+      "options_sql": "SELECT categoria, COUNT(*) FROM tb_bovinos GROUP BY categoria ORDER BY COUNT(*) DESC, 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "propriedades",
+      "sql": "SELECT * FROM tb_propriedades",
+      "where": {
+        "propriedade": "propriedade"
+      }
+    },
+    {
+      "name": "bovinos",
+      "sql": "SELECT * FROM tb_bovinos WHERE propriedade IN (SELECT propriedade FROM propriedades)",
+      "where": {
+        "regime": "regime",
+        "categoria": "categoria"
+      }
+    },
+    {
+      "name": "mensal",
+      "sql": "SELECT * FROM tb_inventario_mensal WHERE propriedade IN (SELECT propriedade FROM propriedades)",
+      "where": {}
+    }
+  ],
+  "pages": [
+    {
+      "name": "Inventário",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT COUNT(*), SUM(ua), SUM(ua) / (SELECT SUM(area_ha) FROM propriedades), AVG(regime = 'Parceria'), AVG(peso_kg), (SELECT SUM(area_ha) FROM propriedades) FROM bovinos",
+          "options": {
+            "items": [
+              {
+                "label": "Cabeças",
+                "fmt": "#,0",
+                "note": "animais no inventário",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Unidades animais",
+                "fmt": "#,0.0",
+                "note": "1 UA = 450 kg",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Lotação",
+                "fmt": "#,0.00 UA/ha",
+                "note": "{} ha de pasto",
+                "note_fmt": "#,0",
+                "icon": null
+              },
+              {
+                "label": "Em parceria",
+                "fmt": "0.0%",
+                "note": "do rebanho",
+                "note_fmt": null,
+                "icon": null
+              },
+              {
+                "label": "Peso médio",
+                "fmt": "#,0.0 kg",
+                "note": "por animal",
+                "note_fmt": null,
+                "icon": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "categoria",
+          "kind": "bars",
+          "title": "Cabeças por categoria",
+          "span": 1,
+          "sql": "SELECT categoria, COUNT(*) FROM bovinos GROUP BY categoria",
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 0
+          }
+        },
+        {
+          "id": "raca",
+          "kind": "donut",
+          "title": "Rebanho por raça",
+          "span": 1,
+          "sql": "SELECT raca, COUNT(*) FROM bovinos GROUP BY raca",
+          "options": {
+            "fmt": "#,0",
+            "center": "cabeças",
+            "colours": {}
+          }
+        },
+        {
+          "id": "propriedades",
+          "kind": "table",
+          "title": "Lotação por propriedade",
+          "span": 1,
+          "sql": "SELECT p.propriedade, COUNT(b.id_animal), SUM(b.ua), p.area_ha, SUM(b.ua) / p.area_ha FROM propriedades p LEFT JOIN bovinos b ON b.propriedade = p.propriedade GROUP BY p.propriedade",
+          "options": {
+            "groups": [
+              {
+                "label": "Propriedade"
+              }
+            ],
+            "values": [
+              {
+                "label": "Cabeças",
+                "fmt": "#,0"
+              },
+              {
+                "label": "UA",
+                "fmt": "#,0.0"
+              },
+              {
+                "label": "Área (ha)",
+                "fmt": "#,0"
+              },
+              {
+                "label": "UA/ha",
+                "fmt": "#,0.00"
+              }
+            ],
+            "top": null
+          }
+        },
+        {
+          "id": "evolucao",
+          "kind": "timeseries",
+          "title": "Evolução do inventário (cabeças)",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, SUM(cabecas) FROM mensal GROUP BY k",
+          "options": {
+            "series": [
+              {
+                "name": "Cabeças",
+                "kind": "line"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        }
+      ]
+    }
+  ]
+}
