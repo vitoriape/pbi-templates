@@ -1,0 +1,79 @@
+table Medidas
+	lineageTag: 1a831fc6-2cb0-505b-bfa4-07dc81f1d714
+
+	measure lotes = ```
+			COUNTROWS('tb_lotes')
+			```
+		formatString: #,0
+		lineageTag: 8ab65fbd-b9dd-5b56-9963-172ff739c5fb
+
+	measure vendidos = ```
+			CALCULATE(COUNTROWS('tb_lotes'), 'tb_lotes'[status] = "Vendido")
+			```
+		formatString: #,0
+		lineageTag: 20e266cd-8d0a-5259-b7ad-011a9b5fcc6b
+
+	measure disponiveis = ```
+			CALCULATE(COUNTROWS('tb_lotes'), 'tb_lotes'[status] = "Disponível")
+			```
+		formatString: #,0
+		lineageTag: 6acf1078-0f40-5c22-88d5-0f4c416b6643
+
+	measure pct_vendido = ```
+			DIVIDE([vendidos], [lotes])
+			```
+		formatString: 0.0%
+		lineageTag: ee97a924-5e22-5cdf-8bc7-febaa3dd9f3c
+
+	measure vgv = ```
+			SUM('tb_lotes'[valor_total])
+			```
+		formatString: R$ #,0
+		lineageTag: 89519683-26e0-5641-aa31-1db78d7c687f
+
+	measure vgv_vendido = ```
+			CALCULATE([vgv], 'tb_lotes'[status] = "Vendido")
+			```
+		formatString: R$ #,0
+		lineageTag: f81b50f5-303a-5b79-b7a3-0a0f80f1fbe4
+
+	measure area_total = ```
+			SUM('tb_lotes'[area_m2])
+			```
+		formatString: #,0 m²
+		lineageTag: a1bb38db-278f-587b-b523-66855fc1d655
+
+	measure valor_m2_medio = ```
+			DIVIDE([vgv], [area_total])
+			```
+		formatString: R$ #,0.00
+		lineageTag: ac32ce2b-406f-5fe9-9463-cb4e4cbd3e39
+
+	measure longitude_media = ```
+			AVERAGE('tb_lotes'[longitude])
+			```
+		formatString: 0.000000
+		lineageTag: 2fe77bd2-1938-5678-b436-3f743eb20148
+
+	measure latitude_media = ```
+			AVERAGE('tb_lotes'[latitude])
+			```
+		formatString: 0.000000
+		lineageTag: d7773023-2f89-514c-83c7-0c6853f6216d
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: e27e6fb0-53a1-54c2-8c2b-97beaee7db6e
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

@@ -1,0 +1,61 @@
+table Medidas
+	lineageTag: 31fbaf39-11f9-57d3-a734-fb2c16df547f
+
+	measure cabecas = ```
+			COUNTROWS('tb_bovinos')
+			```
+		formatString: #,0
+		lineageTag: 5ad4ab2a-f146-5e35-ad08-9a84ae2aed2d
+
+	measure ua_total = ```
+			SUM('tb_bovinos'[ua])
+			```
+		formatString: #,0.0
+		lineageTag: 867b915e-6898-58d9-a3c6-d3f10af5b59b
+
+	measure area_total = ```
+			SUM('tb_propriedades'[area_ha])
+			```
+		formatString: #,0 ha
+		lineageTag: 16c019a7-a167-5101-8ef4-b560cc090317
+
+	measure lotacao = ```
+			DIVIDE([ua_total], [area_total])
+			```
+		formatString: #,0.00 UA/ha
+		lineageTag: 985a338a-9775-5801-915e-880697d8f880
+
+	measure pct_parceria = ```
+			DIVIDE(CALCULATE([cabecas], 'tb_bovinos'[regime] = "Parceria"), [cabecas])
+			```
+		formatString: 0.0%
+		lineageTag: 0e202bcd-5579-575c-8634-fc18c0a5979c
+
+	measure peso_medio = ```
+			AVERAGE('tb_bovinos'[peso_kg])
+			```
+		formatString: #,0.0 kg
+		lineageTag: cb47103d-f4df-5158-8ebf-437853375c0e
+
+	measure cabecas_mensal = ```
+			SUM('tb_inventario_mensal'[cabecas])
+			```
+		formatString: #,0
+		lineageTag: 03a0d268-24b2-5b05-89a2-c9537f6054a8
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 776b4d4d-0488-5024-9468-0750e746123d
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

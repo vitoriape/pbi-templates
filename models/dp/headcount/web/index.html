@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Headcount</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="bar">
+      <div class="brand">
+        <span class="core-icon" aria-hidden="true"><svg viewBox="0 0 24 24" data-core-icon></svg></span>
+        <div><small data-core-label></small><h1 data-title>Headcount</h1><p data-subtitle></p></div>
+      </div>
+      <div class="bar-actions">
+        <span class="stamp" data-latest></span>
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Alternar tema claro ou escuro"></button>
+      </div>
+    </header>
+    <div class="toolbar">
+      <div class="segmented" role="tablist" aria-label="Páginas" data-pages></div>
+      <button type="button" class="ghost" data-clear hidden>Limpar filtros</button>
+    </div>
+    <section class="filters" aria-label="Filtros" data-filters></section>
+    <main data-page aria-live="polite"></main>
+  </div>
+  <div class="tooltip" role="tooltip" data-tooltip hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

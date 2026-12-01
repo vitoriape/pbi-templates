@@ -1,0 +1,67 @@
+table Medidas
+	lineageTag: 5e954466-88ca-57d5-934d-c7cd87f1cd6f
+
+	measure faturamento = ```
+			SUM('tb_vendas'[faturamento])
+			```
+		formatString: R$ #,0
+		lineageTag: 166308db-cb59-569e-a0d8-a263c845b254
+
+	measure quantidade = ```
+			SUM('tb_vendas'[quantidade])
+			```
+		formatString: #,0
+		lineageTag: b796fb5d-4873-5c2a-a2d7-8c7d8a6c3b84
+
+	measure custo = ```
+			SUM('tb_vendas'[custo])
+			```
+		formatString: R$ #,0
+		lineageTag: 338a2834-4eef-5c62-b169-cf8543e37687
+
+	measure lucro = ```
+			[faturamento] - [custo]
+			```
+		formatString: R$ #,0
+		lineageTag: c6c2b55f-3567-5a8b-91a4-bb43af527808
+
+	measure rentabilidade = ```
+			DIVIDE([lucro], [faturamento])
+			```
+		formatString: 0.0%
+		lineageTag: d4c7eb5e-8e5f-5c02-9a95-70c6bb0de5de
+
+	measure meta = ```
+			SUM('tb_metas'[meta])
+			```
+		formatString: R$ #,0
+		lineageTag: cdbc57bf-0f1c-5278-beab-fbc7409c8b46
+
+	measure atingimento = ```
+			DIVIDE([faturamento], [meta])
+			```
+		formatString: 0.0%
+		lineageTag: a19d7f5a-02e5-5317-a163-f02e6a74d598
+
+	measure ticket_medio = ```
+			DIVIDE([faturamento], COUNTROWS('tb_vendas'))
+			```
+		formatString: R$ #,0.00
+		lineageTag: b3d2bc96-e7f5-59b5-b98a-5fa6f890e83b
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: d29b143d-6db9-502b-8a3c-6617367e3f1d
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

@@ -1,0 +1,91 @@
+{
+  "name": "Agro template",
+  "dataColors": [
+    "#3f7a4a",
+    "#c08a2e",
+    "#8a5f3c",
+    "#6f9c5d",
+    "#d6b26a",
+    "#4e6b55",
+    "#a65a33",
+    "#9db88a"
+  ],
+  "background": "#ffffff",
+  "foreground": "#23291f",
+  "tableAccent": "#3f7a4a",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#59614f"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#23291f"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#59614f"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#59614f"
+              }
+            },
+            "fontSize": 11
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#ffffff"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#e3e0d5"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#f4f3ee"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

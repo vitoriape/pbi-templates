@@ -1,0 +1,83 @@
+table Medidas
+	lineageTag: bc45ac65-0078-5f0d-bb70-eedd2c2cf4b3
+
+	measure arroba_atual = ```
+			VAR _d = MAX('tb_indicador'[data])
+			RETURN CALCULATE(AVERAGE('tb_indicador'[vlr_real]), 'tb_indicador'[data] = _d)
+			```
+		formatString: R$ #,0.00
+		lineageTag: 7be40a33-4011-5e6f-bce4-2d0af1931738
+
+	measure arroba_atual_usd = ```
+			VAR _d = MAX('tb_indicador'[data])
+			RETURN CALCULATE(AVERAGE('tb_indicador'[vlr_dolar]), 'tb_indicador'[data] = _d)
+			```
+		formatString: US$ #,0.00
+		lineageTag: 6d2efe85-e5db-59a3-b3e1-e848d3195869
+
+	measure dolar_atual = ```
+			VAR _d = MAX('tb_cambio'[data])
+			RETURN CALCULATE(AVERAGE('tb_cambio'[vlr_atual]), 'tb_cambio'[data] = _d)
+			```
+		formatString: R$ #,0.0000
+		lineageTag: a3baa446-3c4d-5345-adf1-63dd9db5c79a
+
+	measure arroba_media = ```
+			AVERAGE('tb_indicador'[vlr_real])
+			```
+		formatString: R$ #,0.00
+		lineageTag: 43c9dd8b-a393-524d-88b1-122e3c6bca3e
+
+	measure dolar_medio = ```
+			AVERAGE('tb_cambio'[vlr_atual])
+			```
+		formatString: R$ #,0.0000
+		lineageTag: d3ba6064-fdd8-51ad-b221-c58ac9f1d7ee
+
+	measure arroba_inicial = ```
+			VAR _d = MIN('tb_indicador'[data])
+			RETURN CALCULATE(AVERAGE('tb_indicador'[vlr_real]), 'tb_indicador'[data] = _d)
+			```
+		formatString: R$ #,0.00
+		lineageTag: a5dd295b-c6da-5f66-b876-bf3a3a8aa2d2
+
+	measure variacao_periodo = ```
+			DIVIDE([arroba_atual] - [arroba_inicial], [arroba_inicial])
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 3db4ea1f-1367-5e75-ac2c-fbab65b983ae
+
+	measure regional_minimo = ```
+			AVERAGE('tb_regional'[vlr_minimo])
+			```
+		formatString: R$ #,0.00
+		lineageTag: bf4544d4-4076-5f1a-b1e9-6681e28c9838
+
+	measure regional_medio = ```
+			AVERAGE('tb_regional'[vlr_medio])
+			```
+		formatString: R$ #,0.00
+		lineageTag: 3a2b6171-3df1-5559-aea0-9df2d61f0c94
+
+	measure regional_maximo = ```
+			AVERAGE('tb_regional'[vlr_maximo])
+			```
+		formatString: R$ #,0.00
+		lineageTag: 044401c9-327c-5d73-99e9-08b7c1e2ff6e
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 7f7c775a-ff81-5c8b-8b46-d0db07929b63
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

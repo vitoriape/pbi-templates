@@ -1,0 +1,73 @@
+table Medidas
+	lineageTag: f4348507-d950-5e49-ba0e-c52fbeadee7a
+
+	measure headcount = ```
+			VAR _d = MAX('calendario'[data])
+			RETURN COUNTROWS(FILTER('tb_colaboradores', 'tb_colaboradores'[data_admissao] <= _d && (ISBLANK('tb_colaboradores'[data_desligamento]) || 'tb_colaboradores'[data_desligamento] > _d)))
+			```
+		formatString: #,0
+		lineageTag: 9dc9e995-b646-5abd-85ff-7db9f77c2666
+
+	measure admissoes = ```
+			VAR _a = MIN('calendario'[data])
+			VAR _b = MAX('calendario'[data])
+			RETURN COUNTROWS(FILTER('tb_colaboradores', 'tb_colaboradores'[data_admissao] >= _a && 'tb_colaboradores'[data_admissao] <= _b))
+			```
+		formatString: #,0
+		lineageTag: 38951acb-c123-5666-812e-a7a198827623
+
+	measure desligamentos = ```
+			VAR _a = MIN('calendario'[data])
+			VAR _b = MAX('calendario'[data])
+			RETURN COUNTROWS(FILTER('tb_colaboradores', 'tb_colaboradores'[data_desligamento] >= _a && 'tb_colaboradores'[data_desligamento] <= _b))
+			```
+		formatString: #,0
+		lineageTag: 3c360b84-417f-59ae-9235-4e1e59c260fa
+
+	measure turnover = ```
+			DIVIDE(([admissoes] + [desligamentos]) / 2, [headcount])
+			```
+		formatString: 0.0%
+		lineageTag: ba8d30e1-da1f-5ee4-9584-50a2ed46c0d3
+
+	measure folha_mensal = ```
+			VAR _d = MAX('calendario'[data])
+			RETURN SUMX(FILTER('tb_colaboradores', 'tb_colaboradores'[data_admissao] <= _d && (ISBLANK('tb_colaboradores'[data_desligamento]) || 'tb_colaboradores'[data_desligamento] > _d)), 'tb_colaboradores'[salario])
+			```
+		formatString: R$ #,0
+		lineageTag: dcc34ca8-6362-5ba4-8290-6de7eea79191
+
+	measure salario_medio = ```
+			DIVIDE([folha_mensal], [headcount])
+			```
+		formatString: R$ #,0
+		lineageTag: eac04e2a-738b-5006-9923-c2b2921f4a98
+
+	measure pct_feminino = ```
+			DIVIDE(CALCULATE([headcount], 'tb_colaboradores'[sexo] = "Feminino"), [headcount])
+			```
+		formatString: 0.0%
+		lineageTag: c3330fa4-91ed-5acf-b194-1a64f96bce0c
+
+	measure pcd = ```
+			CALCULATE([headcount], 'tb_colaboradores'[pcd] = "Sim")
+			```
+		formatString: #,0
+		lineageTag: 6dc68bcb-03ef-5182-aa83-24d6c7804982
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: de5f9f05-4972-58b1-b0d7-a0c1a90f3b80
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

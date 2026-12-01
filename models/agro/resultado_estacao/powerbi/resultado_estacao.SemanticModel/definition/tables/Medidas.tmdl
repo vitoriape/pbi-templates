@@ -1,0 +1,61 @@
+table Medidas
+	lineageTag: 05378b00-e19e-53cd-8b79-c09aa7e72d6e
+
+	measure expostas = ```
+			COUNTROWS('tb_estacao')
+			```
+		formatString: #,0
+		lineageTag: f55166fb-6cc9-57d4-8424-2364564aa269
+
+	measure prenhes = ```
+			CALCULATE(COUNTROWS('tb_estacao'), 'tb_estacao'[diagnostico] = "Prenhe")
+			```
+		formatString: #,0
+		lineageTag: 8bfe7b72-a79c-5a48-9089-33bf296c0d19
+
+	measure taxa_prenhez = ```
+			DIVIDE([prenhes], [expostas])
+			```
+		formatString: 0.0%
+		lineageTag: 11b89768-efaa-5b61-892c-fc78dd04baf8
+
+	measure partos = ```
+			COUNTROWS('tb_partos')
+			```
+		formatString: #,0
+		lineageTag: 65f131d9-cfe4-5185-919e-3950e4ecb72a
+
+	measure nascidos_vivos = ```
+			CALCULATE(COUNTROWS('tb_partos'), 'tb_partos'[situacao] = "Vivo")
+			```
+		formatString: #,0
+		lineageTag: 07e8b0c3-3c1b-5415-b64b-545cfc0938a8
+
+	measure taxa_natalidade = ```
+			DIVIDE([nascidos_vivos], [expostas])
+			```
+		formatString: 0.0%
+		lineageTag: 9574d99f-a1f2-5d4e-b26b-5509238ecfa5
+
+	measure peso_nascer = ```
+			AVERAGE('tb_partos'[peso_nascer])
+			```
+		formatString: #,0.0 kg
+		lineageTag: 2077fa83-50b4-55b4-9f6a-2da5fbec603b
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 69aefa04-926f-5440-b435-75843bf42f1f
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

@@ -1,0 +1,209 @@
+{
+  "title": "Resultado da Estação de Monta",
+  "subtitle": "Prenhez, partos e desempenho por protocolo e categoria",
+  "core": "agro",
+  "coreLabel": "Agro",
+  "database": "resultado_estacao",
+  "theme": {
+    "light": {
+      "bg": "#f4f3ee",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f8f7f2",
+      "border": "#e3e0d5",
+      "text": "#23291f",
+      "text2": "#59614f",
+      "text3": "#7d8471",
+      "accent": "#3f7a4a",
+      "accentSoft": "#e3eee0",
+      "track": "#ecebe3"
+    },
+    "dark": {
+      "bg": "#12150f",
+      "onAccent": "#12150f",
+      "surface": "#1a1e16",
+      "surface2": "#20251b",
+      "border": "#2e3527",
+      "text": "#e9ece3",
+      "text2": "#b7bfa9",
+      "text3": "#8d957f",
+      "accent": "#7fb36b",
+      "accentSoft": "#24331f",
+      "track": "#2a3124"
+    },
+    "palette": [
+      "#3f7a4a",
+      "#c08a2e",
+      "#8a5f3c",
+      "#6f9c5d",
+      "#d6b26a",
+      "#4e6b55",
+      "#a65a33",
+      "#9db88a"
+    ],
+    "icon": "<path d='M12 21v-8'/><path d='M12 13C12 8 8 5 3 5c0 5 4 8 9 8z'/><path d='M12 11c0-4 3-7 9-7 0 5-3 8-9 8'/>"
+  },
+  "latest_sql": "SELECT MAX(data_parto) FROM partos",
+  "filters": [
+    {
+      "id": "estacao",
+      "label": "Estação",
+      "options_sql": "SELECT estacao, COUNT(*) FROM tb_estacao GROUP BY estacao ORDER BY 1"
+    },
+    {
+      "id": "raca",
+      "label": "Raça",
+      "options_sql": "SELECT raca, COUNT(*) FROM tb_matrizes GROUP BY raca ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "categoria",
+      "label": "Categoria",
+      "options_sql": "SELECT categoria, COUNT(*) FROM tb_matrizes GROUP BY categoria ORDER BY COUNT(*) DESC, 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "matrizes",
+      "sql": "SELECT * FROM tb_matrizes",
+      "where": {
+        "raca": "raca",
+        "categoria": "categoria"
+      }
+    },
+    {
+      "name": "estacao",
+      "sql": "SELECT * FROM tb_estacao WHERE id_matriz IN (SELECT id_matriz FROM matrizes)",
+      "where": {
+        "estacao": "estacao"
+      }
+    },
+    {
+      "name": "partos",
+      "sql": "SELECT * FROM tb_partos WHERE id_matriz IN (SELECT id_matriz FROM matrizes)",
+      "where": {
+        "estacao": "estacao"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "Estação",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT (SELECT COUNT(*) FROM estacao), (SELECT SUM(diagnostico = 'Prenhe') FROM estacao), (SELECT AVG(diagnostico = 'Prenhe') FROM estacao), (SELECT COUNT(*) FROM partos), (SELECT AVG(peso_nascer) FROM partos), (SELECT SUM(situacao = 'Vivo') FROM partos) * 1.0 / (SELECT COUNT(*) FROM estacao)",
+          "options": {
+            "items": [
+              {
+                "label": "Matrizes expostas",
+                "fmt": "#,0",
+                "note": "na estação",
+                "note_fmt": null
+              },
+              {
+                "label": "Prenhes",
+                "fmt": "#,0",
+                "note": "diagnóstico positivo",
+                "note_fmt": null
+              },
+              {
+                "label": "Taxa de prenhez",
+                "fmt": "0.0%",
+                "note": "meta de 80%",
+                "note_fmt": null
+              },
+              {
+                "label": "Partos",
+                "fmt": "#,0",
+                "note": "{} de natalidade",
+                "note_fmt": "0.0%"
+              },
+              {
+                "label": "Peso ao nascer",
+                "fmt": "#,0.0 kg",
+                "note": "média dos bezerros",
+                "note_fmt": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "protocolo",
+          "kind": "bars",
+          "title": "Taxa de prenhez por protocolo",
+          "span": 1,
+          "sql": "SELECT protocolo, AVG(diagnostico = 'Prenhe') FROM estacao GROUP BY protocolo",
+          "options": {
+            "fmt": "0.0%",
+            "top": null,
+            "tone": 0
+          }
+        },
+        {
+          "id": "categoria",
+          "kind": "bars",
+          "title": "Taxa de prenhez por categoria",
+          "span": 1,
+          "sql": "SELECT m.categoria, AVG(e.diagnostico = 'Prenhe') FROM estacao e JOIN matrizes m USING (id_matriz) GROUP BY m.categoria",
+          "options": {
+            "fmt": "0.0%",
+            "top": null,
+            "tone": 1
+          }
+        },
+        {
+          "id": "partos",
+          "kind": "timeseries",
+          "title": "Partos por mês",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data_parto) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data_parto) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data_parto), 3, 2) AS l, COUNT(*) FROM partos GROUP BY k",
+          "options": {
+            "series": [
+              {
+                "name": "Partos",
+                "kind": "bar"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        },
+        {
+          "id": "lotes",
+          "kind": "table",
+          "title": "Resultado por lote",
+          "span": 1,
+          "sql": "SELECT m.lote, AVG(e.diagnostico = 'Prenhe'), COUNT(*), SUM(e.diagnostico = 'Prenhe'), (SELECT COUNT(*) FROM partos p JOIN matrizes x USING (id_matriz) WHERE x.lote = m.lote) FROM estacao e JOIN matrizes m USING (id_matriz) GROUP BY m.lote",
+          "options": {
+            "groups": [
+              {
+                "label": "Lote"
+              }
+            ],
+            "values": [
+              {
+                "label": "Prenhez",
+                "fmt": "0.0%"
+              },
+              {
+                "label": "Expostas",
+                "fmt": "#,0"
+              },
+              {
+                "label": "Prenhes",
+                "fmt": "#,0"
+              },
+              {
+                "label": "Partos",
+                "fmt": "#,0"
+              }
+            ],
+            "top": null
+          }
+        }
+      ]
+    }
+  ]
+}

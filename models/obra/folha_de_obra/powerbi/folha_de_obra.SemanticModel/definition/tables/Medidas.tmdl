@@ -1,0 +1,85 @@
+table Medidas
+	lineageTag: efc62aee-fd78-5484-a14e-a123f29ff677
+
+	measure total_geral = ```
+			SUM('tb_folha'[total])
+			```
+		formatString: R$ #,0
+		lineageTag: 236b60c9-145b-564d-a154-3cc3435f030f
+
+	measure mao_de_obra = ```
+			SUM('tb_folha'[total_diaria]) + SUM('tb_folha'[hora_extra])
+			```
+		formatString: R$ #,0
+		lineageTag: e310a2df-9c12-5059-bad6-6522db4e38f2
+
+	measure demais_custos = ```
+			[total_geral] - [mao_de_obra]
+			```
+		formatString: R$ #,0
+		lineageTag: 6678f2df-7b79-5310-bbf0-20ec2a5c6612
+
+	measure dias_trabalhados = ```
+			SUM('tb_folha'[dias_trabalhados])
+			```
+		formatString: #,0
+		lineageTag: 06f85c87-03eb-5f80-adc1-3ca82dd38ba3
+
+	measure custo_medio_dia = ```
+			DIVIDE([mao_de_obra], [dias_trabalhados])
+			```
+		formatString: R$ #,0.00
+		lineageTag: 176ae42e-c122-5780-8a74-fbb50172b4f1
+
+	measure colaboradores = ```
+			DISTINCTCOUNT('tb_folha'[colaborador])
+			```
+		formatString: #,0
+		lineageTag: 5b1dd123-c289-5136-9e82-2809ff2857ca
+
+	measure material = ```
+			SUM('tb_folha'[material])
+			```
+		formatString: R$ #,0
+		lineageTag: bdfb0959-7283-5a2d-aed6-28dddaebf7b3
+
+	measure alimentacao = ```
+			SUM('tb_folha'[alimentacao])
+			```
+		formatString: R$ #,0
+		lineageTag: 1d894da1-9544-50bb-acbd-e613537d2323
+
+	measure combustivel = ```
+			SUM('tb_folha'[combustivel])
+			```
+		formatString: R$ #,0
+		lineageTag: cb60663e-b5fe-56a5-b848-29c91b665802
+
+	measure impostos = ```
+			SUM('tb_folha'[impostos])
+			```
+		formatString: R$ #,0
+		lineageTag: 65cb1153-a7ff-5470-9db0-5a3b4d0e413a
+
+	measure hora_extra = ```
+			SUM('tb_folha'[hora_extra])
+			```
+		formatString: R$ #,0
+		lineageTag: 190bbb1b-60d0-5507-b335-965f0d339970
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 9275f33b-a587-5420-bd57-ccc67f6ff960
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

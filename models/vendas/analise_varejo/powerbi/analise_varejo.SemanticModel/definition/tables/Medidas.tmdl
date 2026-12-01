@@ -1,0 +1,99 @@
+table Medidas
+	lineageTag: 79632750-bd4d-5470-864e-d3456fe07e6c
+
+	measure vendas_brutas = ```
+			SUM('f_vendas'[valor_bruto])
+			```
+		formatString: R$ #,0
+		lineageTag: caad338c-ff87-5408-b390-fd22477a232a
+
+	measure descontos = ```
+			SUM('f_vendas'[desconto])
+			```
+		formatString: R$ #,0
+		lineageTag: 528379b2-44ba-5093-915c-a9452a8aee11
+
+	measure vendas_liquidas = ```
+			SUM('f_vendas'[valor_liquido])
+			```
+		formatString: R$ #,0
+		lineageTag: d181ddea-bf53-5589-b29d-2f6f9d53a509
+
+	measure custo = ```
+			SUM('f_vendas'[custo_total])
+			```
+		formatString: R$ #,0
+		lineageTag: 5b436fbf-5606-5e1f-bef1-1f013eed68f4
+
+	measure margem = ```
+			[vendas_liquidas] - [custo]
+			```
+		formatString: R$ #,0
+		lineageTag: 36950ade-f3e7-5de4-9e64-5b10cb4fd634
+
+	measure margem_pct = ```
+			DIVIDE([margem], [vendas_liquidas])
+			```
+		formatString: 0.0%
+		lineageTag: 90633da7-9b09-5218-be19-d5be66df79cf
+
+	measure unidades = ```
+			SUM('f_vendas'[quantidade])
+			```
+		formatString: #,0
+		lineageTag: cc031198-64c0-55cd-886e-b8535f85c9f0
+
+	measure preco_medio = ```
+			DIVIDE([vendas_liquidas], [unidades])
+			```
+		formatString: R$ #,0.00
+		lineageTag: 3213f407-83bf-5e2d-af81-3f2aeae8d38d
+
+	measure vendas_ano_anterior = ```
+			CALCULATE([vendas_liquidas], DATEADD('calendario'[data], -1, YEAR))
+			```
+		formatString: R$ #,0
+		lineageTag: e8253edf-4b52-5c5e-9cf7-e2ff2d84240d
+
+	measure vendas_ultimo_ano = ```
+			VAR _y = MAX('calendario'[ano])
+			RETURN CALCULATE([vendas_liquidas], 'calendario'[ano] = _y)
+			```
+		formatString: R$ #,0
+		lineageTag: b95003dd-9d24-59ec-8bb2-39de529e9b48
+
+	measure vendas_ano_base = ```
+			VAR _y = MAX('calendario'[ano])
+			RETURN CALCULATE([vendas_liquidas], 'calendario'[ano] = _y - 1)
+			```
+		formatString: R$ #,0
+		lineageTag: 61aca392-ee4f-5558-bdf9-6b31f66d30a5
+
+	measure var_ano_anterior = ```
+			DIVIDE([vendas_ultimo_ano] - [vendas_ano_base], [vendas_ano_base])
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: e8c25603-f26e-517a-8aae-73953a8baa55
+
+	measure pct_promocao = ```
+			DIVIDE(CALCULATE([vendas_liquidas], 'd_promocoes'[tipo] <> "Sem promoção"), [vendas_liquidas])
+			```
+		formatString: 0.0%
+		lineageTag: d9d5222a-8c35-58ce-965c-47dcbaa8b901
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 24a741e3-d840-54b2-8785-74fb36674193
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

@@ -1,0 +1,91 @@
+{
+  "name": "Vendas template",
+  "dataColors": [
+    "#4255d4",
+    "#e0457b",
+    "#14a38b",
+    "#f0a202",
+    "#8a5cf6",
+    "#2b9fd8",
+    "#ef6f3c",
+    "#64748b"
+  ],
+  "background": "#ffffff",
+  "foreground": "#1e2333",
+  "tableAccent": "#4255d4",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#525a72"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#1e2333"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#525a72"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#525a72"
+              }
+            },
+            "fontSize": 11
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#ffffff"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#e2e5ef"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#f4f5fa"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

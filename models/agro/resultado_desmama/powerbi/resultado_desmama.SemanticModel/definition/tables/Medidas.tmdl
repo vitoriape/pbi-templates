@@ -1,0 +1,73 @@
+table Medidas
+	lineageTag: 8f3c3b48-6e40-5ba9-8f9c-d6cc9c764a23
+
+	measure rebanho = ```
+			COUNTROWS('tb_rebanho')
+			```
+		formatString: #,0
+		lineageTag: 773af68b-178f-5410-8700-ce2f730ae87a
+
+	measure desmamados = ```
+			CALCULATE(COUNTROWS('tb_desmame'), NOT ISBLANK('tb_desmame'[data_venda]))
+			```
+		formatString: #,0
+		lineageTag: 35cbf055-7018-5a97-a81e-68153c31981e
+
+	measure faturamento = ```
+			SUM('tb_desmame'[valor_venda])
+			```
+		formatString: R$ #,0
+		lineageTag: ee01b3db-fb71-5d84-8ef0-22a382d6707d
+
+	measure meta_faturamento = ```
+			[rebanho] * 3500
+			```
+		formatString: R$ #,0
+		lineageTag: 71607a25-57f1-5df1-80f4-c5e9a9331def
+
+	measure peso_medio = ```
+			AVERAGE('tb_desmame'[peso_venda])
+			```
+		formatString: #,0.0 kg
+		lineageTag: 358c5cea-2d85-5114-b4f3-81e3df9b94ba
+
+	measure preco_medio_kg = ```
+			DIVIDE([faturamento], SUM('tb_desmame'[peso_venda]))
+			```
+		formatString: R$ #,0.00
+		lineageTag: 6a84c738-0d80-5a56-a710-fec3215dbe5f
+
+	measure baixas = ```
+			COUNTROWS('tb_baixas')
+			```
+		formatString: #,0
+		lineageTag: 74b86cd3-0392-5053-b81f-eeb92d22db88
+
+	measure mortalidade = ```
+			DIVIDE([baixas], [rebanho])
+			```
+		formatString: 0.0%
+		lineageTag: f6268daa-128c-595d-be76-d36e1cdb3309
+
+	measure meta_desmame = ```
+			[rebanho] * 0.85
+			```
+		formatString: #,0
+		lineageTag: 9aacf7f6-efd9-5736-9c70-23c03499c611
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 71736b7e-fab8-597c-ad2f-c0d0fd794caf
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source
