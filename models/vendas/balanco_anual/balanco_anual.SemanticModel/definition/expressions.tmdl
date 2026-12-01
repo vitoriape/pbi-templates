@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\models\vendas\balanco_anual" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 11c9e571-0fc5-5d96-b177-028325358993
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\balanco_anual.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: 24628c85-bfd1-585a-8206-e1e7c94a775b
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM tb_produtos LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\balanco_anual.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: f4d48aef-c4f0-5bb2-aece-6f6661e5140a
+
+	annotation PBI_ResultType = Function

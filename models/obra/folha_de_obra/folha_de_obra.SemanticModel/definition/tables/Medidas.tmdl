@@ -1,0 +1,253 @@
+table Medidas
+	lineageTag: efc62aee-fd78-5484-a14e-a123f29ff677
+
+	measure total_geral = ```
+			SUM('tb_folha'[total])
+			```
+		formatString: R$ #,0
+		lineageTag: 236b60c9-145b-564d-a154-3cc3435f030f
+
+	measure mao_de_obra = ```
+			SUM('tb_folha'[total_diaria]) + SUM('tb_folha'[hora_extra])
+			```
+		formatString: R$ #,0
+		lineageTag: e310a2df-9c12-5059-bad6-6522db4e38f2
+
+	measure demais_custos = ```
+			[total_geral] - [mao_de_obra]
+			```
+		formatString: R$ #,0
+		lineageTag: 6678f2df-7b79-5310-bbf0-20ec2a5c6612
+
+	measure dias_trabalhados = ```
+			SUM('tb_folha'[dias_trabalhados])
+			```
+		formatString: #,0
+		lineageTag: 06f85c87-03eb-5f80-adc1-3ca82dd38ba3
+
+	measure custo_medio_dia = ```
+			DIVIDE([mao_de_obra], [dias_trabalhados])
+			```
+		formatString: R$ #,0.00
+		lineageTag: 176ae42e-c122-5780-8a74-fbb50172b4f1
+
+	measure colaboradores = ```
+			DISTINCTCOUNT('tb_folha'[colaborador])
+			```
+		formatString: #,0
+		lineageTag: 5b1dd123-c289-5136-9e82-2809ff2857ca
+
+	measure material = ```
+			SUM('tb_folha'[material])
+			```
+		formatString: R$ #,0
+		lineageTag: bdfb0959-7283-5a2d-aed6-28dddaebf7b3
+
+	measure alimentacao = ```
+			SUM('tb_folha'[alimentacao])
+			```
+		formatString: R$ #,0
+		lineageTag: 1d894da1-9544-50bb-acbd-e613537d2323
+
+	measure combustivel = ```
+			SUM('tb_folha'[combustivel])
+			```
+		formatString: R$ #,0
+		lineageTag: cb60663e-b5fe-56a5-b848-29c91b665802
+
+	measure impostos = ```
+			SUM('tb_folha'[impostos])
+			```
+		formatString: R$ #,0
+		lineageTag: 65cb1153-a7ff-5470-9db0-5a3b4d0e413a
+
+	measure hora_extra = ```
+			SUM('tb_folha'[hora_extra])
+			```
+		formatString: R$ #,0
+		lineageTag: 190bbb1b-60d0-5507-b335-965f0d339970
+
+	measure html_header = ```
+			VAR _d = MAX('tb_folha'[semana])
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='hd'><div><h1>Folha de Obra</h1><p>Custos de mão de obra por projeto, centro de custos e função</p></div><span>"
+			        & IF(ISBLANK(_d), "Sem dados", "Dados até " & FORMAT(_d, "dd/MM/yyyy")) & "</span></div>"
+			```
+		displayFolder: HTML
+		lineageTag: 4de9afcd-bee2-505b-bf34-c37dd08df134
+
+	measure html_kpis = ```
+			VAR _k0 = [total_geral]
+			VAR _k1 = [mao_de_obra]
+			VAR _k2 = [dias_trabalhados]
+			VAR _k3 = [custo_medio_dia]
+			VAR _k4 = [colaboradores]
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='kp'>" & "<div style='--c:#2563eb'><span>Total geral</span><b>" & IF(ISBLANK(_k0), "–", FORMAT(_k0, "R$ #,0")) & "</b><small>" & "todos os custos da folha" & "</small></div>"
+			        & "<div style='--c:#16a34a'><span>Mão de obra</span><b>" & IF(ISBLANK(_k1), "–", FORMAT(_k1, "R$ #,0")) & "</b><small>" & FORMAT(DIVIDE([mao_de_obra], [total_geral]), "0%") & " do total" & "</small></div>"
+			        & "<div style='--c:#f59e0b'><span>Dias trabalhados</span><b>" & IF(ISBLANK(_k2), "–", FORMAT(_k2, "#,0")) & "</b><small>" & "diárias pagas" & "</small></div>"
+			        & "<div style='--c:#db2777'><span>Custo médio/dia</span><b>" & IF(ISBLANK(_k3), "–", FORMAT(_k3, "R$ #,0.00")) & "</b><small>" & "mão de obra por diária" & "</small></div>"
+			        & "<div style='--c:#7c3aed'><span>Colaboradores</span><b>" & IF(ISBLANK(_k4), "–", FORMAT(_k4, "#,0")) & "</b><small>" & "distintos no período" & "</small></div>" & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: a543ffcb-edd5-53bb-9468-8e13ed9051c8
+
+	measure html_kpis_custos = ```
+			VAR _k0 = [material]
+			VAR _k1 = [alimentacao]
+			VAR _k2 = [combustivel]
+			VAR _k3 = [impostos]
+			VAR _k4 = [hora_extra]
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='kp'>" & "<div style='--c:#2563eb'><span>Material</span><b>" & IF(ISBLANK(_k0), "–", FORMAT(_k0, "R$ #,0")) & "</b><small>" & "compras na obra" & "</small></div>"
+			        & "<div style='--c:#16a34a'><span>Alimentação</span><b>" & IF(ISBLANK(_k1), "–", FORMAT(_k1, "R$ #,0")) & "</b><small>" & "refeições" & "</small></div>"
+			        & "<div style='--c:#f59e0b'><span>Combustível</span><b>" & IF(ISBLANK(_k2), "–", FORMAT(_k2, "R$ #,0")) & "</b><small>" & "deslocamentos" & "</small></div>"
+			        & "<div style='--c:#db2777'><span>Impostos</span><b>" & IF(ISBLANK(_k3), "–", FORMAT(_k3, "R$ #,0")) & "</b><small>" & "encargos" & "</small></div>"
+			        & "<div style='--c:#7c3aed'><span>Hora extra</span><b>" & IF(ISBLANK(_k4), "–", FORMAT(_k4, "R$ #,0")) & "</b><small>" & "adicional" & "</small></div>" & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: d4a63727-9348-5662-9a0b-ec7cc470d31f
+
+	measure html_mensal = ```
+			VAR _t = FILTER(ADDCOLUMNS(SUMMARIZE('calendario', 'calendario'[ano_mes_num], 'calendario'[mes_ano]), "@s0", [mao_de_obra], "@s1", [demais_custos]), NOT ISBLANK([@s0]) || NOT ISBLANK([@s1]))
+			VAR _x = ADDCOLUMNS(_t, "@i", RANKX(_t, 'calendario'[ano_mes_num], , ASC, Dense))
+			VAR _n = COUNTROWS(_t)
+			VAR _m0 = MAXX(_t, [@s0])
+			VAR _m1 = MAXX(_t, [@s1])
+			VAR _max = MAX(MAX(0, COALESCE(_m0, 0)), COALESCE(_m1, 0))
+			VAR _bw = DIVIDE(560, _n)
+			VAR _step = MAX(1, CEILING(DIVIDE(_n, 12), 1))
+			VAR _svg =
+			    "<svg viewBox='0 0 600 220' style='width:100%;flex:1;min-height:0'><line x1='40' x2='600' y1='25' y2='25' stroke='#eef2f7'/><line x1='40' x2='600' y1='80' y2='80' stroke='#eef2f7'/><line x1='40' x2='600' y1='135' y2='135' stroke='#eef2f7'/><line x1='40' x2='600' y1='190' y2='190' stroke='#eef2f7'/>"
+			        & "<text x='36' y='29' font-size='10' fill='#94a3b8' text-anchor='end'>" & FORMAT(_max, "R$ #,0") & "</text>"
+			        & CONCATENATEX(FILTER(_x, NOT ISBLANK([@s0])),
+			            "<rect x='" & FORMAT(40 + ([@i] - 1) * _bw + _bw * 0.15 + 0 * _bw * 0.7 / 2, "0.0", "en-US") & "' y='" & FORMAT(190 - DIVIDE([@s0], _max) * 165, "0.0", "en-US") & "' width='" & FORMAT(_bw * 0.7 / 2, "0.0", "en-US")
+			                & "' height='" & FORMAT(DIVIDE([@s0], _max) * 165, "0.0", "en-US") & "' rx='2' fill='#2563eb'><title>" & 'calendario'[mes_ano] & ": " & FORMAT([@s0], "R$ #,0") & "</title></rect>",
+			            "", 'calendario'[ano_mes_num], ASC)
+			        & CONCATENATEX(FILTER(_x, NOT ISBLANK([@s1])),
+			            "<rect x='" & FORMAT(40 + ([@i] - 1) * _bw + _bw * 0.15 + 1 * _bw * 0.7 / 2, "0.0", "en-US") & "' y='" & FORMAT(190 - DIVIDE([@s1], _max) * 165, "0.0", "en-US") & "' width='" & FORMAT(_bw * 0.7 / 2, "0.0", "en-US")
+			                & "' height='" & FORMAT(DIVIDE([@s1], _max) * 165, "0.0", "en-US") & "' rx='2' fill='#f59e0b'><title>" & 'calendario'[mes_ano] & ": " & FORMAT([@s1], "R$ #,0") & "</title></rect>",
+			            "", 'calendario'[ano_mes_num], ASC)
+			        & CONCATENATEX(FILTER(_x, MOD([@i] - 1, _step) = 0),
+			            "<text x='" & FORMAT(40 + ([@i] - 0.5) * _bw, "0.0", "en-US") & "' y='212' font-size='10' fill='#94a3b8' text-anchor='middle'>" & 'calendario'[mes_ano] & "</text>",
+			            "", 'calendario'[ano_mes_num], ASC)
+			        & "</svg>"
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Custo mensal</h3>" & "<div class='lg'><span><i style='background:#2563eb'></i>Mão de obra</span><span><i style='background:#f59e0b'></i>Demais custos</span></div>" & IF(_n = 0 || _max = 0, "<p class='e'>Sem dados para os filtros</p>", _svg) & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 65202648-1a9b-5a91-8c65-d35f28afcc47
+
+	measure html_projeto = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('tb_folha'[projeto]), "@v", [total_geral]), NOT ISBLANK([@v]) && [@v] <> 0)
+			VAR _r = _t
+			VAR _max = MAXX(_r, ABS([@v]))
+			VAR _body =
+			    CONCATENATEX(
+			        _r,
+			        "<div class='br'><span title='" & 'tb_folha'[projeto] & "'>" & 'tb_folha'[projeto] & "</span><div class='tr'><i style='--c:#2563eb;width:"
+			            & FORMAT(DIVIDE(ABS([@v]), _max) * 100, "0.0", "en-US") & "%'></i></div><b>" & FORMAT([@v], "R$ #,0") & "</b></div>",
+			        "",
+			        [@v], DESC
+			    )
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Total por projeto</h3>" & IF(ISBLANK(_max), "<p class='e'>Sem dados para os filtros</p>", "<div class='bs'>" & _body & "</div>") & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 39dcce54-fe9f-5360-8ac2-57cbeb224cde
+
+	measure html_funcao = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('tb_folha'[funcao]), "@v", [mao_de_obra]), NOT ISBLANK([@v]) && [@v] <> 0)
+			VAR _r = _t
+			VAR _max = MAXX(_r, ABS([@v]))
+			VAR _body =
+			    CONCATENATEX(
+			        _r,
+			        "<div class='br'><span title='" & 'tb_folha'[funcao] & "'>" & 'tb_folha'[funcao] & "</span><div class='tr'><i style='--c:#16a34a;width:"
+			            & FORMAT(DIVIDE(ABS([@v]), _max) * 100, "0.0", "en-US") & "%'></i></div><b>" & FORMAT([@v], "R$ #,0") & "</b></div>",
+			        "",
+			        [@v], DESC
+			    )
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Mão de obra por função</h3>" & IF(ISBLANK(_max), "<p class='e'>Sem dados para os filtros</p>", "<div class='bs'>" & _body & "</div>") & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: b84ef32d-ccaf-5daa-804d-dbf5a4734b99
+
+	measure html_pagamento = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('tb_folha'[tipo_pagamento]), "@v", [total_geral]), [@v] > 0)
+			VAR _tot = SUMX(_t, [@v])
+			VAR _label = FORMAT(_tot, "R$ #,0")
+			VAR _p = ADDCOLUMNS(_t, "@p", DIVIDE([@v], _tot) * 100)
+			VAR _s =
+			    ADDCOLUMNS(
+			        _p,
+			        "@o", VAR _v = [@v] VAR _c = 'tb_folha'[tipo_pagamento] RETURN SUMX(FILTER(_p, [@v] > _v || ([@v] = _v && 'tb_folha'[tipo_pagamento] < _c)), [@p]),
+			        "@i", VAR _v = [@v] VAR _c = 'tb_folha'[tipo_pagamento] RETURN COUNTROWS(FILTER(_p, [@v] > _v || ([@v] = _v && 'tb_folha'[tipo_pagamento] < _c))) + 0
+			    )
+			VAR _rings =
+			    CONCATENATEX(
+			        _s,
+			        "<circle cx='21' cy='21' r='15.915' fill='none' stroke-width='6' stroke='" & MID("#2563eb,#16a34a,#f59e0b,#db2777,#7c3aed,#0891b2,#dc2626,#65a30d", MOD([@i], 8) * 8 + 1, 7)
+			            & "' stroke-dasharray='" & FORMAT([@p], "0.0", "en-US") & " " & FORMAT(100 - [@p], "0.0", "en-US")
+			            & "' stroke-dashoffset='" & FORMAT(25 - [@o], "0.0", "en-US") & "'><title>" & 'tb_folha'[tipo_pagamento] & ": " & FORMAT([@v], "R$ #,0") & "</title></circle>",
+			        "", [@i], ASC
+			    )
+			VAR _legend =
+			    CONCATENATEX(
+			        TOPN(7, _s, [@v], DESC),
+			        "<li><i style='background:" & MID("#2563eb,#16a34a,#f59e0b,#db2777,#7c3aed,#0891b2,#dc2626,#65a30d", MOD([@i], 8) * 8 + 1, 7) & "'></i><span>" & 'tb_folha'[tipo_pagamento] & "</span><b>" & FORMAT(DIVIDE([@p], 100), "0%") & "</b></li>",
+			        "", [@i], ASC
+			    )
+			VAR _chart =
+			    "<div class='dn'><svg viewBox='0 0 42 42'><circle cx='21' cy='21' r='15.915' fill='none' stroke='#eef2f7' stroke-width='6'/>"
+			        & _rings
+			        & "<text x='21' y='20.5' font-size='" & IF(LEN(_label) > 10, "2.6", IF(LEN(_label) > 7, "3.2", "4.2"))
+			        & "' font-weight='700' text-anchor='middle' fill='#1f2937'>" & _label & "</text>"
+			        & "<text x='21' y='25' font-size='2.6' text-anchor='middle' fill='#94a3b8'>total</text></svg><ul>" & _legend & "</ul></div>"
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Tipo de pagamento</h3>" & IF(ISBLANK(_tot), "<p class='e'>Sem dados para os filtros</p>", _chart) & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 76677a5a-bf3e-5d9d-87d4-d1eac65cd652
+
+	measure html_centros = ```
+			VAR _t = ADDCOLUMNS(SUMMARIZE('tb_folha', 'tb_folha'[cc_superior], 'tb_folha'[centro_custos]), "@0", [total_geral], "@1", [mao_de_obra], "@2", [material], "@3", [dias_trabalhados])
+			VAR _f = FILTER(_t, NOT ISBLANK([@0]))
+			VAR _r = _f
+			VAR _mx = MAXX(_r, [@0])
+			VAR _body = CONCATENATEX(_r, "<tr>" & "<td>" & 'tb_folha'[cc_superior] & "</td>" & "<td>" & 'tb_folha'[centro_custos] & "</td>" & "<td class='n' style='background:linear-gradient(90deg,#dbeafe " & FORMAT(DIVIDE([@0], _mx) * 100, "0.0", "en-US") & "%,transparent 0)'>" & FORMAT([@0], "R$ #,0") & "</td>" & "<td class='n'>" & FORMAT([@1], "R$ #,0") & "</td>" & "<td class='n'>" & FORMAT([@2], "R$ #,0") & "</td>" & "<td class='n'>" & FORMAT([@3], "#,0") & "</td>" & "</tr>", "", [@0], DESC)
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Custos por centro de custos</h3>" & "<div class='tb'><table><thead><tr><th>Grupo</th><th>Centro de custos</th><th class='n'>Total</th><th class='n'>Mão de obra</th><th class='n'>Material</th><th class='n'>Dias</th></tr></thead><tbody>" & _body & "</tbody></table></div>" & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 095cfd46-26a1-521a-8eb2-f18fdde050a7
+
+	measure html_colaboradores = ```
+			VAR _t = ADDCOLUMNS(SUMMARIZE('tb_folha', 'tb_folha'[colaborador], 'tb_folha'[funcao]), "@0", [total_geral], "@1", [dias_trabalhados], "@2", [custo_medio_dia])
+			VAR _f = FILTER(_t, NOT ISBLANK([@0]))
+			VAR _r = TOPN(30, _f, [@0], DESC)
+			VAR _mx = MAXX(_r, [@0])
+			VAR _body = CONCATENATEX(_r, "<tr>" & "<td>" & 'tb_folha'[colaborador] & "</td>" & "<td>" & 'tb_folha'[funcao] & "</td>" & "<td class='n' style='background:linear-gradient(90deg,#dbeafe " & FORMAT(DIVIDE([@0], _mx) * 100, "0.0", "en-US") & "%,transparent 0)'>" & FORMAT([@0], "R$ #,0") & "</td>" & "<td class='n'>" & FORMAT([@1], "#,0") & "</td>" & "<td class='n'>" & FORMAT([@2], "R$ #,0.00") & "</td>" & "</tr>", "", [@0], DESC)
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Maiores custos por colaborador</h3>" & "<div class='tb'><table><thead><tr><th>Colaborador</th><th>Função</th><th class='n'>Total</th><th class='n'>Dias</th><th class='n'>Custo/dia</th></tr></thead><tbody>" & _body & "</tbody></table></div>" & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 997d4ff2-e958-5faa-a72c-45dd64ad21df
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 9275f33b-a587-5420-bd57-ccc67f6ff960
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

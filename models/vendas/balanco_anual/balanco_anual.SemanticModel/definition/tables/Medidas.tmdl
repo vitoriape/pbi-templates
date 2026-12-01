@@ -1,0 +1,196 @@
+table Medidas
+	lineageTag: 5e954466-88ca-57d5-934d-c7cd87f1cd6f
+
+	measure faturamento = ```
+			SUM('tb_vendas'[faturamento])
+			```
+		formatString: R$ #,0
+		lineageTag: 166308db-cb59-569e-a0d8-a263c845b254
+
+	measure quantidade = ```
+			SUM('tb_vendas'[quantidade])
+			```
+		formatString: #,0
+		lineageTag: b796fb5d-4873-5c2a-a2d7-8c7d8a6c3b84
+
+	measure custo = ```
+			SUM('tb_vendas'[custo])
+			```
+		formatString: R$ #,0
+		lineageTag: 338a2834-4eef-5c62-b169-cf8543e37687
+
+	measure lucro = ```
+			[faturamento] - [custo]
+			```
+		formatString: R$ #,0
+		lineageTag: c6c2b55f-3567-5a8b-91a4-bb43af527808
+
+	measure rentabilidade = ```
+			DIVIDE([lucro], [faturamento])
+			```
+		formatString: 0.0%
+		lineageTag: d4c7eb5e-8e5f-5c02-9a95-70c6bb0de5de
+
+	measure meta = ```
+			SUM('tb_metas'[meta])
+			```
+		formatString: R$ #,0
+		lineageTag: cdbc57bf-0f1c-5278-beab-fbc7409c8b46
+
+	measure atingimento = ```
+			DIVIDE([faturamento], [meta])
+			```
+		formatString: 0.0%
+		lineageTag: a19d7f5a-02e5-5317-a163-f02e6a74d598
+
+	measure ticket_medio = ```
+			DIVIDE([faturamento], COUNTROWS('tb_vendas'))
+			```
+		formatString: R$ #,0.00
+		lineageTag: b3d2bc96-e7f5-59b5-b98a-5fa6f890e83b
+
+	measure html_header = ```
+			VAR _d = MAX('tb_vendas'[data])
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='hd'><div><h1>Balanço Anual de Vendas</h1><p>Faturamento, metas e rentabilidade por loja e produto</p></div><span>"
+			        & IF(ISBLANK(_d), "Sem dados", "Dados até " & FORMAT(_d, "dd/MM/yyyy")) & "</span></div>"
+			```
+		displayFolder: HTML
+		lineageTag: c1ad4790-2808-51b0-98d4-214712f0ee45
+
+	measure html_kpis = ```
+			VAR _k0 = [faturamento]
+			VAR _k1 = [meta]
+			VAR _k2 = [atingimento]
+			VAR _k3 = [lucro]
+			VAR _k4 = [rentabilidade]
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='kp'>" & "<div style='--c:#2563eb'><span>Faturamento</span><b>" & IF(ISBLANK(_k0), "–", FORMAT(_k0, "R$ #,0")) & "</b><small>" & FORMAT([quantidade], "#,0") & " itens vendidos" & "</small></div>"
+			        & "<div style='--c:#16a34a'><span>Meta</span><b>" & IF(ISBLANK(_k1), "–", FORMAT(_k1, "R$ #,0")) & "</b><small>" & "soma das metas das lojas" & "</small></div>"
+			        & "<div style='--c:#f59e0b'><span>Atingimento</span><b>" & IF(ISBLANK(_k2), "–", FORMAT(_k2, "0.0%")) & "</b><small>" & "faturamento / meta" & "</small></div>"
+			        & "<div style='--c:#db2777'><span>Lucro</span><b>" & IF(ISBLANK(_k3), "–", FORMAT(_k3, "R$ #,0")) & "</b><small>" & "faturamento - custo" & "</small></div>"
+			        & "<div style='--c:#7c3aed'><span>Rentabilidade</span><b>" & IF(ISBLANK(_k4), "–", FORMAT(_k4, "0.0%")) & "</b><small>" & "ticket médio " & FORMAT([ticket_medio], "R$ #,0") & "</small></div>" & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 4220d407-0d08-5455-a76b-1cf952b47518
+
+	measure html_mensal = ```
+			VAR _t = FILTER(ADDCOLUMNS(SUMMARIZE('calendario', 'calendario'[ano_mes_num], 'calendario'[mes_ano]), "@s0", [faturamento], "@s1", [meta]), NOT ISBLANK([@s0]) || NOT ISBLANK([@s1]))
+			VAR _x = ADDCOLUMNS(_t, "@i", RANKX(_t, 'calendario'[ano_mes_num], , ASC, Dense))
+			VAR _n = COUNTROWS(_t)
+			VAR _m0 = MAXX(_t, [@s0])
+			VAR _m1 = MAXX(_t, [@s1])
+			VAR _max = MAX(MAX(0, COALESCE(_m0, 0)), COALESCE(_m1, 0))
+			VAR _bw = DIVIDE(560, _n)
+			VAR _step = MAX(1, CEILING(DIVIDE(_n, 12), 1))
+			VAR _svg =
+			    "<svg viewBox='0 0 600 220' style='width:100%;flex:1;min-height:0'><line x1='40' x2='600' y1='25' y2='25' stroke='#eef2f7'/><line x1='40' x2='600' y1='80' y2='80' stroke='#eef2f7'/><line x1='40' x2='600' y1='135' y2='135' stroke='#eef2f7'/><line x1='40' x2='600' y1='190' y2='190' stroke='#eef2f7'/>"
+			        & "<text x='36' y='29' font-size='10' fill='#94a3b8' text-anchor='end'>" & FORMAT(_max, "R$ #,0") & "</text>"
+			        & CONCATENATEX(FILTER(_x, NOT ISBLANK([@s0])),
+			            "<rect x='" & FORMAT(40 + ([@i] - 1) * _bw + _bw * 0.15 + 0 * _bw * 0.7 / 1, "0.0", "en-US") & "' y='" & FORMAT(190 - DIVIDE([@s0], _max) * 165, "0.0", "en-US") & "' width='" & FORMAT(_bw * 0.7 / 1, "0.0", "en-US")
+			                & "' height='" & FORMAT(DIVIDE([@s0], _max) * 165, "0.0", "en-US") & "' rx='2' fill='#2563eb'><title>" & 'calendario'[mes_ano] & ": " & FORMAT([@s0], "R$ #,0") & "</title></rect>",
+			            "", 'calendario'[ano_mes_num], ASC)
+			        & "<polyline fill='none' stroke='#f59e0b' stroke-width='2.5' stroke-linejoin='round' points='"
+			            & CONCATENATEX(FILTER(_x, NOT ISBLANK([@s1])), FORMAT(40 + ([@i] - 0.5) * _bw, "0.0", "en-US") & "," & FORMAT(190 - DIVIDE([@s1], _max) * 165, "0.0", "en-US"), " ", 'calendario'[ano_mes_num], ASC) & "'/>"
+			            & CONCATENATEX(FILTER(_x, NOT ISBLANK([@s1])),
+			                "<circle cx='" & FORMAT(40 + ([@i] - 0.5) * _bw, "0.0", "en-US") & "' cy='" & FORMAT(190 - DIVIDE([@s1], _max) * 165, "0.0", "en-US") & "' r='3' fill='#fff' stroke='#f59e0b' stroke-width='2'><title>"
+			                    & 'calendario'[mes_ano] & ": " & FORMAT([@s1], "R$ #,0") & "</title></circle>", "", 'calendario'[ano_mes_num], ASC)
+			        & CONCATENATEX(FILTER(_x, MOD([@i] - 1, _step) = 0),
+			            "<text x='" & FORMAT(40 + ([@i] - 0.5) * _bw, "0.0", "en-US") & "' y='212' font-size='10' fill='#94a3b8' text-anchor='middle'>" & 'calendario'[mes_ano] & "</text>",
+			            "", 'calendario'[ano_mes_num], ASC)
+			        & "</svg>"
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Faturamento x meta</h3>" & "<div class='lg'><span><i style='background:#2563eb'></i>Faturamento</span><span><i style='background:#f59e0b'></i>Meta</span></div>" & IF(_n = 0 || _max = 0, "<p class='e'>Sem dados para os filtros</p>", _svg) & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 8b3f5d44-64d5-575d-86f7-76f88370225e
+
+	measure html_produtos = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('tb_produtos'[produto]), "@v", [faturamento]), NOT ISBLANK([@v]) && [@v] <> 0)
+			VAR _r = TOPN(10, _t, [@v], DESC)
+			VAR _max = MAXX(_r, ABS([@v]))
+			VAR _body =
+			    CONCATENATEX(
+			        _r,
+			        "<div class='br'><span title='" & 'tb_produtos'[produto] & "'>" & 'tb_produtos'[produto] & "</span><div class='tr'><i style='--c:#2563eb;width:"
+			            & FORMAT(DIVIDE(ABS([@v]), _max) * 100, "0.0", "en-US") & "%'></i></div><b>" & FORMAT([@v], "R$ #,0") & "</b></div>",
+			        "",
+			        [@v], DESC
+			    )
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Top 10 produtos</h3>" & IF(ISBLANK(_max), "<p class='e'>Sem dados para os filtros</p>", "<div class='bs'>" & _body & "</div>") & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 5bcd1c54-4f98-5b25-94c1-4959da59280d
+
+	measure html_categorias = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('tb_produtos'[categoria]), "@v", [faturamento]), [@v] > 0)
+			VAR _tot = SUMX(_t, [@v])
+			VAR _label = FORMAT(_tot, "R$ #,0")
+			VAR _p = ADDCOLUMNS(_t, "@p", DIVIDE([@v], _tot) * 100)
+			VAR _s =
+			    ADDCOLUMNS(
+			        _p,
+			        "@o", VAR _v = [@v] VAR _c = 'tb_produtos'[categoria] RETURN SUMX(FILTER(_p, [@v] > _v || ([@v] = _v && 'tb_produtos'[categoria] < _c)), [@p]),
+			        "@i", VAR _v = [@v] VAR _c = 'tb_produtos'[categoria] RETURN COUNTROWS(FILTER(_p, [@v] > _v || ([@v] = _v && 'tb_produtos'[categoria] < _c))) + 0
+			    )
+			VAR _rings =
+			    CONCATENATEX(
+			        _s,
+			        "<circle cx='21' cy='21' r='15.915' fill='none' stroke-width='6' stroke='" & MID("#2563eb,#16a34a,#f59e0b,#db2777,#7c3aed,#0891b2,#dc2626,#65a30d", MOD([@i], 8) * 8 + 1, 7)
+			            & "' stroke-dasharray='" & FORMAT([@p], "0.0", "en-US") & " " & FORMAT(100 - [@p], "0.0", "en-US")
+			            & "' stroke-dashoffset='" & FORMAT(25 - [@o], "0.0", "en-US") & "'><title>" & 'tb_produtos'[categoria] & ": " & FORMAT([@v], "R$ #,0") & "</title></circle>",
+			        "", [@i], ASC
+			    )
+			VAR _legend =
+			    CONCATENATEX(
+			        TOPN(7, _s, [@v], DESC),
+			        "<li><i style='background:" & MID("#2563eb,#16a34a,#f59e0b,#db2777,#7c3aed,#0891b2,#dc2626,#65a30d", MOD([@i], 8) * 8 + 1, 7) & "'></i><span>" & 'tb_produtos'[categoria] & "</span><b>" & FORMAT(DIVIDE([@p], 100), "0%") & "</b></li>",
+			        "", [@i], ASC
+			    )
+			VAR _chart =
+			    "<div class='dn'><svg viewBox='0 0 42 42'><circle cx='21' cy='21' r='15.915' fill='none' stroke='#eef2f7' stroke-width='6'/>"
+			        & _rings
+			        & "<text x='21' y='20.5' font-size='" & IF(LEN(_label) > 10, "2.6", IF(LEN(_label) > 7, "3.2", "4.2"))
+			        & "' font-weight='700' text-anchor='middle' fill='#1f2937'>" & _label & "</text>"
+			        & "<text x='21' y='25' font-size='2.6' text-anchor='middle' fill='#94a3b8'>faturamento</text></svg><ul>" & _legend & "</ul></div>"
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Faturamento por categoria</h3>" & IF(ISBLANK(_tot), "<p class='e'>Sem dados para os filtros</p>", _chart) & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 3b3656f0-28f0-56fa-9fd1-068e91e1e756
+
+	measure html_lojas = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('tb_lojas'[loja]), "@v", [atingimento]), NOT ISBLANK([@v]) && [@v] <> 0)
+			VAR _r = _t
+			VAR _max = MAXX(_r, ABS([@v]))
+			VAR _body =
+			    CONCATENATEX(
+			        _r,
+			        "<div class='br'><span title='" & 'tb_lojas'[loja] & "'>" & 'tb_lojas'[loja] & "</span><div class='tr'><i style='--c:#16a34a;width:"
+			            & FORMAT(DIVIDE(ABS([@v]), _max) * 100, "0.0", "en-US") & "%'></i></div><b>" & FORMAT([@v], "0.0%") & "</b></div>",
+			        "",
+			        [@v], DESC
+			    )
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Atingimento da meta por loja</h3>" & IF(ISBLANK(_max), "<p class='e'>Sem dados para os filtros</p>", "<div class='bs'>" & _body & "</div>") & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 4e99f9d5-4251-5f92-a86b-b377c2477f89
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: d29b143d-6db9-502b-8a3c-6617367e3f1d
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\models\agro\inventario_bovino" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8e16eb53-53c9-5647-b339-79e99ccfa042
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\inventario_bovino.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: a41c70cd-a1bb-52db-80b7-07a78116cbf6
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM tb_propriedades LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\inventario_bovino.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: 80286539-b94d-5582-9b6c-0c1aa89f4b77
+
+	annotation PBI_ResultType = Function
