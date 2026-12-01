@@ -116,8 +116,10 @@ td.lead { background-image: linear-gradient(90deg, var(--accent-soft) var(--p), 
 .progress-row .track { grid-column: 1 / -1; height: 14px; }
 .progress-row small { grid-column: 1 / -1; color: var(--text-3); font-size: 13.5px; }
 
-.map { height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-.card.kind-map { min-height: 480px; }
+.map { height: 520px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.card.kind-map { min-height: 580px; }
+.swatches { display: inline-flex; gap: 2px; margin-right: 5px; }
+.swatches .swatch { margin-right: 0; }
 .leaflet-container { font-family: var(--font); font-size: 13px; }
 .leaflet-control-layers { border-radius: 10px !important; font-size: 13px; }
 .leaflet-control-layers label { display: flex; align-items: center; gap: 4px; }

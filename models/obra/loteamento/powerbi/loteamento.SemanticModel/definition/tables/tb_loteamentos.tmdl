@@ -1,0 +1,77 @@
+table tb_loteamentos
+	lineageTag: 3c61788f-d29d-54ad-b556-e1a755383716
+
+	column codigo
+		dataType: string
+		lineageTag: 772bbf9c-9d7c-58b0-9ae3-583a1bcf9314
+		summarizeBy: none
+		sourceColumn: codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 4901541d-f626-5d14-8d41-1bc68ad9c5a4
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: 7c0f8496-979b-51d4-8f31-49594a66c9bd
+		summarizeBy: none
+		sourceColumn: situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column fechamento
+		dataType: string
+		lineageTag: 07d7d07b-9868-5a7f-a630-fc898bfa5e53
+		summarizeBy: none
+		sourceColumn: fechamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipologia
+		dataType: string
+		lineageTag: b1438446-cb0f-5cad-abc5-d6ab2d9c04b1
+		summarizeBy: none
+		sourceColumn: tipologia
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_alvara
+		dataType: int64
+		formatString: 0
+		lineageTag: d4701668-7117-5458-a86d-7c169a3cfbb4
+		summarizeBy: none
+		sourceColumn: ano_alvara
+
+		annotation SummarizationSetBy = Automatic
+
+	column lotes_cadastro
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9014f646-133c-5830-9fc4-de5ac54e404a
+		summarizeBy: sum
+		sourceColumn: lotes_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column poligono
+		dataType: string
+		lineageTag: 3648a1e0-7e0c-5848-95d4-47966c6f81f1
+		summarizeBy: none
+		sourceColumn: poligono
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_loteamentos = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_loteamentos"),
+				    Typed = Table.TransformColumnTypes(Source, {{"codigo", type text}, {"nome", type text}, {"situacao", type text}, {"fechamento", type text}, {"tipologia", type text}, {"ano_alvara", Int64.Type}, {"lotes_cadastro", Int64.Type}, {"poligono", type text}})
+				in
+				    Typed

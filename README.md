@@ -42,7 +42,7 @@ Reports follow three frames, chosen by who reads them:
 | Agro | Resultado da Estação de Monta | Operacional | 1 | tb_estacoes, tb_matrizes, tb_estacao, tb_partos |
 | Departamento Pessoal | Headcount | Painel | 2 | tb_colaboradores |
 | Obra | Folha de Obra | Operacional | 2 | tb_folha |
-| Obra | Loteamento | Resultado | 1 | tb_lotes |
+| Obra | Loteamento | Resultado | 1 | tb_lotes, tb_areas, tb_loteamentos |
 | Vendas | Balanço Anual de Vendas | Painel | 1 | tb_produtos, tb_lojas, tb_vendas, tb_metas |
 | Vendas | Análise de Varejo | Painel | 2 | d_produtos, d_lojas, d_promocoes, f_vendas |
 
@@ -464,7 +464,7 @@ erDiagram
 </details>
 
 <details>
-<summary><strong>Loteamento</strong> · Resultado · Land subdivision sales: lot map coloured by status, sales value (VGV) by month, block and zone.</summary>
+<summary><strong>Loteamento</strong> · Resultado · Land subdivision sales: lots and common areas on the municipal subdivision layer, sales value (VGV) by month and block.</summary>
 
 <br>
 
@@ -473,13 +473,13 @@ erDiagram
 | Custom | [`custom/`](models/obra/loteamento/custom/) | `python models/obra/loteamento/custom/server.py` |
 | Power BI | [`powerbi/`](models/obra/loteamento/powerbi/) | run `set-path.ps1`, then open `loteamento.pbip` |
 
-**Filters:** Zona, Situação, Quadra
+**Filters:** Situação, Quadra
 
 **Loteamento**
 
 <img src="models/obra/loteamento/images/1-loteamento.png" alt="Loteamento: Loteamento" width="100%">
 
-**Data model:** `calendario` (DAX) · `tb_lotes` (240)
+**Data model:** `calendario` (DAX) · `tb_lotes` (50) · `tb_areas` (6) · `tb_loteamentos` (286)
 
 ```mermaid
 erDiagram
@@ -506,9 +506,29 @@ erDiagram
         date data_venda
         string poligono
     }
+    tb_areas {
+        string nome
+        string zona
+        float area_m2
+        float latitude
+        float longitude
+        string poligono
+    }
+    tb_loteamentos {
+        string codigo
+        string nome
+        string situacao
+        string fechamento
+        string tipologia
+        int ano_alvara
+        int lotes_cadastro
+        string poligono
+    }
 ```
 
-**Measures:** `lotes`, `vendidos`, `disponiveis`, `pct_vendido`, `vgv`, `vgv_vendido`, `area_total`, `valor_m2_medio`, `longitude_media`, `latitude_media`
+**Measures:** `lotes`, `vendidos`, `disponiveis`, `pct_vendido`, `vgv`, `vgv_vendido`, `area_total`, `area_media`, `valor_m2_medio`
+
+> Lots are synthetic, laid out inside the registered boundary of subdivision 62 of the municipal subdivision layer (`tb_loteamentos`, the KML used as the map's reference layer), as many as its record lists.
 
 > The sales chart follows the calendar (sale date), so it only counts sold lots; the map and table show every lot.
 

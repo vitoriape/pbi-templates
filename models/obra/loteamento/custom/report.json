@@ -56,11 +56,6 @@
   "latest_sql": "SELECT MAX(data_venda) FROM lotes",
   "filters": [
     {
-      "id": "zona",
-      "label": "Zona",
-      "options_sql": "SELECT zona, COUNT(*) FROM tb_lotes GROUP BY zona ORDER BY COUNT(*) DESC, 1"
-    },
-    {
       "id": "status",
       "label": "Situação",
       "options_sql": "SELECT status, COUNT(*) FROM tb_lotes GROUP BY status ORDER BY COUNT(*) DESC, 1"
@@ -76,7 +71,6 @@
       "name": "lotes",
       "sql": "SELECT * FROM tb_lotes",
       "where": {
-        "zona": "zona",
         "status": "status",
         "quadra": "quadra"
       }
@@ -136,13 +130,25 @@
           "id": "mapa",
           "kind": "map",
           "title": "Mapa de lotes",
-          "span": 1,
-          "sql": "SELECT longitude, latitude, status, lote, poligono, json_array(json_array('Quadra', quadra, ''), json_array('Zona', zona, ''), json_array('Área', area_m2, '#,0 m²'), json_array('Frente', frente_m, '#,0.0 m'), json_array('Valor', valor_total, 'R$ #,0'), json_array('Venda', data_venda, '')) FROM lotes",
+          "span": 2,
+          "sql": "SELECT longitude, latitude, status, 'Lote ' || lote, poligono, json_array(json_array('Quadra', quadra, ''), json_array('Área', area_m2, '#,0 m²'), json_array('Frente', frente_m, '#,0.0 m'), json_array('Valor', valor_total, 'R$ #,0'), json_array('Venda', data_venda, '')), 'lotes' FROM lotes UNION ALL SELECT longitude, latitude, zona, nome, poligono, json_array(json_array('Área', area_m2, '#,0 m²')), 'areas' FROM tb_areas UNION ALL SELECT NULL, NULL, situacao, codigo || '. ' || nome, poligono, json_array(json_array('Situação', situacao, ''), json_array('Fechamento', fechamento, ''), json_array('Tipologia', tipologia, ''), json_array('Alvará', ano_alvara, '0'), json_array('Lotes no cadastro', lotes_cadastro, '#,0')), 'referencia' FROM tb_loteamentos",
           "options": {
             "colours": {
               "Vendido": "#3f8f5a",
               "Reservado": "#e2b354",
               "Disponível": "#7d8a99"
+            },
+            "layer_colours": {
+              "areas": {
+                "Área Verde": "#3a7f2a",
+                "Área Institucional": "#4f6fb3",
+                "Área Reservada": "#a06cc0"
+              },
+              "referencia": {
+                "Regularizado": "#ff7f00",
+                "Irregular": "#ff55ff",
+                "Não informado": "#cbd5e1"
+              }
             }
           }
         },
@@ -182,15 +188,12 @@
           "id": "quadras",
           "kind": "table",
           "title": "Vendas por quadra",
-          "span": 1,
-          "sql": "SELECT quadra, zona, SUM(valor_total), COUNT(*), SUM(status = 'Vendido'), AVG(status = 'Vendido') FROM lotes GROUP BY quadra, zona",
+          "span": 2,
+          "sql": "SELECT quadra, SUM(valor_total), COUNT(*), SUM(status = 'Vendido'), AVG(status = 'Vendido'), AVG(area_m2), SUM(valor_total) / SUM(area_m2) FROM lotes GROUP BY quadra",
           "options": {
             "groups": [
               {
                 "label": "Quadra"
-              },
-              {
-                "label": "Zona"
               }
             ],
             "values": [
@@ -209,6 +212,14 @@
               {
                 "label": "Vendido",
                 "fmt": "0%"
+              },
+              {
+                "label": "Área média",
+                "fmt": "#,0 m²"
+              },
+              {
+                "label": "R$/m²",
+                "fmt": "R$ #,0"
               }
             ],
             "top": null

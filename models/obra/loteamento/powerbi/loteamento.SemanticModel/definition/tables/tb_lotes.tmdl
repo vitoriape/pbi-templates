@@ -71,18 +71,20 @@ table tb_lotes
 
 	column latitude
 		dataType: double
+		dataCategory: Latitude
 		formatString: 0.000000
 		lineageTag: 98c998e8-a1ae-5dc4-9779-1f0429da9c26
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: latitude
 
 		annotation SummarizationSetBy = Automatic
 
 	column longitude
 		dataType: double
+		dataCategory: Longitude
 		formatString: 0.000000
 		lineageTag: d181fe29-714d-59a1-b919-bc4cb66ac8be
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: longitude
 
 		annotation SummarizationSetBy = Automatic

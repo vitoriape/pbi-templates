@@ -43,23 +43,17 @@ table Medidas
 		formatString: #,0 m²
 		lineageTag: a1bb38db-278f-587b-b523-66855fc1d655
 
+	measure area_media = ```
+			AVERAGE('tb_lotes'[area_m2])
+			```
+		formatString: #,0 m²
+		lineageTag: bbdbe7f1-4d68-526b-867a-d3b552eced70
+
 	measure valor_m2_medio = ```
 			DIVIDE([vgv], [area_total])
 			```
 		formatString: R$ #,0.00
 		lineageTag: ac32ce2b-406f-5fe9-9463-cb4e4cbd3e39
-
-	measure longitude_media = ```
-			AVERAGE('tb_lotes'[longitude])
-			```
-		formatString: 0.000000
-		lineageTag: 2fe77bd2-1938-5678-b436-3f743eb20148
-
-	measure latitude_media = ```
-			AVERAGE('tb_lotes'[latitude])
-			```
-		formatString: 0.000000
-		lineageTag: d7773023-2f89-514c-83c7-0c6853f6216d
 
 	column Medidas
 		dataType: string

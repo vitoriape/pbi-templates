@@ -359,45 +359,64 @@ function loadLeaflet() {
   return leaflet;
 }
 
-// rows: (longitude, latitude, category, label, polygon JSON [[lat, lon], ...], details JSON [[label, value, format], ...])
+// rows: (longitude, latitude, category, label, polygon JSON [[lat, lon], ...], details JSON [[label, value, format], ...], layer)
+// Layer "lotes" is coloured by status and follows the filters; other layers (common areas, the municipal subdivision
+// layer) are reference shapes, drawn outlined. The view fits the lots.
+const LAYER_NAMES = {areas: 'Áreas comuns', referencia: 'Loteamentos do município'};
+
 function drawMap(el, o, rows) {
-  if (!rows.length) return empty(el);
-  el.innerHTML = '<div class="map" role="region" aria-label="Mapa"></div>';
+  const lots = rows.filter((r) => (r[6] || 'lotes') === 'lotes');
+  if (!lots.length) return empty(el);
+  el.innerHTML = '<div class="map" role="region" aria-label="Mapa de lotes"></div>';
   const box = $('.map', el);
   loadLeaflet().then((L) => {
     if (!box.isConnected) return;
-    const map = L.map(box, {scrollWheelZoom: false, attributionControl: true});
+    const map = L.map(box, {scrollWheelZoom: false});
     state.maps.push(map);
-    const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 20, maxNativeZoom: 19,
-      attribution: '&copy; OpenStreetMap'});
     const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      {maxZoom: 20, maxNativeZoom: 19, attribution: 'Imagens &copy; Esri'});
-    (document.documentElement.dataset.theme === 'dark' ? satellite : streets).addTo(map);
+      {maxZoom: 21, maxNativeZoom: 19, attribution: 'Imagens &copy; Esri'});
+    const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 21, maxNativeZoom: 19,
+      attribution: '&copy; OpenStreetMap'});
+    satellite.addTo(map);
+    const details = (json) => (json ? JSON.parse(json) : []).filter(([, v]) => v !== null && v !== '')
+      .map(([k, v, f]) => `<br>${esc(k)}: <b>${esc(f ? fmt(v, f) : fmt(v))}</b>`).join('');
     const groups = {};
-    const bounds = [];
-    rows.forEach(([lon, lat, category, label, polygon, details]) => {
-      const colour = o.colours[category] || palette(0);
+    const add = (key, layer) => (groups[key] ||= L.layerGroup()).addLayer(layer);
+    rows.forEach(([lon, lat, category, label, polygon, info, layerName]) => {
+      const kind = layerName || 'lotes';
       const shape = polygon ? JSON.parse(polygon) : null;
-      // details: [[label, value, format], ...]; empty values are left out
-      const info = Object.fromEntries((details ? JSON.parse(details) : []).filter(([, v]) => v !== null && v !== '')
-        .map(([k, v, f]) => [k, f ? fmt(v, f) : fmt(v)]));
-      const layer = shape
-        ? L.polygon(shape, {color: colour, weight: 1.2, fillColor: colour, fillOpacity: 0.55})
-        : L.circleMarker([lat, lon], {radius: 6, color: colour, fillOpacity: 0.8});
-      layer.bindPopup(`<strong>${esc(label)}</strong><br>${esc(category)}${Object.entries(info).map(([k, v]) => `<br>${esc(k)}: <b>${esc(v)}</b>`).join('')}`);
-      layer.on('mouseover', () => layer.setStyle({fillOpacity: 0.85}));
-      layer.on('mouseout', () => layer.setStyle({fillOpacity: 0.55}));
-      (groups[category] ||= L.layerGroup()).addLayer(layer);
-      bounds.push(...(shape || [[lat, lon]]));
+      const popup = `<strong>${esc(label)}</strong><br>${esc(category)}${details(info)}`;
+      if (kind === 'lotes') {
+        const colour = o.colours[category] || palette(0);
+        const layer = shape ? L.polygon(shape, {color: '#ffffff', weight: 1, fillColor: colour, fillOpacity: 0.7})
+          : L.circleMarker([lat, lon], {radius: 6, color: colour, fillOpacity: 0.8});
+        layer.bindPopup(popup);
+        layer.on('mouseover', () => layer.setStyle({fillOpacity: 0.95}));
+        layer.on('mouseout', () => layer.setStyle({fillOpacity: 0.7}));
+        add(`lotes:${category}`, layer);
+      } else if (shape) {
+        const colour = (o.layer_colours[kind] || {})[category] || '#cbd5e1';
+        const reference = kind === 'referencia';
+        add(kind, L.polygon(shape, {color: colour, weight: reference ? 2.5 : 1, dashArray: reference ? null : '4 3',
+          fillColor: colour, fillOpacity: reference ? 0.06 : 0.45}).bindPopup(popup));
+      }
     });
+    const swatch = (colour, name) => `<i class="swatch" style="background:${colour}"></i>${esc(name)}`;
     const overlays = {};
-    Object.keys(o.colours).filter((c) => groups[c]).forEach((c) => {
-      groups[c].addTo(map);
-      overlays[`<i class="swatch" style="background:${o.colours[c]}"></i>${esc(c)}`] = groups[c];
+    Object.entries(o.colours).filter(([c]) => groups[`lotes:${c}`]).forEach(([c, colour]) => {
+      groups[`lotes:${c}`].addTo(map);
+      overlays[swatch(colour, c)] = groups[`lotes:${c}`];
     });
-    L.control.layers({Mapa: streets, 'Satélite': satellite}, overlays, {collapsed: false}).addTo(map);
+    ['areas', 'referencia'].filter((k) => groups[k]).forEach((k) => {
+      groups[k].addTo(map);
+      if (k === 'referencia') groups[k].eachLayer((layer) => layer.bringToBack());
+      const colours = Object.values(o.layer_colours[k] || {});
+      overlays[`<span class="swatches">${colours.slice(0, 3).map((c) => `<i class="swatch" style="background:${c}"></i>`).join('')}</span>${esc(LAYER_NAMES[k] || k)}`] = groups[k];
+    });
+    L.control.layers({'Satélite': satellite, Mapa: streets}, overlays, {collapsed: false}).addTo(map);
+    const bounds = lots.flatMap((r) => (r[4] ? JSON.parse(r[4]) : [[r[1], r[0]]]));
     // Keep the lots clear of the layer control on the right.
-    map.fitBounds(bounds, {paddingTopLeft: [16, 16], paddingBottomRight: [150, 16]});
+    map.fitBounds(bounds, {paddingTopLeft: [24, 24], paddingBottomRight: [240, 24]});
   }).catch(() => {
     box.innerHTML = '<div class="empty">O mapa precisa de conexão com a internet para carregar.</div>';
   });

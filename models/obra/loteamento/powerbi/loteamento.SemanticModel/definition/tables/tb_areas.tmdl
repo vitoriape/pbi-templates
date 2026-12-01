@@ -1,0 +1,64 @@
+table tb_areas
+	lineageTag: 81e583a2-39c6-56ac-b428-ec75d2e6919e
+
+	column nome
+		dataType: string
+		lineageTag: 82307e56-c311-5901-99f1-27c5423ba32a
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column zona
+		dataType: string
+		lineageTag: e307c965-ecc5-5ccf-8486-46047c20cde8
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_m2
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0dcb2432-c7bc-5a6a-a1f3-52db6627b701
+		summarizeBy: sum
+		sourceColumn: area_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		dataCategory: Latitude
+		formatString: 0.000000
+		lineageTag: b948f1d8-2838-5f22-88ad-87d08b13bf72
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		dataCategory: Longitude
+		formatString: 0.000000
+		lineageTag: ee6c7722-8121-5918-a7f8-821fb8be105a
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column poligono
+		dataType: string
+		lineageTag: 79b78962-b211-5c13-9d5b-0e02dbd5683e
+		summarizeBy: none
+		sourceColumn: poligono
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_areas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_areas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"nome", type text}, {"zona", type text}, {"area_m2", type number}, {"latitude", type number}, {"longitude", type number}, {"poligono", type text}})
+				in
+				    Typed
