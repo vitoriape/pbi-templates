@@ -81,6 +81,72 @@ table Medidas
 		formatString: 0.0%
 		lineageTag: d9d5222a-8c35-58ce-965c-47dcbaa8b901
 
+	measure participacao_maior_regiao = ```
+			DIVIDE(MAXX(VALUES('d_lojas'[regiao]), [vendas_liquidas]), [vendas_liquidas])
+			```
+		formatString: 0%
+		lineageTag: 40e867c6-3584-5a31-80cf-eb79c0a2f0cb
+
+	measure margem_com_promocao = ```
+			CALCULATE([margem_pct], 'd_promocoes'[tipo] <> "Sem promoção")
+			```
+		formatString: 0.0%
+		lineageTag: 1ecb19d9-0ba0-58c6-916b-4cb3c7731e15
+
+	measure margem_sem_promocao = ```
+			CALCULATE([margem_pct], 'd_promocoes'[tipo] = "Sem promoção")
+			```
+		formatString: 0.0%
+		lineageTag: 1cc520c6-a85f-556c-bc81-f1b795a6ea71
+
+	measure diferenca_margem_promocao = ```
+			[margem_com_promocao] - [margem_sem_promocao]
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: dd5c83a6-36d5-521f-b1f7-87f23abe60a8
+
+	measure insight_destaques_1 = ```
+			IF([var_ano_anterior] >= 0, "✔ ", "⚠ ") & "Vendas líquidas de " & FORMAT([vendas_liquidas], "R$ #,0") & "; o último ano fecha " & FORMAT([var_ano_anterior], "+0.0%;-0.0%;0.0%") & " contra o anterior"
+			```
+		displayFolder: Insights
+		lineageTag: 8b65ea74-17b2-5cec-87c4-ef6a5bb6efb7
+
+	measure insight_destaques_2 = ```
+			IF(MAXX(VALUES('d_produtos'[categoria]), [var_ano_anterior]) >= 0, "✔ ", "⚠ ") & MAXX(TOPN(1, FILTER(VALUES('d_produtos'[categoria]), NOT ISBLANK([var_ano_anterior])), [var_ano_anterior], DESC), 'd_produtos'[categoria]) & " é a categoria que mais cresce: " & FORMAT(MAXX(VALUES('d_produtos'[categoria]), [var_ano_anterior]), "+0.0%;-0.0%;0.0%") & " no último ano"
+			```
+		displayFolder: Insights
+		lineageTag: 3e589e7a-60b8-5d53-9b4a-624c5b6e92e2
+
+	measure insight_destaques_3 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('d_lojas'[regiao]), NOT ISBLANK([vendas_liquidas])), [vendas_liquidas], DESC), 'd_lojas'[regiao]) & " lidera as vendas, com " & FORMAT([participacao_maior_regiao], "0%") & " do total"
+			```
+		displayFolder: Insights
+		lineageTag: a2ecb392-d4e1-5d3c-b360-e69c28e51a9a
+
+	measure insight_destaques_4 = ```
+			IF([margem_pct] >= 0.35, "✔ ", "⚠ ") & "Margem de " & FORMAT([margem_pct], "0.0%") & ", com preço médio de " & FORMAT([preco_medio], "R$ #,0.00") & " por unidade"
+			```
+		displayFolder: Insights
+		lineageTag: f02f591b-0326-500e-9ce3-ee1da1a592b9
+
+	measure insight_destaques_promo_1 = ```
+			"• " & "Promoções respondem por " & FORMAT([pct_promocao], "0.0%") & " das vendas líquidas"
+			```
+		displayFolder: Insights
+		lineageTag: adbe6fde-88f9-5d97-bae6-12972b17ee07
+
+	measure insight_destaques_promo_2 = ```
+			IF([diferenca_margem_promocao] >= -0.1, "✔ ", "⚠ ") & "Vendas com promoção têm margem de " & FORMAT([margem_com_promocao], "0.0%") & ", contra " & FORMAT([margem_sem_promocao], "0.0%") & " sem promoção (" & FORMAT([diferenca_margem_promocao], "+0.0%;-0.0%;0.0%") & ")"
+			```
+		displayFolder: Insights
+		lineageTag: 73a3b4ee-bd6c-59b8-ae4f-e6b1bdd593ab
+
+	measure insight_destaques_promo_3 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('d_promocoes'[promocao]), 'd_promocoes'[promocao] <> "Sem promoção"), [vendas_liquidas], DESC), 'd_promocoes'[promocao]) & " é a promoção de maior venda: " & FORMAT(MAXX(FILTER(VALUES('d_promocoes'[promocao]), 'd_promocoes'[promocao] <> "Sem promoção"), [vendas_liquidas]), "R$ #,0")
+			```
+		displayFolder: Insights
+		lineageTag: 509a2c01-0867-5465-a92c-dc8300e02cd9
+
 	column Medidas
 		dataType: string
 		isHidden

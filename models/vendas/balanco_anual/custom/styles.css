@@ -1,5 +1,7 @@
 /* Custom report. Colours come from report.json (set on :root by app.js); body.layout-* picks the frame. */
 :root {
+  --good: #2f8f5b;
+  --attention: #d9822b;
   --font: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Roboto, Arial, sans-serif;
   --radius: 12px;
   --radius-lg: 16px;
@@ -136,6 +138,48 @@ td.lead { background-image: linear-gradient(90deg, var(--accent-soft) var(--p), 
 .leaflet-control-layers { border-radius: 10px !important; font-size: 13px; }
 .leaflet-control-layers label { display: flex; align-items: center; gap: 4px; }
 .swatch { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
+
+/* story: numbered section headers */
+.story-step { grid-column: 1 / -1; display: grid; gap: 2px; padding: 8px 2px 0; }
+.story-step h2 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.01em; color: var(--text); }
+.story-step p { margin: 0; font-size: 14.5px; color: var(--text-3); }
+.layout-operacional .story-step { padding-top: 18px; border-top: 3px solid var(--banner); }
+.layout-operacional .story-step h2 { text-transform: uppercase; font-size: 17px; letter-spacing: .04em; }
+.layout-resultado .story-step h2 { color: var(--accent); }
+
+/* insights: headline + toned list */
+.card.kind-insights { min-height: 0; }
+.insights { display: grid; gap: 14px; }
+.insights i { display: grid; place-items: center; flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; font-style: normal;
+  font-size: 13px; font-weight: 800; color: #fff; background: var(--text-3); }
+.insights .tone-good i { background: var(--good); }
+.insights .tone-attention i { background: var(--attention); }
+.insights .headline { display: flex; align-items: flex-start; gap: 12px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; }
+.insights .headline i { width: 30px; height: 30px; font-size: 15px; margin-top: 1px; }
+.insights ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 22px; margin: 0; padding: 14px 0 0;
+  list-style: none; border-top: 1px solid var(--border); }
+.insights li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+.insights b { color: var(--text); font-weight: 700; }
+.insights .tone-attention b { color: var(--attention); }
+
+/* bullet charts */
+.bullets { display: grid; gap: 14px; max-height: 380px; overflow: auto; }
+.bullet-row { display: grid; grid-template-columns: minmax(96px, 28%) 1fr auto; grid-template-rows: auto auto; align-items: center; gap: 2px 14px; font-size: 14.5px; }
+.bullet-row > span { grid-row: 1 / 3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.bullet-row b { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bullet-row small { grid-column: 3; text-align: right; color: var(--text-3); font-size: 12.5px; }
+.bullet-track { position: relative; grid-row: 1 / 3; height: 16px; border-radius: 4px; background: var(--track); }
+.bullet-track i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 4px; transition: width .6s var(--ease-out); }
+.bullet-track em { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+i.good, .legend i.good { background: var(--good); }
+i.attention { background: var(--attention); }
+.legend .target-key { width: 3px; height: 13px; border-radius: 2px; background: var(--text); }
+
+/* diverging bars */
+.track.centre { position: relative; overflow: visible; background: linear-gradient(90deg, var(--track) 0 calc(50% - 1px), var(--border) calc(50% - 1px) calc(50% + 1px), var(--track) calc(50% + 1px)); }
+.track.centre i { position: absolute; top: 0; bottom: 0; }
+.bars.diverging b.up { color: var(--good); }
+.bars.diverging b.down { color: var(--attention); }
 
 .tooltip { position: fixed; z-index: 1000; max-width: 280px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
   background: var(--surface); box-shadow: var(--shadow-lg); color: var(--text); font-size: 13.5px; pointer-events: none; }

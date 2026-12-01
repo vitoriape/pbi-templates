@@ -109,43 +109,70 @@
           "x": 16,
           "y": 200,
           "z": 9000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"1f3bf2c55d8c5b31b0b4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 9000, \"width\": 618, \"height\": 246, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_bovinos.categoria\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.cabecas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_bovinos\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"categoria\"}, \"Name\": \"tb_bovinos.categoria\", \"NativeReferenceName\": \"categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas\"}, \"Name\": \"Medidas.cabecas\", \"NativeReferenceName\": \"cabecas\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.cabecas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cabeças por categoria'\"}}}}}]}}}",
-          "filters": "[]"
-        },
-        {
-          "x": 646,
-          "y": 200,
-          "z": 10000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"1209a9e0de2d599bac04\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 200, \"z\": 10000, \"width\": 618, \"height\": 246, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_bovinos.raca\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.cabecas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_bovinos\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"raca\"}, \"Name\": \"tb_bovinos.raca\", \"NativeReferenceName\": \"raca\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas\"}, \"Name\": \"Medidas.cabecas\", \"NativeReferenceName\": \"cabecas\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rebanho por raça'\"}}}}}]}}}",
+          "width": 1248,
+          "height": 176,
+          "config": "{\"name\": \"1f3bf2c55d8c5b31b0b4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 9000, \"width\": 1248, \"height\": 176, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"multiRowCard\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.insight_destaques_1\", \"active\": true}, {\"queryRef\": \"Medidas.insight_destaques_2\"}, {\"queryRef\": \"Medidas.insight_destaques_3\"}, {\"queryRef\": \"Medidas.insight_destaques_4\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_1\"}, \"Name\": \"Medidas.insight_destaques_1\", \"NativeReferenceName\": \"insight_destaques_1\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_2\"}, \"Name\": \"Medidas.insight_destaques_2\", \"NativeReferenceName\": \"insight_destaques_2\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_3\"}, \"Name\": \"Medidas.insight_destaques_3\", \"NativeReferenceName\": \"insight_destaques_3\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_4\"}, \"Name\": \"Medidas.insight_destaques_4\", \"NativeReferenceName\": \"insight_destaques_4\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataLabels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"cardTitle\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"13D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Destaques'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 16,
-          "y": 458,
+          "y": 388,
+          "z": 10000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"1209a9e0de2d599bac04\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 388, \"z\": 10000, \"width\": 1248, \"height\": 48, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"1 · Composição do rebanho\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Categorias e raças em inventário\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 448,
           "z": 11000,
           "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"ad1a33b03f1e5542bc74\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 458, \"z\": 11000, \"width\": 618, \"height\": 246, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_propriedades.propriedade\", \"active\": true}, {\"queryRef\": \"Medidas.cabecas\"}, {\"queryRef\": \"Medidas.ua_total\"}, {\"queryRef\": \"Medidas.area_total\"}, {\"queryRef\": \"Medidas.lotacao\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_propriedades\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"propriedade\"}, \"Name\": \"tb_propriedades.propriedade\", \"NativeReferenceName\": \"propriedade\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas\"}, \"Name\": \"Medidas.cabecas\", \"NativeReferenceName\": \"cabecas\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"ua_total\"}, \"Name\": \"Medidas.ua_total\", \"NativeReferenceName\": \"ua_total\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"area_total\"}, \"Name\": \"Medidas.area_total\", \"NativeReferenceName\": \"area_total\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"lotacao\"}, \"Name\": \"Medidas.lotacao\", \"NativeReferenceName\": \"lotacao\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lotação por propriedade'\"}}}}}]}}}",
+          "height": 280,
+          "config": "{\"name\": \"ad1a33b03f1e5542bc74\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 448, \"z\": 11000, \"width\": 618, \"height\": 280, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_bovinos.categoria\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.cabecas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_bovinos\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"categoria\"}, \"Name\": \"tb_bovinos.categoria\", \"NativeReferenceName\": \"categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas\"}, \"Name\": \"Medidas.cabecas\", \"NativeReferenceName\": \"cabecas\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.cabecas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cabeças por categoria'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 646,
-          "y": 458,
+          "y": 448,
           "z": 12000,
           "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"a16fc6647d8552ebaa46\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 458, \"z\": 12000, \"width\": 618, \"height\": 246, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.cabecas_mensal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas_mensal\"}, \"Name\": \"Medidas.cabecas_mensal\", \"NativeReferenceName\": \"cabecas_mensal\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.cabecas_mensal\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Evolução do inventário (cabeças)'\"}}}}}]}}}",
+          "height": 280,
+          "config": "{\"name\": \"a16fc6647d8552ebaa46\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 448, \"z\": 12000, \"width\": 618, \"height\": 280, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_bovinos.raca\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.cabecas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_bovinos\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"raca\"}, \"Name\": \"tb_bovinos.raca\", \"NativeReferenceName\": \"raca\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas\"}, \"Name\": \"Medidas.cabecas\", \"NativeReferenceName\": \"cabecas\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rebanho por raça'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 740,
+          "z": 13000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"f464f3c3098f5887bdaa\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 740, \"z\": 13000, \"width\": 1248, \"height\": 48, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2 · Lotação das propriedades\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Unidades animais por hectare contra o limite de 1 UA/ha\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 800,
+          "z": 14000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"b854c37a517c5f779ec7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 800, \"z\": 14000, \"width\": 618, \"height\": 280, \"tabOrder\": 14000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_propriedades.propriedade\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.lotacao\"}, {\"queryRef\": \"Medidas.lotacao_limite\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_propriedades\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"propriedade\"}, \"Name\": \"tb_propriedades.propriedade\", \"NativeReferenceName\": \"propriedade\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"lotacao\"}, \"Name\": \"Medidas.lotacao\", \"NativeReferenceName\": \"lotacao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"lotacao_limite\"}, \"Name\": \"Medidas.lotacao_limite\", \"NativeReferenceName\": \"lotacao_limite\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"lotacao\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.lotacao\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.lotacao_limite\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#B8BFC7'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lotação por propriedade'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 800,
+          "z": 15000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"9d6e6b8077915916a640\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 800, \"z\": 15000, \"width\": 618, \"height\": 280, \"tabOrder\": 15000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.cabecas_mensal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cabecas_mensal\"}, \"Name\": \"Medidas.cabecas_mensal\", \"NativeReferenceName\": \"cabecas_mensal\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.cabecas_mensal\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Evolução do inventário (cabeças)'\"}}}}}]}}}",
           "filters": "[]"
         }
       ],
       "config": "{}",
-      "displayOption": 1,
+      "displayOption": 2,
       "width": 1280,
-      "height": 720
+      "height": 1096
     }
   ]
 }

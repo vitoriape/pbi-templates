@@ -148,6 +148,89 @@
           }
         },
         {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT (SELECT vlr_real FROM indicador ORDER BY data DESC LIMIT 1), (SELECT vlr_real FROM indicador ORDER BY data DESC LIMIT 1) / (SELECT vlr_real FROM indicador ORDER BY data LIMIT 1) - 1) AS x UNION ALL SELECT 1 AS ordem, x.* FROM (SELECT (SELECT vlr_dolar FROM indicador ORDER BY data DESC LIMIT 1), (SELECT vlr_atual FROM cambio ORDER BY data DESC LIMIT 1)) AS x UNION ALL SELECT 2 AS ordem, x.* FROM (SELECT tipo, AVG(vlr_medio) FROM regional GROUP BY tipo ORDER BY 2 DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT vlr_real, data FROM indicador ORDER BY vlr_real DESC LIMIT 1) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Arroba do boi gordo a {atual}, {var} no período",
+                "values": [
+                  {
+                    "name": "atual",
+                    "fmt": "R$ #,0.00"
+                  },
+                  {
+                    "name": "var",
+                    "fmt": "+0.0%;-0.0%;0.0%"
+                  }
+                ],
+                "tone": [
+                  "var",
+                  ">=",
+                  0
+                ]
+              },
+              {
+                "text": "Em dólar, a arroba vale {usd}; o câmbio fecha o período em {dolar}",
+                "values": [
+                  {
+                    "name": "usd",
+                    "fmt": "US$ #,0.00"
+                  },
+                  {
+                    "name": "dolar",
+                    "fmt": "R$ #,0.0000"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "{cat} é a categoria mais valorizada, a {preco} por arroba em média",
+                "values": [
+                  {
+                    "name": "cat",
+                    "fmt": null
+                  },
+                  {
+                    "name": "preco",
+                    "fmt": "R$ #,0.00"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Máxima do período: {max} em {data}",
+                "values": [
+                  {
+                    "name": "max",
+                    "fmt": "R$ #,0.00"
+                  },
+                  {
+                    "name": "data",
+                    "fmt": "dd/MM/yyyy"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Preço da arroba",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Como o indicador e o câmbio evoluíram mês a mês"
+          }
+        },
+        {
           "id": "arroba",
           "kind": "timeseries",
           "title": "Arroba do boi gordo · média mensal",
@@ -182,6 +265,17 @@
           }
         },
         {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Preços regionais",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Onde cada categoria está sendo negociada"
+          }
+        },
+        {
           "id": "tipos",
           "kind": "bars",
           "title": "Preço médio por categoria (R$/@)",
@@ -191,7 +285,8 @@
           "options": {
             "fmt": "R$ #,0.00",
             "top": null,
-            "tone": 1
+            "tone": 1,
+            "diverging": false
           }
         },
         {
@@ -221,7 +316,8 @@
                 "fmt": "R$ #,0.00"
               }
             ],
-            "top": null
+            "top": null,
+            "order": "desc"
           }
         }
       ]

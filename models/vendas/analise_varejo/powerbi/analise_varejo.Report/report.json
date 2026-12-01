@@ -118,43 +118,70 @@
           "x": 16,
           "y": 200,
           "z": 10000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"a720cdba76b554ad957b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 10000, \"width\": 618, \"height\": 246, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}], \"Y2\": [{\"queryRef\": \"Medidas.vendas_ano_anterior\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_ano_anterior\"}, \"Name\": \"Medidas.vendas_ano_anterior\", \"NativeReferenceName\": \"vendas_ano_anterior\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.vendas_liquidas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#5b2a86'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.vendas_ano_anterior\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#d1495b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vendas líquidas e ano anterior'\"}}}}}]}}}",
-          "filters": "[]"
-        },
-        {
-          "x": 646,
-          "y": 200,
-          "z": 11000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"2346b501254b58caaa98\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 200, \"z\": 11000, \"width\": 618, \"height\": 246, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_produtos.categoria\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_produtos\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"categoria\"}, \"Name\": \"d_produtos.categoria\", \"NativeReferenceName\": \"categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.vendas_liquidas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#5b2a86'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vendas por categoria'\"}}}}}]}}}",
+          "width": 1248,
+          "height": 176,
+          "config": "{\"name\": \"a720cdba76b554ad957b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 10000, \"width\": 1248, \"height\": 176, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"multiRowCard\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.insight_destaques_1\", \"active\": true}, {\"queryRef\": \"Medidas.insight_destaques_2\"}, {\"queryRef\": \"Medidas.insight_destaques_3\"}, {\"queryRef\": \"Medidas.insight_destaques_4\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_1\"}, \"Name\": \"Medidas.insight_destaques_1\", \"NativeReferenceName\": \"insight_destaques_1\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_2\"}, \"Name\": \"Medidas.insight_destaques_2\", \"NativeReferenceName\": \"insight_destaques_2\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_3\"}, \"Name\": \"Medidas.insight_destaques_3\", \"NativeReferenceName\": \"insight_destaques_3\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_4\"}, \"Name\": \"Medidas.insight_destaques_4\", \"NativeReferenceName\": \"insight_destaques_4\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataLabels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"cardTitle\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"13D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Destaques'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 16,
-          "y": 458,
+          "y": 388,
+          "z": 11000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"2346b501254b58caaa98\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 388, \"z\": 11000, \"width\": 1248, \"height\": 48, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"1 · Desempenho\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Vendas contra o ano anterior, no total e por categoria\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 448,
           "z": 12000,
           "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"0704889c2ef65b24aaec\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 458, \"z\": 12000, \"width\": 618, \"height\": 246, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_lojas.regiao\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_lojas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"regiao\"}, \"Name\": \"d_lojas.regiao\", \"NativeReferenceName\": \"regiao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vendas por região'\"}}}}}]}}}",
+          "height": 280,
+          "config": "{\"name\": \"0704889c2ef65b24aaec\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 448, \"z\": 12000, \"width\": 618, \"height\": 280, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}], \"Y2\": [{\"queryRef\": \"Medidas.vendas_ano_anterior\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_ano_anterior\"}, \"Name\": \"Medidas.vendas_ano_anterior\", \"NativeReferenceName\": \"vendas_ano_anterior\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.vendas_liquidas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#5b2a86'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.vendas_ano_anterior\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#d1495b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vendas líquidas e ano anterior'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 646,
-          "y": 458,
+          "y": 448,
           "z": 13000,
           "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"5ab1594ff7005ca1b753\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 458, \"z\": 13000, \"width\": 618, \"height\": 246, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_produtos.produto\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_produtos\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"produto\"}, \"Name\": \"d_produtos.produto\", \"NativeReferenceName\": \"produto\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.vendas_liquidas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#e0a500'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top 10 produtos'\"}}}}}]}}}",
+          "height": 280,
+          "config": "{\"name\": \"5ab1594ff7005ca1b753\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 448, \"z\": 13000, \"width\": 618, \"height\": 280, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_produtos.categoria\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.var_ano_anterior\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_produtos\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"categoria\"}, \"Name\": \"d_produtos.categoria\", \"NativeReferenceName\": \"categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"var_ano_anterior\"}, \"Name\": \"Medidas.var_ano_anterior\", \"NativeReferenceName\": \"var_ano_anterior\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"var_ano_anterior\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.var_ano_anterior\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#5b2a86'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Crescimento por categoria no último ano'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 740,
+          "z": 14000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"e3599cf944ee5a54a797\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 740, \"z\": 14000, \"width\": 1248, \"height\": 48, \"tabOrder\": 14000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2 · Mix de vendas\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Onde e o que se vende\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 800,
+          "z": 15000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"2f9d72737c325052b8a3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 800, \"z\": 15000, \"width\": 618, \"height\": 280, \"tabOrder\": 15000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_lojas.regiao\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_lojas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"regiao\"}, \"Name\": \"d_lojas.regiao\", \"NativeReferenceName\": \"regiao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vendas por região'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 800,
+          "z": 16000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"ddc5157d7001548ba2dd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 800, \"z\": 16000, \"width\": 618, \"height\": 280, \"tabOrder\": 16000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_produtos.produto\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_produtos\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"produto\"}, \"Name\": \"d_produtos.produto\", \"NativeReferenceName\": \"produto\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.vendas_liquidas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#e0a500'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top 10 produtos'\"}}}}}]}}}",
           "filters": "[]"
         }
       ],
       "config": "{}",
-      "displayOption": 1,
+      "displayOption": 2,
       "width": 1280,
-      "height": 720
+      "height": 1096
     },
     {
       "name": "36b8503d97915d919cfc",
@@ -247,34 +274,61 @@
           "x": 16,
           "y": 200,
           "z": 9000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"393d41e33bd7597e9435\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 9000, \"width\": 618, \"height\": 246, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_promocoes.promocao\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_promocoes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"promocao\"}, \"Name\": \"d_promocoes.promocao\", \"NativeReferenceName\": \"promocao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.vendas_liquidas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#d1495b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vendas por promoção'\"}}}}}]}}}",
-          "filters": "[]"
-        },
-        {
-          "x": 646,
-          "y": 200,
-          "z": 10000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"ca822359e4115e8dbc4d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 200, \"z\": 10000, \"width\": 618, \"height\": 246, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_promocoes.tipo\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_promocoes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tipo\"}, \"Name\": \"d_promocoes.tipo\", \"NativeReferenceName\": \"tipo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tipo de promoção'\"}}}}}]}}}",
+          "width": 1248,
+          "height": 176,
+          "config": "{\"name\": \"393d41e33bd7597e9435\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 9000, \"width\": 1248, \"height\": 176, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"multiRowCard\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.insight_destaques_promo_1\", \"active\": true}, {\"queryRef\": \"Medidas.insight_destaques_promo_2\"}, {\"queryRef\": \"Medidas.insight_destaques_promo_3\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_promo_1\"}, \"Name\": \"Medidas.insight_destaques_promo_1\", \"NativeReferenceName\": \"insight_destaques_promo_1\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_promo_2\"}, \"Name\": \"Medidas.insight_destaques_promo_2\", \"NativeReferenceName\": \"insight_destaques_promo_2\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_promo_3\"}, \"Name\": \"Medidas.insight_destaques_promo_3\", \"NativeReferenceName\": \"insight_destaques_promo_3\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataLabels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"cardTitle\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"13D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Destaques'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 16,
-          "y": 458,
-          "z": 11000,
+          "y": 388,
+          "z": 10000,
           "width": 1248,
-          "height": 246,
-          "config": "{\"name\": \"f49d35729a425ac7af9e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 458, \"z\": 11000, \"width\": 1248, \"height\": 246, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"d_promocoes.promocao\", \"active\": true}, {\"queryRef\": \"d_promocoes.tipo\"}, {\"queryRef\": \"Medidas.vendas_liquidas\"}, {\"queryRef\": \"Medidas.descontos\"}, {\"queryRef\": \"Medidas.unidades\"}, {\"queryRef\": \"Medidas.margem_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_promocoes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"promocao\"}, \"Name\": \"d_promocoes.promocao\", \"NativeReferenceName\": \"promocao\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tipo\"}, \"Name\": \"d_promocoes.tipo\", \"NativeReferenceName\": \"tipo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"descontos\"}, \"Name\": \"Medidas.descontos\", \"NativeReferenceName\": \"descontos\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"unidades\"}, \"Name\": \"Medidas.unidades\", \"NativeReferenceName\": \"unidades\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"margem_pct\"}, \"Name\": \"Medidas.margem_pct\", \"NativeReferenceName\": \"margem_pct\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resultado por promoção'\"}}}}}]}}}",
+          "height": 48,
+          "config": "{\"name\": \"ca822359e4115e8dbc4d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 388, \"z\": 10000, \"width\": 1248, \"height\": 48, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"1 · Peso das promoções\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Quanto cada promoção vende\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 448,
+          "z": 11000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"f49d35729a425ac7af9e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 448, \"z\": 11000, \"width\": 618, \"height\": 280, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_promocoes.promocao\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_promocoes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"promocao\"}, \"Name\": \"d_promocoes.promocao\", \"NativeReferenceName\": \"promocao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.vendas_liquidas\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#d1495b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vendas por promoção'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 448,
+          "z": 12000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"659a6ee5df7b559a8c0c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 448, \"z\": 12000, \"width\": 618, \"height\": 280, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"d_promocoes.tipo\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.vendas_liquidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_promocoes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tipo\"}, \"Name\": \"d_promocoes.tipo\", \"NativeReferenceName\": \"tipo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tipo de promoção'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 740,
+          "z": 13000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"f9411270f5c15a77b241\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 740, \"z\": 13000, \"width\": 1248, \"height\": 48, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2 · Retorno por promoção\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Desconto concedido contra margem obtida\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 800,
+          "z": 14000,
+          "width": 1248,
+          "height": 280,
+          "config": "{\"name\": \"468ba642924b507f855f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 800, \"z\": 14000, \"width\": 1248, \"height\": 280, \"tabOrder\": 14000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"d_promocoes.promocao\", \"active\": true}, {\"queryRef\": \"d_promocoes.tipo\"}, {\"queryRef\": \"Medidas.vendas_liquidas\"}, {\"queryRef\": \"Medidas.descontos\"}, {\"queryRef\": \"Medidas.unidades\"}, {\"queryRef\": \"Medidas.margem_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"d_promocoes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"promocao\"}, \"Name\": \"d_promocoes.promocao\", \"NativeReferenceName\": \"promocao\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tipo\"}, \"Name\": \"d_promocoes.tipo\", \"NativeReferenceName\": \"tipo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}, \"Name\": \"Medidas.vendas_liquidas\", \"NativeReferenceName\": \"vendas_liquidas\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"descontos\"}, \"Name\": \"Medidas.descontos\", \"NativeReferenceName\": \"descontos\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"unidades\"}, \"Name\": \"Medidas.unidades\", \"NativeReferenceName\": \"unidades\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"margem_pct\"}, \"Name\": \"Medidas.margem_pct\", \"NativeReferenceName\": \"margem_pct\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vendas_liquidas\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resultado por promoção'\"}}}}}]}}}",
           "filters": "[]"
         }
       ],
       "config": "{}",
-      "displayOption": 1,
+      "displayOption": 2,
       "width": 1280,
-      "height": 720
+      "height": 1096
     }
   ]
 }

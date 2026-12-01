@@ -154,6 +154,105 @@
           }
         },
         {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.*, NULL, NULL FROM (SELECT (SELECT SUM(faturamento) FROM vendas), (SELECT SUM(faturamento) FROM vendas) / (SELECT SUM(meta) FROM metas)) AS x UNION ALL SELECT 1 AS ordem, x.* FROM (SELECT (SELECT loja FROM (SELECT loja, (SELECT SUM(faturamento) FROM vendas v WHERE v.loja = m.loja) / SUM(meta) AS t FROM metas m GROUP BY loja) ORDER BY t DESC LIMIT 1), (SELECT MAX(t) FROM (SELECT loja, (SELECT SUM(faturamento) FROM vendas v WHERE v.loja = m.loja) / SUM(meta) AS t FROM metas m GROUP BY loja)), (SELECT loja FROM (SELECT loja, (SELECT SUM(faturamento) FROM vendas v WHERE v.loja = m.loja) / SUM(meta) AS t FROM metas m GROUP BY loja) ORDER BY t LIMIT 1), (SELECT MIN(t) FROM (SELECT loja, (SELECT SUM(faturamento) FROM vendas v WHERE v.loja = m.loja) / SUM(meta) AS t FROM metas m GROUP BY loja))) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL, NULL FROM (SELECT (SUM(faturamento) - SUM(custo)) / SUM(faturamento), SUM(faturamento) - SUM(custo) FROM vendas) AS x UNION ALL SELECT 3 AS ordem, x.*, NULL, NULL FROM (SELECT p.produto, SUM(v.faturamento) FROM vendas v JOIN produtos p USING (id_produto) GROUP BY p.produto ORDER BY 2 DESC LIMIT 1) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Faturamento de {fat}, {ating} da meta das lojas",
+                "values": [
+                  {
+                    "name": "fat",
+                    "fmt": "R$ #,0"
+                  },
+                  {
+                    "name": "ating",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "ating",
+                  ">=",
+                  1
+                ]
+              },
+              {
+                "text": "{melhor} lidera o atingimento ({am}); {pior} é a loja mais distante da meta ({ap})",
+                "values": [
+                  {
+                    "name": "melhor",
+                    "fmt": null
+                  },
+                  {
+                    "name": "am",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "pior",
+                    "fmt": null
+                  },
+                  {
+                    "name": "ap",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "ap",
+                  ">=",
+                  1
+                ]
+              },
+              {
+                "text": "Rentabilidade de {rent}, com lucro de {lucro}",
+                "values": [
+                  {
+                    "name": "rent",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "lucro",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": [
+                  "rent",
+                  ">=",
+                  0.35
+                ]
+              },
+              {
+                "text": "{prod} é o produto de maior faturamento: {pf}",
+                "values": [
+                  {
+                    "name": "prod",
+                    "fmt": null
+                  },
+                  {
+                    "name": "pf",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Faturamento contra a meta",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Mês a mês e por loja"
+          }
+        },
+        {
           "id": "mensal",
           "kind": "timeseries",
           "title": "Faturamento e meta",
@@ -175,16 +274,27 @@
           }
         },
         {
-          "id": "produtos",
-          "kind": "bars",
-          "title": "Top 10 produtos",
+          "id": "lojas",
+          "kind": "bullet",
+          "title": "Faturamento por loja contra a meta",
           "span": 1,
-          "sql": "SELECT p.produto, SUM(v.faturamento) FROM vendas v JOIN produtos p USING (id_produto) GROUP BY p.produto",
+          "sql": "SELECT loja, (SELECT SUM(faturamento) FROM vendas v WHERE v.loja = m.loja), SUM(meta) FROM metas m GROUP BY loja",
           "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
-            "top": 10,
-            "tone": 0
+            "better": "higher",
+            "target_label": "Meta"
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Mix de vendas",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "O que puxa o faturamento"
           }
         },
         {
@@ -201,16 +311,17 @@
           }
         },
         {
-          "id": "lojas",
+          "id": "produtos",
           "kind": "bars",
-          "title": "Atingimento da meta por loja",
+          "title": "Top 10 produtos",
           "span": 1,
-          "sql": "SELECT loja, (SELECT SUM(faturamento) FROM vendas v WHERE v.loja = m.loja) / SUM(meta) FROM metas m GROUP BY loja",
+          "sql": "SELECT p.produto, SUM(v.faturamento) FROM vendas v JOIN produtos p USING (id_produto) GROUP BY p.produto",
           "extra_sql": null,
           "options": {
-            "fmt": "0.0%",
-            "top": null,
-            "tone": 2
+            "fmt": "R$ #,0",
+            "top": 10,
+            "tone": 0,
+            "diverging": false
           }
         }
       ]

@@ -49,6 +49,30 @@ table Medidas
 		formatString: R$ #,0.00
 		lineageTag: b3d2bc96-e7f5-59b5-b98a-5fa6f890e83b
 
+	measure insight_destaques_1 = ```
+			IF([atingimento] >= 1, "✔ ", "⚠ ") & "Faturamento de " & FORMAT([faturamento], "R$ #,0") & ", " & FORMAT([atingimento], "0.0%") & " da meta das lojas"
+			```
+		displayFolder: Insights
+		lineageTag: 645ab801-b7a3-5726-9a3d-412deeee5be1
+
+	measure insight_destaques_2 = ```
+			IF(MINX(VALUES('tb_lojas'[loja]), [atingimento]) >= 1, "✔ ", "⚠ ") & MAXX(TOPN(1, FILTER(VALUES('tb_lojas'[loja]), NOT ISBLANK([atingimento])), [atingimento], DESC), 'tb_lojas'[loja]) & " lidera o atingimento (" & FORMAT(MAXX(VALUES('tb_lojas'[loja]), [atingimento]), "0.0%") & "); " & MAXX(TOPN(1, FILTER(VALUES('tb_lojas'[loja]), NOT ISBLANK([atingimento])), [atingimento], ASC), 'tb_lojas'[loja]) & " é a loja mais distante da meta (" & FORMAT(MINX(VALUES('tb_lojas'[loja]), [atingimento]), "0.0%") & ")"
+			```
+		displayFolder: Insights
+		lineageTag: adaf0362-988a-5bef-83d9-a0e6c0b1cd2d
+
+	measure insight_destaques_3 = ```
+			IF([rentabilidade] >= 0.35, "✔ ", "⚠ ") & "Rentabilidade de " & FORMAT([rentabilidade], "0.0%") & ", com lucro de " & FORMAT([lucro], "R$ #,0")
+			```
+		displayFolder: Insights
+		lineageTag: 41881fe4-143d-57ec-b08e-1965be295164
+
+	measure insight_destaques_4 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_produtos'[produto]), NOT ISBLANK([faturamento])), [faturamento], DESC), 'tb_produtos'[produto]) & " é o produto de maior faturamento: " & FORMAT(MAXX(VALUES('tb_produtos'[produto]), [faturamento]), "R$ #,0")
+			```
+		displayFolder: Insights
+		lineageTag: 3290a93e-cd7e-5fd9-9336-f4d9f1666d62
+
 	column Medidas
 		dataType: string
 		isHidden

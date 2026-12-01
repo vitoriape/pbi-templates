@@ -55,6 +55,55 @@ table Medidas
 		formatString: #,0
 		lineageTag: 9aacf7f6-efd9-5736-9c70-23c03499c611
 
+	measure atingimento_faturamento = ```
+			DIVIDE([faturamento], [meta_faturamento])
+			```
+		formatString: 0%
+		lineageTag: a61af87c-0cce-5229-8633-3d358de3a157
+
+	measure meta_peso_venda = ```
+			230
+			```
+		formatString: #,0 kg
+		lineageTag: b24e1c0c-ff7c-5839-acf0-2be71d85dc47
+
+	measure desmames_pendentes = ```
+			CALCULATE(COUNTROWS('tb_desmame'), ISBLANK('tb_desmame'[data_venda]))
+			```
+		formatString: #,0
+		lineageTag: 635c8985-2d7a-5b01-a5c2-884bd9417754
+
+	measure dias_atraso = ```
+			VAR _d = CALCULATE(MAX('tb_desmame'[data_venda]), REMOVEFILTERS())
+			RETURN MAXX(FILTER('tb_desmame', ISBLANK('tb_desmame'[data_venda])), INT(_d - 'tb_desmame'[previsao_desmame]))
+			```
+		formatString: #,0
+		lineageTag: 290f31df-126e-501d-b706-f33d2f96f37e
+
+	measure insight_destaques_1 = ```
+			IF([atingimento_faturamento] >= 1, "✔ ", "⚠ ") & "Faturamento de " & FORMAT([faturamento], "R$ #,0") & " na desmama, " & FORMAT([atingimento_faturamento], "0%") & " da meta de R$ 3.500 por animal do rebanho"
+			```
+		displayFolder: Insights
+		lineageTag: ccfdef57-d7fc-5efd-95c2-d8633541155b
+
+	measure insight_destaques_2 = ```
+			"• " & FORMAT([desmamados], "#,0") & " bezerros desmamados com peso médio de " & FORMAT([peso_medio], "#,0.0 kg") & "; o manejo " & MAXX(TOPN(1, FILTER(VALUES('tb_rebanho'[manejo]), NOT ISBLANK([peso_medio])), [peso_medio], DESC), 'tb_rebanho'[manejo]) & " entrega o maior peso (" & FORMAT(MAXX(VALUES('tb_rebanho'[manejo]), [peso_medio]), "#,0.0 kg") & ")"
+			```
+		displayFolder: Insights
+		lineageTag: 3f0afc8a-5347-5fd7-964b-de3ab7c0e26a
+
+	measure insight_destaques_3 = ```
+			IF([mortalidade] <= 0.04, "✔ ", "⚠ ") & "Mortalidade de " & FORMAT([mortalidade], "0.0%") & ": " & MAXX(TOPN(1, FILTER(VALUES('tb_baixas'[causa]), NOT ISBLANK([baixas])), [baixas], DESC), 'tb_baixas'[causa]) & " responde por " & FORMAT(MAXX(VALUES('tb_baixas'[causa]), [baixas]), "#,0") & " das " & FORMAT([baixas], "#,0") & " baixas"
+			```
+		displayFolder: Insights
+		lineageTag: 6a6b6efc-2514-549b-b46f-90206a69e627
+
+	measure insight_destaques_4 = ```
+			IF([desmames_pendentes] <= 0, "✔ ", "⚠ ") & "Animais com desmame vencido e ainda não vendidos: " & FORMAT([desmames_pendentes], "#,0")
+			```
+		displayFolder: Insights
+		lineageTag: a9012732-21cb-583a-9d70-920d26b9bab0
+
 	column Medidas
 		dataType: string
 		isHidden

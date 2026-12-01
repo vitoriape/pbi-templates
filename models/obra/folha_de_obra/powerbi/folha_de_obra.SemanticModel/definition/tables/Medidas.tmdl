@@ -67,6 +67,54 @@ table Medidas
 		formatString: R$ #,0
 		lineageTag: 190bbb1b-60d0-5507-b335-965f0d339970
 
+	measure pct_hora_extra = ```
+			DIVIDE([hora_extra], [mao_de_obra])
+			```
+		formatString: 0.0%
+		lineageTag: b3573cea-b59d-598c-ae5e-cd38d24d9daf
+
+	measure limite_hora_extra = ```
+			0.08
+			```
+		formatString: 0%
+		lineageTag: 1dee4842-0de3-5397-a7ce-1aeb7a5d882a
+
+	measure pct_mao_de_obra = ```
+			DIVIDE([mao_de_obra], [total_geral])
+			```
+		formatString: 0%
+		lineageTag: db00a718-2b18-50c0-944c-5aa08716a84f
+
+	measure participacao_maior_funcao = ```
+			DIVIDE(MAXX(VALUES('tb_folha'[funcao]), [mao_de_obra]), [mao_de_obra])
+			```
+		formatString: 0%
+		lineageTag: 1defcad1-2b1c-5c38-b56c-524ef48c4b96
+
+	measure insight_destaques_1 = ```
+			"• " & "Custo total de " & FORMAT([total_geral], "R$ #,0") & ", com " & FORMAT([pct_mao_de_obra], "0%") & " em mão de obra"
+			```
+		displayFolder: Insights
+		lineageTag: ca39c715-f2d5-57df-87b3-4ac794c74dd6
+
+	measure insight_destaques_2 = ```
+			IF([pct_hora_extra] <= 0.08, "✔ ", "⚠ ") & "Hora extra em " & FORMAT([pct_hora_extra], "0.0%") & " da mão de obra, contra o limite de 8%"
+			```
+		displayFolder: Insights
+		lineageTag: 33d55abc-f127-5c71-a2d1-aa859520f518
+
+	measure insight_destaques_3 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_folha'[projeto]), NOT ISBLANK([total_geral])), [total_geral], DESC), 'tb_folha'[projeto]) & " é o projeto de maior custo: " & FORMAT(MAXX(VALUES('tb_folha'[projeto]), [total_geral]), "R$ #,0")
+			```
+		displayFolder: Insights
+		lineageTag: ebb4f673-2396-59b0-9add-879b918455ac
+
+	measure insight_destaques_4 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_folha'[funcao]), NOT ISBLANK([mao_de_obra])), [mao_de_obra], DESC), 'tb_folha'[funcao]) & " concentra " & FORMAT([participacao_maior_funcao], "0%") & " da mão de obra"
+			```
+		displayFolder: Insights
+		lineageTag: 570bd81d-f144-5be2-aa3f-b8aab381f4dd
+
 	column Medidas
 		dataType: string
 		isHidden

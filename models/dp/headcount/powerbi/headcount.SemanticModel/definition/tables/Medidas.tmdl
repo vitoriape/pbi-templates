@@ -25,7 +25,7 @@ table Medidas
 		lineageTag: 3c360b84-417f-59ae-9235-4e1e59c260fa
 
 	measure turnover = ```
-			DIVIDE(([admissoes] + [desligamentos]) / 2, [headcount])
+			DIVIDE(([admissoes] + [desligamentos]) / 2, [headcount]) * 12 / (DATEDIFF(MIN('calendario'[data]), MAX('calendario'[data]), MONTH) + 1)
 			```
 		formatString: 0.0%
 		lineageTag: ba8d30e1-da1f-5ee4-9584-50a2ed46c0d3
@@ -54,6 +54,54 @@ table Medidas
 			```
 		formatString: #,0
 		lineageTag: 6dc68bcb-03ef-5182-aa83-24d6c7804982
+
+	measure headcount_12m = ```
+			CALCULATE([headcount], DATEADD('calendario'[data], -12, MONTH))
+			```
+		formatString: #,0
+		lineageTag: 25c4fd67-9432-5297-b455-5fe8cd830314
+
+	measure variacao_headcount = ```
+			DIVIDE([headcount] - [headcount_12m], [headcount_12m])
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 3efc6a4f-0313-5516-8f66-4eba9b207c74
+
+	measure meta_turnover = ```
+			0.12
+			```
+		formatString: 0%
+		lineageTag: d03c1df2-b250-53b2-9dbb-7edc492f61e4
+
+	measure saldo_vagas = ```
+			[admissoes] - [desligamentos]
+			```
+		formatString: +#,0;-#,0;0
+		lineageTag: 982e0f26-7eb4-5ebc-9c4d-88f430a8f21f
+
+	measure insight_destaques_1 = ```
+			"• " & "Quadro de " & FORMAT([headcount], "#,0") & " pessoas, " & FORMAT([variacao_headcount], "+0.0%;-0.0%;0.0%") & " em 12 meses"
+			```
+		displayFolder: Insights
+		lineageTag: 24b6200b-f4aa-5498-adc0-e4a163ffc96a
+
+	measure insight_destaques_2 = ```
+			IF([turnover] <= 0.12, "✔ ", "⚠ ") & "Turnover anualizado de " & FORMAT([turnover], "0.0%") & ", contra a meta de até 12%"
+			```
+		displayFolder: Insights
+		lineageTag: a10e342d-a754-5f2d-b9c4-b373ea361870
+
+	measure insight_destaques_3 = ```
+			IF(MAXX(VALUES('tb_colaboradores'[centro_resultado]), [turnover]) <= 0.12, "✔ ", "⚠ ") & MAXX(TOPN(1, FILTER(VALUES('tb_colaboradores'[centro_resultado]), NOT ISBLANK([turnover])), [turnover], DESC), 'tb_colaboradores'[centro_resultado]) & " tem o maior turnover: " & FORMAT(MAXX(VALUES('tb_colaboradores'[centro_resultado]), [turnover]), "0.0%")
+			```
+		displayFolder: Insights
+		lineageTag: 8b048735-b3e0-597c-aef2-ccf25108205b
+
+	measure insight_destaques_4 = ```
+			IF([saldo_vagas] >= 0, "✔ ", "⚠ ") & "Saldo de " & FORMAT([saldo_vagas], "+#,0;-#,0;0") & " vagas no período: " & FORMAT([admissoes], "#,0") & " admissões e " & FORMAT([desligamentos], "#,0") & " desligamentos"
+			```
+		displayFolder: Insights
+		lineageTag: e8ba1390-1a06-5431-9a6f-be2efd4baeb2
 
 	column Medidas
 		dataType: string

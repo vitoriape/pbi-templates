@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
             selected = {k: v[0] for k, v in args.items() if k in FILTER_IDS and v and v[0]}
             with connect() as db:
                 latest = run(db, REPORT["latest_sql"], selected)
-                visuals = {v["id"]: run(db, v["sql"], selected) for v in page["visuals"]}
+                visuals = {v["id"]: run(db, v["sql"], selected) for v in page["visuals"] if v.get("sql")}
                 extras = {v["id"]: run(db, v["extra_sql"], selected) for v in page["visuals"] if v.get("extra_sql")}
                 return self.json({"latest": latest[0][0] if latest else None, "visuals": visuals, "extras": extras})
         self.json({"error": "not found"}, HTTPStatus.NOT_FOUND)

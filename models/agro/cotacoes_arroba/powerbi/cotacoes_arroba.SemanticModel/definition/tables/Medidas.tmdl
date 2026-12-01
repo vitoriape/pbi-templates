@@ -65,6 +65,42 @@ table Medidas
 		formatString: R$ #,0.00
 		lineageTag: 044401c9-327c-5d73-99e9-08b7c1e2ff6e
 
+	measure arroba_maxima = ```
+			MAX('tb_indicador'[vlr_real])
+			```
+		formatString: R$ #,0.00
+		lineageTag: 62098963-089e-5c3a-b5b5-2969c025c0b3
+
+	measure data_arroba_maxima = ```
+			MAXX(TOPN(1, 'tb_indicador', 'tb_indicador'[vlr_real], DESC), 'tb_indicador'[data])
+			```
+		formatString: dd/MM/yyyy
+		lineageTag: 78be87f2-43ab-5b18-b9fb-d26acab0008b
+
+	measure insight_destaques_1 = ```
+			IF([variacao_periodo] >= 0, "✔ ", "⚠ ") & "Arroba do boi gordo a " & FORMAT([arroba_atual], "R$ #,0.00") & ", " & FORMAT([variacao_periodo], "+0.0%;-0.0%;0.0%") & " no período"
+			```
+		displayFolder: Insights
+		lineageTag: ae962e37-244d-503f-bd0b-c210c1657da2
+
+	measure insight_destaques_2 = ```
+			"• " & "Em dólar, a arroba vale " & FORMAT([arroba_atual_usd], "US$ #,0.00") & "; o câmbio fecha o período em " & FORMAT([dolar_atual], "R$ #,0.0000")
+			```
+		displayFolder: Insights
+		lineageTag: e8e3c846-f6fd-5c20-84b2-671a160ae036
+
+	measure insight_destaques_3 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_regional'[tipo]), NOT ISBLANK([regional_medio])), [regional_medio], DESC), 'tb_regional'[tipo]) & " é a categoria mais valorizada, a " & FORMAT(MAXX(VALUES('tb_regional'[tipo]), [regional_medio]), "R$ #,0.00") & " por arroba em média"
+			```
+		displayFolder: Insights
+		lineageTag: 34acc1ec-e7fc-554a-809a-f80ab102ffd9
+
+	measure insight_destaques_4 = ```
+			"• " & "Máxima do período: " & FORMAT([arroba_maxima], "R$ #,0.00") & " em " & FORMAT([data_arroba_maxima], "dd/MM/yyyy")
+			```
+		displayFolder: Insights
+		lineageTag: e8dba558-d87e-5f31-8474-d0cd54669d19
+
 	column Medidas
 		dataType: string
 		isHidden

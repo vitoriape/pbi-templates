@@ -109,43 +109,79 @@
           "x": 16,
           "y": 200,
           "z": 9000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"c95005f24b1d52368144\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 9000, \"width\": 618, \"height\": 246, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_estacao.protocolo\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.taxa_prenhez\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_estacao\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"protocolo\"}, \"Name\": \"tb_estacao.protocolo\", \"NativeReferenceName\": \"protocolo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}, \"Name\": \"Medidas.taxa_prenhez\", \"NativeReferenceName\": \"taxa_prenhez\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.taxa_prenhez\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Taxa de prenhez por protocolo'\"}}}}}]}}}",
-          "filters": "[]"
-        },
-        {
-          "x": 646,
-          "y": 200,
-          "z": 10000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"06025bdaaf8e5e7b84cd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 200, \"z\": 10000, \"width\": 618, \"height\": 246, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_matrizes.categoria\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.taxa_prenhez\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_matrizes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"categoria\"}, \"Name\": \"tb_matrizes.categoria\", \"NativeReferenceName\": \"categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}, \"Name\": \"Medidas.taxa_prenhez\", \"NativeReferenceName\": \"taxa_prenhez\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.taxa_prenhez\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#b5701e'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Taxa de prenhez por categoria'\"}}}}}]}}}",
+          "width": 1248,
+          "height": 176,
+          "config": "{\"name\": \"c95005f24b1d52368144\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 9000, \"width\": 1248, \"height\": 176, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"multiRowCard\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.insight_destaques_1\", \"active\": true}, {\"queryRef\": \"Medidas.insight_destaques_2\"}, {\"queryRef\": \"Medidas.insight_destaques_3\"}, {\"queryRef\": \"Medidas.insight_destaques_4\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_1\"}, \"Name\": \"Medidas.insight_destaques_1\", \"NativeReferenceName\": \"insight_destaques_1\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_2\"}, \"Name\": \"Medidas.insight_destaques_2\", \"NativeReferenceName\": \"insight_destaques_2\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_3\"}, \"Name\": \"Medidas.insight_destaques_3\", \"NativeReferenceName\": \"insight_destaques_3\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_4\"}, \"Name\": \"Medidas.insight_destaques_4\", \"NativeReferenceName\": \"insight_destaques_4\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataLabels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"cardTitle\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"13D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Destaques'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 16,
-          "y": 458,
+          "y": 388,
+          "z": 10000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"06025bdaaf8e5e7b84cd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 388, \"z\": 10000, \"width\": 1248, \"height\": 48, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"1 · Resultado da estação\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Prenhez por protocolo e por categoria contra a meta de 80%\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 448,
           "z": 11000,
           "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"73c5efb6cdf951eabc0b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 458, \"z\": 11000, \"width\": 618, \"height\": 246, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.partos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"partos\"}, \"Name\": \"Medidas.partos\", \"NativeReferenceName\": \"partos\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.partos\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Partos por mês'\"}}}}}]}}}",
+          "height": 280,
+          "config": "{\"name\": \"73c5efb6cdf951eabc0b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 448, \"z\": 11000, \"width\": 618, \"height\": 280, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_estacao.protocolo\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.taxa_prenhez\"}, {\"queryRef\": \"Medidas.meta_taxa_prenhez\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_estacao\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"protocolo\"}, \"Name\": \"tb_estacao.protocolo\", \"NativeReferenceName\": \"protocolo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}, \"Name\": \"Medidas.taxa_prenhez\", \"NativeReferenceName\": \"taxa_prenhez\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"meta_taxa_prenhez\"}, \"Name\": \"Medidas.meta_taxa_prenhez\", \"NativeReferenceName\": \"meta_taxa_prenhez\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.taxa_prenhez\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.meta_taxa_prenhez\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#B8BFC7'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Taxa de prenhez por protocolo'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 646,
-          "y": 458,
+          "y": 448,
           "z": 12000,
           "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"0999d03c04115f4691c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 458, \"z\": 12000, \"width\": 618, \"height\": 246, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_matrizes.lote\", \"active\": true}, {\"queryRef\": \"Medidas.taxa_prenhez\"}, {\"queryRef\": \"Medidas.expostas\"}, {\"queryRef\": \"Medidas.prenhes\"}, {\"queryRef\": \"Medidas.partos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_matrizes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"lote\"}, \"Name\": \"tb_matrizes.lote\", \"NativeReferenceName\": \"lote\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}, \"Name\": \"Medidas.taxa_prenhez\", \"NativeReferenceName\": \"taxa_prenhez\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"expostas\"}, \"Name\": \"Medidas.expostas\", \"NativeReferenceName\": \"expostas\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"prenhes\"}, \"Name\": \"Medidas.prenhes\", \"NativeReferenceName\": \"prenhes\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"partos\"}, \"Name\": \"Medidas.partos\", \"NativeReferenceName\": \"partos\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resultado por lote'\"}}}}}]}}}",
+          "height": 280,
+          "config": "{\"name\": \"0999d03c04115f4691c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 448, \"z\": 12000, \"width\": 618, \"height\": 280, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_matrizes.categoria\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.taxa_prenhez\"}, {\"queryRef\": \"Medidas.meta_taxa_prenhez\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_matrizes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"categoria\"}, \"Name\": \"tb_matrizes.categoria\", \"NativeReferenceName\": \"categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}, \"Name\": \"Medidas.taxa_prenhez\", \"NativeReferenceName\": \"taxa_prenhez\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"meta_taxa_prenhez\"}, \"Name\": \"Medidas.meta_taxa_prenhez\", \"NativeReferenceName\": \"meta_taxa_prenhez\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.taxa_prenhez\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.meta_taxa_prenhez\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#B8BFC7'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Taxa de prenhez por categoria'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 740,
+          "z": 13000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"6d51118aee5f502c9625\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 740, \"z\": 13000, \"width\": 1248, \"height\": 48, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2 · Parição\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Quando os bezerros estão nascendo\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 800,
+          "z": 14000,
+          "width": 1248,
+          "height": 280,
+          "config": "{\"name\": \"da98a146baaa59e08643\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 800, \"z\": 14000, \"width\": 1248, \"height\": 280, \"tabOrder\": 14000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.partos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"partos\"}, \"Name\": \"Medidas.partos\", \"NativeReferenceName\": \"partos\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.partos\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3e5a2b'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Partos por mês'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1092,
+          "z": 15000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"98183f95fea051d3b28c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1092, \"z\": 15000, \"width\": 1248, \"height\": 48, \"tabOrder\": 15000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"3 · Onde agir\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Lotes com a menor taxa de prenhez primeiro\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1152,
+          "z": 16000,
+          "width": 1248,
+          "height": 280,
+          "config": "{\"name\": \"356d40e3b4a1534fb9b3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1152, \"z\": 16000, \"width\": 1248, \"height\": 280, \"tabOrder\": 16000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_matrizes.lote\", \"active\": true}, {\"queryRef\": \"Medidas.taxa_prenhez\"}, {\"queryRef\": \"Medidas.expostas\"}, {\"queryRef\": \"Medidas.vazias\"}, {\"queryRef\": \"Medidas.partos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_matrizes\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"lote\"}, \"Name\": \"tb_matrizes.lote\", \"NativeReferenceName\": \"lote\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}, \"Name\": \"Medidas.taxa_prenhez\", \"NativeReferenceName\": \"taxa_prenhez\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"expostas\"}, \"Name\": \"Medidas.expostas\", \"NativeReferenceName\": \"expostas\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"vazias\"}, \"Name\": \"Medidas.vazias\", \"NativeReferenceName\": \"vazias\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"partos\"}, \"Name\": \"Medidas.partos\", \"NativeReferenceName\": \"partos\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"taxa_prenhez\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resultado por lote'\"}}}}}]}}}",
           "filters": "[]"
         }
       ],
       "config": "{}",
-      "displayOption": 1,
+      "displayOption": 2,
       "width": 1280,
-      "height": 720
+      "height": 1448
     }
   ]
 }

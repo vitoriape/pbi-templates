@@ -151,6 +151,93 @@
           }
         },
         {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT COUNT(*), (SELECT SUM(area_ha) FROM propriedades), SUM(ua) / (SELECT SUM(area_ha) FROM propriedades) FROM bovinos) AS x UNION ALL SELECT 1 AS ordem, x.*, NULL FROM (SELECT p.propriedade, SUM(b.ua) / p.area_ha AS lot FROM propriedades p LEFT JOIN bovinos b ON b.propriedade = p.propriedade GROUP BY p.propriedade ORDER BY lot DESC LIMIT 1) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL FROM (SELECT categoria, COUNT(*) * 1.0 / (SELECT COUNT(*) FROM bovinos) FROM bovinos GROUP BY categoria ORDER BY 2 DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.*, NULL, NULL FROM (SELECT AVG(regime = 'Parceria') FROM bovinos) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "{cab} cabeças em {area} de pasto: lotação de {lot}, contra o limite de 1 UA/ha",
+                "values": [
+                  {
+                    "name": "cab",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "area",
+                    "fmt": "#,0 ha"
+                  },
+                  {
+                    "name": "lot",
+                    "fmt": "#,0.00 UA/ha"
+                  }
+                ],
+                "tone": [
+                  "lot",
+                  "<=",
+                  1
+                ]
+              },
+              {
+                "text": "{prop} é a propriedade mais lotada, com {lp}",
+                "values": [
+                  {
+                    "name": "prop",
+                    "fmt": null
+                  },
+                  {
+                    "name": "lp",
+                    "fmt": "#,0.00 UA/ha"
+                  }
+                ],
+                "tone": [
+                  "lp",
+                  "<=",
+                  1
+                ]
+              },
+              {
+                "text": "{cat} é a maior categoria, com {share} do rebanho",
+                "values": [
+                  {
+                    "name": "cat",
+                    "fmt": null
+                  },
+                  {
+                    "name": "share",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "{parc} do rebanho está em regime de parceria",
+                "values": [
+                  {
+                    "name": "parc",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Composição do rebanho",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Categorias e raças em inventário"
+          }
+        },
+        {
           "id": "categoria",
           "kind": "bars",
           "title": "Cabeças por categoria",
@@ -160,7 +247,8 @@
           "options": {
             "fmt": "#,0",
             "top": null,
-            "tone": 0
+            "tone": 0,
+            "diverging": false
           }
         },
         {
@@ -177,37 +265,27 @@
           }
         },
         {
-          "id": "propriedades",
-          "kind": "table",
-          "title": "Lotação por propriedade",
-          "span": 1,
-          "sql": "SELECT p.propriedade, COUNT(b.id_animal), SUM(b.ua), p.area_ha, SUM(b.ua) / p.area_ha FROM propriedades p LEFT JOIN bovinos b ON b.propriedade = p.propriedade GROUP BY p.propriedade",
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Lotação das propriedades",
+          "span": 2,
+          "sql": "",
           "extra_sql": null,
           "options": {
-            "groups": [
-              {
-                "label": "Propriedade"
-              }
-            ],
-            "values": [
-              {
-                "label": "Cabeças",
-                "fmt": "#,0"
-              },
-              {
-                "label": "UA",
-                "fmt": "#,0.0"
-              },
-              {
-                "label": "Área (ha)",
-                "fmt": "#,0"
-              },
-              {
-                "label": "UA/ha",
-                "fmt": "#,0.00"
-              }
-            ],
-            "top": null
+            "subtitle": "Unidades animais por hectare contra o limite de 1 UA/ha"
+          }
+        },
+        {
+          "id": "lotacao",
+          "kind": "bullet",
+          "title": "Lotação por propriedade",
+          "span": 1,
+          "sql": "SELECT p.propriedade, SUM(b.ua) / p.area_ha, 1.0 FROM propriedades p LEFT JOIN bovinos b ON b.propriedade = p.propriedade GROUP BY p.propriedade",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0.00 UA/ha",
+            "better": "lower",
+            "target_label": "Limite"
           }
         },
         {

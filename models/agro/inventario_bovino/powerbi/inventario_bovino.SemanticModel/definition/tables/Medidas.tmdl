@@ -43,6 +43,42 @@ table Medidas
 		formatString: #,0
 		lineageTag: 03a0d268-24b2-5b05-89a2-c9537f6054a8
 
+	measure lotacao_limite = ```
+			1
+			```
+		formatString: #,0.00 UA/ha
+		lineageTag: ad8d18e4-c2d0-5757-93a0-e4fbc9fd43e6
+
+	measure participacao_maior_categoria = ```
+			DIVIDE(MAXX(VALUES('tb_bovinos'[categoria]), [cabecas]), [cabecas])
+			```
+		formatString: 0%
+		lineageTag: d16fc589-ec66-5223-a8a8-a6ddc55c7fcf
+
+	measure insight_destaques_1 = ```
+			IF([lotacao] <= 1, "✔ ", "⚠ ") & FORMAT([cabecas], "#,0") & " cabeças em " & FORMAT([area_total], "#,0 ha") & " de pasto: lotação de " & FORMAT([lotacao], "#,0.00 UA/ha") & ", contra o limite de 1 UA/ha"
+			```
+		displayFolder: Insights
+		lineageTag: e9715e0f-225f-5ae1-ba9a-62d8032b9654
+
+	measure insight_destaques_2 = ```
+			IF(MAXX(VALUES('tb_propriedades'[propriedade]), [lotacao]) <= 1, "✔ ", "⚠ ") & MAXX(TOPN(1, FILTER(VALUES('tb_propriedades'[propriedade]), NOT ISBLANK([lotacao])), [lotacao], DESC), 'tb_propriedades'[propriedade]) & " é a propriedade mais lotada, com " & FORMAT(MAXX(VALUES('tb_propriedades'[propriedade]), [lotacao]), "#,0.00 UA/ha")
+			```
+		displayFolder: Insights
+		lineageTag: 8ab59fc0-bf73-5d3e-8fd6-e22d4071bb6a
+
+	measure insight_destaques_3 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_bovinos'[categoria]), NOT ISBLANK([cabecas])), [cabecas], DESC), 'tb_bovinos'[categoria]) & " é a maior categoria, com " & FORMAT([participacao_maior_categoria], "0%") & " do rebanho"
+			```
+		displayFolder: Insights
+		lineageTag: a01f8825-1f7c-590c-838e-000e30d549f0
+
+	measure insight_destaques_4 = ```
+			"• " & FORMAT([pct_parceria], "0.0%") & " do rebanho está em regime de parceria"
+			```
+		displayFolder: Insights
+		lineageTag: bc350bc7-cdcd-523e-bbbd-30001f2030a0
+
 	column Medidas
 		dataType: string
 		isHidden

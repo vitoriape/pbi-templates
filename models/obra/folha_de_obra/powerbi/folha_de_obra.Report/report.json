@@ -118,43 +118,88 @@
           "x": 16,
           "y": 200,
           "z": 10000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"9475bf4b7bf65e8cb2e0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 10000, \"width\": 618, \"height\": 246, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.mao_de_obra\"}, {\"queryRef\": \"Medidas.demais_custos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mao_de_obra\"}, \"Name\": \"Medidas.mao_de_obra\", \"NativeReferenceName\": \"mao_de_obra\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"demais_custos\"}, \"Name\": \"Medidas.demais_custos\", \"NativeReferenceName\": \"demais_custos\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.mao_de_obra\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#c97a1c'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.demais_custos\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3d4a5c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Custo mensal'\"}}}}}]}}}",
-          "filters": "[]"
-        },
-        {
-          "x": 646,
-          "y": 200,
-          "z": 11000,
-          "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"e2ba33b4d8a8556fa433\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 200, \"z\": 11000, \"width\": 618, \"height\": 246, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_folha.projeto\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.total_geral\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"projeto\"}, \"Name\": \"tb_folha.projeto\", \"NativeReferenceName\": \"projeto\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}, \"Name\": \"Medidas.total_geral\", \"NativeReferenceName\": \"total_geral\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.total_geral\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#c97a1c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total por projeto'\"}}}}}]}}}",
+          "width": 1248,
+          "height": 176,
+          "config": "{\"name\": \"9475bf4b7bf65e8cb2e0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 10000, \"width\": 1248, \"height\": 176, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"multiRowCard\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.insight_destaques_1\", \"active\": true}, {\"queryRef\": \"Medidas.insight_destaques_2\"}, {\"queryRef\": \"Medidas.insight_destaques_3\"}, {\"queryRef\": \"Medidas.insight_destaques_4\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_1\"}, \"Name\": \"Medidas.insight_destaques_1\", \"NativeReferenceName\": \"insight_destaques_1\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_2\"}, \"Name\": \"Medidas.insight_destaques_2\", \"NativeReferenceName\": \"insight_destaques_2\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_3\"}, \"Name\": \"Medidas.insight_destaques_3\", \"NativeReferenceName\": \"insight_destaques_3\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_4\"}, \"Name\": \"Medidas.insight_destaques_4\", \"NativeReferenceName\": \"insight_destaques_4\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataLabels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"cardTitle\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"13D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Destaques'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 16,
-          "y": 458,
+          "y": 388,
+          "z": 11000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"e2ba33b4d8a8556fa433\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 388, \"z\": 11000, \"width\": 1248, \"height\": 48, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"1 · Custos da obra\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Mão de obra e demais custos mês a mês\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 448,
           "z": 12000,
           "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"e0fb2ad2dc6c5f16b4d2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 458, \"z\": 12000, \"width\": 618, \"height\": 246, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_folha.funcao\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.mao_de_obra\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"funcao\"}, \"Name\": \"tb_folha.funcao\", \"NativeReferenceName\": \"funcao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mao_de_obra\"}, \"Name\": \"Medidas.mao_de_obra\", \"NativeReferenceName\": \"mao_de_obra\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mao_de_obra\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.mao_de_obra\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3d4a5c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Mão de obra por função'\"}}}}}]}}}",
+          "height": 280,
+          "config": "{\"name\": \"e0fb2ad2dc6c5f16b4d2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 448, \"z\": 12000, \"width\": 618, \"height\": 280, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.mao_de_obra\"}, {\"queryRef\": \"Medidas.demais_custos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mao_de_obra\"}, \"Name\": \"Medidas.mao_de_obra\", \"NativeReferenceName\": \"mao_de_obra\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"demais_custos\"}, \"Name\": \"Medidas.demais_custos\", \"NativeReferenceName\": \"demais_custos\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.mao_de_obra\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#c97a1c'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.demais_custos\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3d4a5c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Custo mensal'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
           "x": 646,
-          "y": 458,
+          "y": 448,
           "z": 13000,
           "width": 618,
-          "height": 246,
-          "config": "{\"name\": \"aef7daa570ad5ecabddb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 458, \"z\": 13000, \"width\": 618, \"height\": 246, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_folha.tipo_pagamento\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.total_geral\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tipo_pagamento\"}, \"Name\": \"tb_folha.tipo_pagamento\", \"NativeReferenceName\": \"tipo_pagamento\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}, \"Name\": \"Medidas.total_geral\", \"NativeReferenceName\": \"total_geral\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tipo de pagamento'\"}}}}}]}}}",
+          "height": 280,
+          "config": "{\"name\": \"aef7daa570ad5ecabddb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 448, \"z\": 13000, \"width\": 618, \"height\": 280, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_folha.tipo_pagamento\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.total_geral\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tipo_pagamento\"}, \"Name\": \"tb_folha.tipo_pagamento\", \"NativeReferenceName\": \"tipo_pagamento\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}, \"Name\": \"Medidas.total_geral\", \"NativeReferenceName\": \"total_geral\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tipo de pagamento'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 740,
+          "z": 14000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"945eb3b428425d67931c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 740, \"z\": 14000, \"width\": 1248, \"height\": 48, \"tabOrder\": 14000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2 · Projetos e funções\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Onde o custo se concentra\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 800,
+          "z": 15000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"12a2898766ad5859a4a1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 800, \"z\": 15000, \"width\": 618, \"height\": 280, \"tabOrder\": 15000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_folha.projeto\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.total_geral\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"projeto\"}, \"Name\": \"tb_folha.projeto\", \"NativeReferenceName\": \"projeto\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}, \"Name\": \"Medidas.total_geral\", \"NativeReferenceName\": \"total_geral\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.total_geral\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#c97a1c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total por projeto'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 800,
+          "z": 16000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"525f935a31d757af9ce2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 800, \"z\": 16000, \"width\": 618, \"height\": 280, \"tabOrder\": 16000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_folha.funcao\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.mao_de_obra\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"funcao\"}, \"Name\": \"tb_folha.funcao\", \"NativeReferenceName\": \"funcao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mao_de_obra\"}, \"Name\": \"Medidas.mao_de_obra\", \"NativeReferenceName\": \"mao_de_obra\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mao_de_obra\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.mao_de_obra\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3d4a5c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Mão de obra por função'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1092,
+          "z": 17000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"a26cf627b30f595cbda7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1092, \"z\": 17000, \"width\": 1248, \"height\": 48, \"tabOrder\": 17000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"3 · Onde agir\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Hora extra por projeto contra o limite de 8% da mão de obra\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1152,
+          "z": 18000,
+          "width": 1248,
+          "height": 280,
+          "config": "{\"name\": \"56fada313d1e57599696\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1152, \"z\": 18000, \"width\": 1248, \"height\": 280, \"tabOrder\": 18000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_folha.projeto\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.pct_hora_extra\"}, {\"queryRef\": \"Medidas.limite_hora_extra\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"projeto\"}, \"Name\": \"tb_folha.projeto\", \"NativeReferenceName\": \"projeto\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"pct_hora_extra\"}, \"Name\": \"Medidas.pct_hora_extra\", \"NativeReferenceName\": \"pct_hora_extra\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"limite_hora_extra\"}, \"Name\": \"Medidas.limite_hora_extra\", \"NativeReferenceName\": \"limite_hora_extra\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"pct_hora_extra\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.pct_hora_extra\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#c97a1c'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.limite_hora_extra\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#B8BFC7'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Hora extra por projeto'\"}}}}}]}}}",
           "filters": "[]"
         }
       ],
       "config": "{}",
-      "displayOption": 1,
+      "displayOption": 2,
       "width": 1280,
-      "height": 720
+      "height": 1448
     },
     {
       "name": "16b1d849cb7e5ddfa3fd",
@@ -256,25 +301,43 @@
           "x": 16,
           "y": 200,
           "z": 10000,
-          "width": 618,
-          "height": 504,
-          "config": "{\"name\": \"2a0121ac7db259c7b25a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 10000, \"width\": 618, \"height\": 504, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_folha.cc_superior\", \"active\": true}, {\"queryRef\": \"tb_folha.centro_custos\"}, {\"queryRef\": \"Medidas.total_geral\"}, {\"queryRef\": \"Medidas.mao_de_obra\"}, {\"queryRef\": \"Medidas.material\"}, {\"queryRef\": \"Medidas.dias_trabalhados\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cc_superior\"}, \"Name\": \"tb_folha.cc_superior\", \"NativeReferenceName\": \"cc_superior\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"centro_custos\"}, \"Name\": \"tb_folha.centro_custos\", \"NativeReferenceName\": \"centro_custos\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}, \"Name\": \"Medidas.total_geral\", \"NativeReferenceName\": \"total_geral\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mao_de_obra\"}, \"Name\": \"Medidas.mao_de_obra\", \"NativeReferenceName\": \"mao_de_obra\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"material\"}, \"Name\": \"Medidas.material\", \"NativeReferenceName\": \"material\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"dias_trabalhados\"}, \"Name\": \"Medidas.dias_trabalhados\", \"NativeReferenceName\": \"dias_trabalhados\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Custos por centro de custos'\"}}}}}]}}}",
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"2a0121ac7db259c7b25a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 10000, \"width\": 1248, \"height\": 48, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"1 · Custos por centro\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Quanto cada frente de trabalho custa\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {
-          "x": 646,
-          "y": 200,
+          "x": 16,
+          "y": 260,
           "z": 11000,
-          "width": 618,
-          "height": 504,
-          "config": "{\"name\": \"d85e0a15a4f454ab9e3d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 200, \"z\": 11000, \"width\": 618, \"height\": 504, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_folha.colaborador\", \"active\": true}, {\"queryRef\": \"tb_folha.funcao\"}, {\"queryRef\": \"Medidas.total_geral\"}, {\"queryRef\": \"Medidas.dias_trabalhados\"}, {\"queryRef\": \"Medidas.custo_medio_dia\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"colaborador\"}, \"Name\": \"tb_folha.colaborador\", \"NativeReferenceName\": \"colaborador\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"funcao\"}, \"Name\": \"tb_folha.funcao\", \"NativeReferenceName\": \"funcao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}, \"Name\": \"Medidas.total_geral\", \"NativeReferenceName\": \"total_geral\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"dias_trabalhados\"}, \"Name\": \"Medidas.dias_trabalhados\", \"NativeReferenceName\": \"dias_trabalhados\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"custo_medio_dia\"}, \"Name\": \"Medidas.custo_medio_dia\", \"NativeReferenceName\": \"custo_medio_dia\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Maiores custos por colaborador'\"}}}}}]}}}",
+          "width": 1248,
+          "height": 280,
+          "config": "{\"name\": \"d85e0a15a4f454ab9e3d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 260, \"z\": 11000, \"width\": 1248, \"height\": 280, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_folha.cc_superior\", \"active\": true}, {\"queryRef\": \"tb_folha.centro_custos\"}, {\"queryRef\": \"Medidas.total_geral\"}, {\"queryRef\": \"Medidas.mao_de_obra\"}, {\"queryRef\": \"Medidas.material\"}, {\"queryRef\": \"Medidas.dias_trabalhados\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cc_superior\"}, \"Name\": \"tb_folha.cc_superior\", \"NativeReferenceName\": \"cc_superior\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"centro_custos\"}, \"Name\": \"tb_folha.centro_custos\", \"NativeReferenceName\": \"centro_custos\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}, \"Name\": \"Medidas.total_geral\", \"NativeReferenceName\": \"total_geral\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mao_de_obra\"}, \"Name\": \"Medidas.mao_de_obra\", \"NativeReferenceName\": \"mao_de_obra\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"material\"}, \"Name\": \"Medidas.material\", \"NativeReferenceName\": \"material\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"dias_trabalhados\"}, \"Name\": \"Medidas.dias_trabalhados\", \"NativeReferenceName\": \"dias_trabalhados\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Custos por centro de custos'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 552,
+          "z": 12000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"b18c2d9f5755548eba1c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 552, \"z\": 12000, \"width\": 1248, \"height\": 48, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2 · Onde agir\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Colaboradores com maior custo no período\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 612,
+          "z": 13000,
+          "width": 1248,
+          "height": 280,
+          "config": "{\"name\": \"9366b96cbb6f5d248a5c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 612, \"z\": 13000, \"width\": 1248, \"height\": 280, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_folha.colaborador\", \"active\": true}, {\"queryRef\": \"tb_folha.funcao\"}, {\"queryRef\": \"Medidas.total_geral\"}, {\"queryRef\": \"Medidas.dias_trabalhados\"}, {\"queryRef\": \"Medidas.custo_medio_dia\"}, {\"queryRef\": \"Medidas.pct_hora_extra\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_folha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"colaborador\"}, \"Name\": \"tb_folha.colaborador\", \"NativeReferenceName\": \"colaborador\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"funcao\"}, \"Name\": \"tb_folha.funcao\", \"NativeReferenceName\": \"funcao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}, \"Name\": \"Medidas.total_geral\", \"NativeReferenceName\": \"total_geral\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"dias_trabalhados\"}, \"Name\": \"Medidas.dias_trabalhados\", \"NativeReferenceName\": \"dias_trabalhados\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"custo_medio_dia\"}, \"Name\": \"Medidas.custo_medio_dia\", \"NativeReferenceName\": \"custo_medio_dia\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"pct_hora_extra\"}, \"Name\": \"Medidas.pct_hora_extra\", \"NativeReferenceName\": \"pct_hora_extra\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_geral\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Maiores custos por colaborador'\"}}}}}]}}}",
           "filters": "[]"
         }
       ],
       "config": "{}",
-      "displayOption": 1,
+      "displayOption": 2,
       "width": 1280,
-      "height": 720
+      "height": 908
     }
   ]
 }

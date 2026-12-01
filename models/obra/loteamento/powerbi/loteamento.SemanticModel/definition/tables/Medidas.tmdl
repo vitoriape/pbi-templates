@@ -82,6 +82,74 @@ table Medidas
 		formatString: 0%
 		lineageTag: abec90a1-d95e-53b9-a1f0-1ffa63e8ed61
 
+	measure reservados = ```
+			CALCULATE(COUNTROWS('tb_lotes'), 'tb_lotes'[status] = "Reservado")
+			```
+		formatString: #,0
+		lineageTag: a83d3208-a1bf-535e-ab46-4ede1a47f60b
+
+	measure vgv_reservado = ```
+			CALCULATE([vgv], 'tb_lotes'[status] = "Reservado")
+			```
+		formatString: R$ #,0
+		lineageTag: 72a19141-d000-5d5c-bb6d-76778e5a6589
+
+	measure estoque = ```
+			[disponiveis] + [reservados]
+			```
+		formatString: #,0
+		lineageTag: 9e444945-62a6-521d-9fe4-8ca3314e8a7e
+
+	measure meta_absorcao_hoje = ```
+			VAR _d = CALCULATE(MAX('tb_lotes'[data_venda]), REMOVEFILTERS())
+			RETURN MIN(1, ((YEAR(_d) - 2024) * 12 + MONTH(_d)) * 0.025)
+			```
+		formatString: 0%
+		lineageTag: 6d07c8ab-502c-5b4d-8c8c-2677773c157f
+
+	measure desvio_absorcao = ```
+			[pct_vendido] - [meta_absorcao_hoje]
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: c815247b-bff7-569b-90c2-1ea47fcc4020
+
+	measure ritmo_mensal = ```
+			VAR _fim = CALCULATE(MAX('tb_lotes'[data_venda]), REMOVEFILTERS())
+			RETURN DIVIDE(CALCULATE([vendidos], 'calendario'[data] > EDATE(_fim, -6), 'calendario'[data] <= _fim), 6)
+			```
+		formatString: #,0.0
+		lineageTag: 05a05cd1-48e3-5176-bcf9-86c06fee6844
+
+	measure meses_para_vender = ```
+			DIVIDE([estoque], [ritmo_mensal])
+			```
+		formatString: #,0
+		lineageTag: cd63d62b-27ca-5788-9d2c-aaf389b3e138
+
+	measure insight_destaques_1 = ```
+			IF([desvio_absorcao] >= 0, "✔ ", "⚠ ") & FORMAT([pct_vendido], "0.0%") & " dos lotes vendidos, " & FORMAT([desvio_absorcao], "+0.0%;-0.0%;0.0%") & " em relação à meta de " & FORMAT([meta_absorcao_hoje], "0%") & " até hoje"
+			```
+		displayFolder: Insights
+		lineageTag: fc7fd53c-7091-5b75-88d8-c758297e2637
+
+	measure insight_destaques_2 = ```
+			IF([meses_para_vender] <= 18, "✔ ", "⚠ ") & "No ritmo dos últimos 6 meses (" & FORMAT([ritmo_mensal], "#,0.0") & " lotes por mês), os " & FORMAT([estoque], "#,0") & " lotes ainda não vendidos se esgotam em " & FORMAT([meses_para_vender], "#,0") & " meses"
+			```
+		displayFolder: Insights
+		lineageTag: b7d3fe0d-d2ec-5ebb-a050-a17e2f39bdaa
+
+	measure insight_destaques_3 = ```
+			"• " & FORMAT([reservados], "#,0") & " lotes reservados somam " & FORMAT([vgv_reservado], "R$ #,0") & " em VGV a converter"
+			```
+		displayFolder: Insights
+		lineageTag: 32ea2656-09bf-5754-b0df-ae9665c855cf
+
+	measure insight_destaques_4 = ```
+			"• " & "Ticket médio de " & FORMAT([ticket_medio], "R$ #,0") & " por lote vendido, a " & FORMAT(DIVIDE([vgv_vendido], CALCULATE([area_total], 'tb_lotes'[status] = "Vendido")), "R$ #,0") & " por m²"
+			```
+		displayFolder: Insights
+		lineageTag: 8840ca2c-8332-5b06-bf85-4d760253af57
+
 	column Medidas
 		dataType: string
 		isHidden

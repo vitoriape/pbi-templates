@@ -153,36 +153,134 @@
           }
         },
         {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT AVG(diagnostico = 'Prenhe'), AVG(diagnostico = 'Prenhe') - 0.8 FROM estacao) AS x UNION ALL SELECT 1 AS ordem, x.* FROM (SELECT protocolo, AVG(diagnostico = 'Prenhe') FROM estacao GROUP BY protocolo ORDER BY 2 DESC LIMIT 1) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL FROM (SELECT SUM(diagnostico = 'Vazia') FROM estacao) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT COUNT(*), AVG(peso_nascer) FROM partos) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Taxa de prenhez de {taxa}, {gap} em relação à meta de 80%",
+                "values": [
+                  {
+                    "name": "taxa",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "gap",
+                    "fmt": "+0.0%;-0.0%;0.0%"
+                  }
+                ],
+                "tone": [
+                  "taxa",
+                  ">=",
+                  0.8
+                ]
+              },
+              {
+                "text": "{prot} é o protocolo mais eficiente, com {tp} de prenhez",
+                "values": [
+                  {
+                    "name": "prot",
+                    "fmt": null
+                  },
+                  {
+                    "name": "tp",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "tp",
+                  ">=",
+                  0.8
+                ]
+              },
+              {
+                "text": "{vazias} matrizes vazias para ressincronizar na próxima estação",
+                "values": [
+                  {
+                    "name": "vazias",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": [
+                  "vazias",
+                  "<=",
+                  0
+                ]
+              },
+              {
+                "text": "{partos} partos registrados, com peso médio ao nascer de {peso}",
+                "values": [
+                  {
+                    "name": "partos",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "peso",
+                    "fmt": "#,0.0 kg"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Resultado da estação",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Prenhez por protocolo e por categoria contra a meta de 80%"
+          }
+        },
+        {
           "id": "protocolo",
-          "kind": "bars",
+          "kind": "bullet",
           "title": "Taxa de prenhez por protocolo",
           "span": 1,
-          "sql": "SELECT protocolo, AVG(diagnostico = 'Prenhe') FROM estacao GROUP BY protocolo",
+          "sql": "SELECT protocolo, AVG(diagnostico = 'Prenhe'), 0.8 FROM estacao GROUP BY protocolo",
           "extra_sql": null,
           "options": {
             "fmt": "0.0%",
-            "top": null,
-            "tone": 0
+            "better": "higher",
+            "target_label": "Meta"
           }
         },
         {
           "id": "categoria",
-          "kind": "bars",
+          "kind": "bullet",
           "title": "Taxa de prenhez por categoria",
           "span": 1,
-          "sql": "SELECT m.categoria, AVG(e.diagnostico = 'Prenhe') FROM estacao e JOIN matrizes m USING (id_matriz) GROUP BY m.categoria",
+          "sql": "SELECT m.categoria, AVG(e.diagnostico = 'Prenhe'), 0.8 FROM estacao e JOIN matrizes m USING (id_matriz) GROUP BY m.categoria",
           "extra_sql": null,
           "options": {
             "fmt": "0.0%",
-            "top": null,
-            "tone": 1
+            "better": "higher",
+            "target_label": "Meta"
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Parição",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Quando os bezerros estão nascendo"
           }
         },
         {
           "id": "partos",
           "kind": "timeseries",
           "title": "Partos por mês",
-          "span": 1,
+          "span": 2,
           "sql": "SELECT CAST(strftime('%Y%m', data_parto) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data_parto) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data_parto), 3, 2) AS l, COUNT(*) FROM partos GROUP BY k",
           "extra_sql": null,
           "options": {
@@ -196,11 +294,22 @@
           }
         },
         {
+          "id": "s3",
+          "kind": "section",
+          "title": "3 · Onde agir",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Lotes com a menor taxa de prenhez primeiro"
+          }
+        },
+        {
           "id": "lotes",
           "kind": "table",
           "title": "Resultado por lote",
-          "span": 1,
-          "sql": "SELECT m.lote, AVG(e.diagnostico = 'Prenhe'), COUNT(*), SUM(e.diagnostico = 'Prenhe'), (SELECT COUNT(*) FROM partos p JOIN matrizes x USING (id_matriz) WHERE x.lote = m.lote) FROM estacao e JOIN matrizes m USING (id_matriz) GROUP BY m.lote",
+          "span": 2,
+          "sql": "SELECT m.lote, AVG(e.diagnostico = 'Prenhe'), COUNT(*), SUM(e.diagnostico = 'Vazia'), (SELECT COUNT(*) FROM partos p JOIN matrizes x USING (id_matriz) WHERE x.lote = m.lote) FROM estacao e JOIN matrizes m USING (id_matriz) GROUP BY m.lote",
           "extra_sql": null,
           "options": {
             "groups": [
@@ -218,7 +327,7 @@
                 "fmt": "#,0"
               },
               {
-                "label": "Prenhes",
+                "label": "Vazias",
                 "fmt": "#,0"
               },
               {
@@ -226,7 +335,8 @@
                 "fmt": "#,0"
               }
             ],
-            "top": null
+            "top": null,
+            "order": "asc"
           }
         }
       ]

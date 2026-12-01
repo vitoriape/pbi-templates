@@ -26,6 +26,11 @@ local SQLite database of synthetic data:
 - **Custom**: a report written in HTML, CSS and JavaScript that runs in the browser from a small local server, with the
   same pages, filters and numbers, in light and dark themes.
 
+Every page tells its story in the same order: the **KPIs** that matter now, **Destaques** (a headline and three or four
+insights written from the data, each marked on target or needing attention), then numbered sections that answer
+*where we are*, *why* and *where to act* (exceptions and actionable lists). In Power BI the insights are DAX text measures
+in the `Insights` folder.
+
 Reports follow three frames, chosen by who reads them:
 
 | Frame | For | Look |
@@ -161,7 +166,7 @@ erDiagram
     }
 ```
 
-**Measures:** `rebanho`, `desmamados`, `faturamento`, `meta_faturamento`, `peso_medio`, `preco_medio_kg`, `baixas`, `mortalidade`, `meta_desmame`
+**Measures:** `rebanho`, `desmamados`, `faturamento`, `meta_faturamento`, `peso_medio`, `preco_medio_kg`, `baixas`, `mortalidade`, `meta_desmame`, `atingimento_faturamento`, `meta_peso_venda`, `desmames_pendentes`, `dias_atraso`
 
 </details>
 
@@ -214,7 +219,7 @@ erDiagram
     }
 ```
 
-**Measures:** `arroba_atual`, `arroba_atual_usd`, `dolar_atual`, `arroba_media`, `dolar_medio`, `arroba_inicial`, `variacao_periodo`, `regional_minimo`, `regional_medio`, `regional_maximo`
+**Measures:** `arroba_atual`, `arroba_atual_usd`, `dolar_atual`, `arroba_media`, `dolar_medio`, `arroba_inicial`, `variacao_periodo`, `regional_minimo`, `regional_medio`, `regional_maximo`, `arroba_maxima`, `data_arroba_maxima`
 
 </details>
 
@@ -271,7 +276,7 @@ erDiagram
     }
 ```
 
-**Measures:** `cabecas`, `ua_total`, `area_total`, `lotacao`, `pct_parceria`, `peso_medio`, `cabecas_mensal`
+**Measures:** `cabecas`, `ua_total`, `area_total`, `lotacao`, `pct_parceria`, `peso_medio`, `cabecas_mensal`, `lotacao_limite`, `participacao_maior_categoria`
 
 </details>
 
@@ -338,7 +343,7 @@ erDiagram
     }
 ```
 
-**Measures:** `expostas`, `prenhes`, `taxa_prenhez`, `partos`, `nascidos_vivos`, `taxa_natalidade`, `peso_nascer`
+**Measures:** `expostas`, `prenhes`, `taxa_prenhez`, `partos`, `nascidos_vivos`, `taxa_natalidade`, `peso_nascer`, `meta_taxa_prenhez`, `desvio_meta_prenhez`, `vazias`
 
 </details>
 
@@ -395,7 +400,7 @@ erDiagram
     }
 ```
 
-**Measures:** `headcount`, `admissoes`, `desligamentos`, `turnover`, `folha_mensal`, `salario_medio`, `pct_feminino`, `pcd`
+**Measures:** `headcount`, `admissoes`, `desligamentos`, `turnover`, `folha_mensal`, `salario_medio`, `pct_feminino`, `pcd`, `headcount_12m`, `variacao_headcount`, `meta_turnover`, `saldo_vagas`
 
 > Headcount is measured at the last date of the selected period; the calendar is not related to the employee table, so each measure reads the period dates itself.
 
@@ -459,7 +464,7 @@ erDiagram
     }
 ```
 
-**Measures:** `total_geral`, `mao_de_obra`, `demais_custos`, `dias_trabalhados`, `custo_medio_dia`, `colaboradores`, `material`, `alimentacao`, `combustivel`, `impostos`, `hora_extra`
+**Measures:** `total_geral`, `mao_de_obra`, `demais_custos`, `dias_trabalhados`, `custo_medio_dia`, `colaboradores`, `material`, `alimentacao`, `combustivel`, `impostos`, `hora_extra`, `pct_hora_extra`, `limite_hora_extra`, `pct_mao_de_obra`, `participacao_maior_funcao`
 
 </details>
 
@@ -526,7 +531,7 @@ erDiagram
     }
 ```
 
-**Measures:** `lotes`, `vendidos`, `disponiveis`, `pct_vendido`, `vgv`, `vgv_vendido`, `area_total`, `area_media`, `valor_m2_medio`, `ticket_medio`, `vgv_disponivel`, `absorcao_acumulada`, `meta_absorcao`
+**Measures:** `lotes`, `vendidos`, `disponiveis`, `pct_vendido`, `vgv`, `vgv_vendido`, `area_total`, `area_media`, `valor_m2_medio`, `ticket_medio`, `vgv_disponivel`, `absorcao_acumulada`, `meta_absorcao`, `reservados`, `vgv_reservado`, `estoque`, `meta_absorcao_hoje`, `desvio_absorcao`, `ritmo_mensal`, `meses_para_vender`
 
 > Lots are synthetic, laid out inside the registered boundary of subdivision 62 of the municipal subdivision layer (`tb_loteamentos`, the KML used as the map's reference layer), as many as its record lists.
 
@@ -674,7 +679,7 @@ erDiagram
     }
 ```
 
-**Measures:** `vendas_brutas`, `descontos`, `vendas_liquidas`, `custo`, `margem`, `margem_pct`, `unidades`, `preco_medio`, `vendas_ano_anterior`, `vendas_ultimo_ano`, `vendas_ano_base`, `var_ano_anterior`, `pct_promocao`
+**Measures:** `vendas_brutas`, `descontos`, `vendas_liquidas`, `custo`, `margem`, `margem_pct`, `unidades`, `preco_medio`, `vendas_ano_anterior`, `vendas_ultimo_ano`, `vendas_ano_base`, `var_ano_anterior`, `pct_promocao`, `participacao_maior_regiao`, `margem_com_promocao`, `margem_sem_promocao`, `diferenca_margem_promocao`
 
 </details>
 

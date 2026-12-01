@@ -146,6 +146,85 @@
           }
         },
         {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT SUM(total), (SUM(total_diaria) + SUM(hora_extra)) / SUM(total) FROM folha) AS x UNION ALL SELECT 1 AS ordem, x.*, NULL FROM (SELECT SUM(hora_extra) / (SUM(total_diaria) + SUM(hora_extra)) FROM folha) AS x UNION ALL SELECT 2 AS ordem, x.* FROM (SELECT projeto, SUM(total) FROM folha GROUP BY projeto ORDER BY 2 DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT funcao, (SUM(total_diaria) + SUM(hora_extra)) / (SELECT SUM(total_diaria) + SUM(hora_extra) FROM folha) FROM folha GROUP BY funcao ORDER BY 2 DESC LIMIT 1) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Custo total de {total}, com {pmo} em mão de obra",
+                "values": [
+                  {
+                    "name": "total",
+                    "fmt": "R$ #,0"
+                  },
+                  {
+                    "name": "pmo",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Hora extra em {he} da mão de obra, contra o limite de 8%",
+                "values": [
+                  {
+                    "name": "he",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "he",
+                  "<=",
+                  0.08
+                ]
+              },
+              {
+                "text": "{proj} é o projeto de maior custo: {pc}",
+                "values": [
+                  {
+                    "name": "proj",
+                    "fmt": null
+                  },
+                  {
+                    "name": "pc",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "{func} concentra {share} da mão de obra",
+                "values": [
+                  {
+                    "name": "func",
+                    "fmt": null
+                  },
+                  {
+                    "name": "share",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Custos da obra",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Mão de obra e demais custos mês a mês"
+          }
+        },
+        {
           "id": "mensal",
           "kind": "timeseries",
           "title": "Custo mensal",
@@ -167,6 +246,30 @@
           }
         },
         {
+          "id": "pagamento",
+          "kind": "donut",
+          "title": "Tipo de pagamento",
+          "span": 1,
+          "sql": "SELECT tipo_pagamento, SUM(total) FROM folha GROUP BY tipo_pagamento",
+          "extra_sql": null,
+          "options": {
+            "fmt": "R$ #,0",
+            "center": "total",
+            "colours": {}
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Projetos e funções",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Onde o custo se concentra"
+          }
+        },
+        {
           "id": "projeto",
           "kind": "bars",
           "title": "Total por projeto",
@@ -176,7 +279,8 @@
           "options": {
             "fmt": "R$ #,0",
             "top": null,
-            "tone": 0
+            "tone": 0,
+            "diverging": false
           }
         },
         {
@@ -189,20 +293,32 @@
           "options": {
             "fmt": "R$ #,0",
             "top": null,
-            "tone": 1
+            "tone": 1,
+            "diverging": false
           }
         },
         {
-          "id": "pagamento",
-          "kind": "donut",
-          "title": "Tipo de pagamento",
-          "span": 1,
-          "sql": "SELECT tipo_pagamento, SUM(total) FROM folha GROUP BY tipo_pagamento",
+          "id": "s3",
+          "kind": "section",
+          "title": "3 · Onde agir",
+          "span": 2,
+          "sql": "",
           "extra_sql": null,
           "options": {
-            "fmt": "R$ #,0",
-            "center": "total",
-            "colours": {}
+            "subtitle": "Hora extra por projeto contra o limite de 8% da mão de obra"
+          }
+        },
+        {
+          "id": "hora_extra",
+          "kind": "bullet",
+          "title": "Hora extra por projeto",
+          "span": 2,
+          "sql": "SELECT projeto, SUM(hora_extra) / (SUM(total_diaria) + SUM(hora_extra)), 0.08 FROM folha GROUP BY projeto",
+          "extra_sql": null,
+          "options": {
+            "fmt": "0.0%",
+            "better": "lower",
+            "target_label": "Limite"
           }
         }
       ]
@@ -263,10 +379,21 @@
           }
         },
         {
+          "id": "d1",
+          "kind": "section",
+          "title": "1 · Custos por centro",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Quanto cada frente de trabalho custa"
+          }
+        },
+        {
           "id": "centros",
           "kind": "table",
           "title": "Custos por centro de custos",
-          "span": 1,
+          "span": 2,
           "sql": "SELECT cc_superior, centro_custos, SUM(total), (SUM(total_diaria) + SUM(hora_extra)), SUM(material), SUM(dias_trabalhados) FROM folha GROUP BY cc_superior, centro_custos",
           "extra_sql": null,
           "options": {
@@ -296,15 +423,27 @@
                 "fmt": "#,0"
               }
             ],
-            "top": null
+            "top": null,
+            "order": "desc"
+          }
+        },
+        {
+          "id": "d2",
+          "kind": "section",
+          "title": "2 · Onde agir",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Colaboradores com maior custo no período"
           }
         },
         {
           "id": "colaboradores",
           "kind": "table",
           "title": "Maiores custos por colaborador",
-          "span": 1,
-          "sql": "SELECT colaborador, funcao, SUM(total), SUM(dias_trabalhados), (SUM(total_diaria) + SUM(hora_extra)) / SUM(dias_trabalhados) FROM folha GROUP BY colaborador, funcao",
+          "span": 2,
+          "sql": "SELECT colaborador, funcao, SUM(total), SUM(dias_trabalhados), (SUM(total_diaria) + SUM(hora_extra)) / SUM(dias_trabalhados), SUM(hora_extra) / (SUM(total_diaria) + SUM(hora_extra)) FROM folha GROUP BY colaborador, funcao",
           "extra_sql": null,
           "options": {
             "groups": [
@@ -327,9 +466,14 @@
               {
                 "label": "Custo por dia",
                 "fmt": "R$ #,0.00"
+              },
+              {
+                "label": "Hora extra",
+                "fmt": "0.0%"
               }
             ],
-            "top": 30
+            "top": 30,
+            "order": "desc"
           }
         }
       ]

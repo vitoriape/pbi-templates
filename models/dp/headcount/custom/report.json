@@ -98,7 +98,7 @@
           "kind": "kpis",
           "title": "",
           "span": 1,
-          "sql": "SELECT SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)), SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)), (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(CASE WHEN data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) THEN salario END) / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores",
+          "sql": "SELECT SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)), SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)), (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) * 12.0 / (SELECT COUNT(*) FROM meses), SUM(CASE WHEN data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) THEN salario END) / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores",
           "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', m.inicio) AS INTEGER) AS k, (SELECT COUNT(*) FROM colaboradores WHERE data_admissao <= m.fim AND (data_desligamento IS NULL OR data_desligamento > m.fim)) AS v FROM meses m) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', m.inicio) AS INTEGER) AS k, (SELECT COUNT(*) FROM colaboradores WHERE data_admissao BETWEEN m.inicio AND m.fim) AS v FROM meses m) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', m.inicio) AS INTEGER) AS k, (SELECT COUNT(*) FROM colaboradores WHERE data_desligamento BETWEEN m.inicio AND m.fim) AS v FROM meses m) ORDER BY i, k",
           "options": {
             "items": [
@@ -129,7 +129,7 @@
               {
                 "label": "Turnover",
                 "fmt": "0.0%",
-                "note": "média de entradas e saídas",
+                "note": "anualizado, meta até 12%",
                 "note_fmt": null,
                 "icon": "percent",
                 "chart": "bar"
@@ -143,6 +143,97 @@
                 "chart": null
               }
             ]
+          }
+        },
+        {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.*, NULL FROM (SELECT SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) * 1.0 / SUM(data_admissao <= date((SELECT MAX(fim) FROM meses), '-12 months') AND (data_desligamento IS NULL OR data_desligamento > date((SELECT MAX(fim) FROM meses), '-12 months'))) - 1 FROM colaboradores) AS x UNION ALL SELECT 1 AS ordem, x.*, NULL, NULL FROM (SELECT (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) * 12.0 / (SELECT COUNT(*) FROM meses) FROM colaboradores) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL FROM (SELECT centro_resultado, (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) * 12.0 / (SELECT COUNT(*) FROM meses) AS t FROM colaboradores GROUP BY centro_resultado ORDER BY t DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) - SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)), SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)), SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) FROM colaboradores) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Quadro de {hc} pessoas, {var} em 12 meses",
+                "values": [
+                  {
+                    "name": "hc",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "var",
+                    "fmt": "+0.0%;-0.0%;0.0%"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Turnover anualizado de {to}, contra a meta de até 12%",
+                "values": [
+                  {
+                    "name": "to",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "to",
+                  "<=",
+                  0.12
+                ]
+              },
+              {
+                "text": "{centro} tem o maior turnover: {tc}",
+                "values": [
+                  {
+                    "name": "centro",
+                    "fmt": null
+                  },
+                  {
+                    "name": "tc",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "tc",
+                  "<=",
+                  0.12
+                ]
+              },
+              {
+                "text": "Saldo de {saldo} vagas no período: {adm} admissões e {desl} desligamentos",
+                "values": [
+                  {
+                    "name": "saldo",
+                    "fmt": "+#,0;-#,0;0"
+                  },
+                  {
+                    "name": "adm",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "desl",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": [
+                  "saldo",
+                  ">=",
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Evolução do quadro",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Tamanho do time e movimentação mês a mês"
           }
         },
         {
@@ -184,6 +275,30 @@
           }
         },
         {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Onde está o turnover",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Turnover anualizado por centro contra a meta de até 12%"
+          }
+        },
+        {
+          "id": "turnover_centro",
+          "kind": "bullet",
+          "title": "Turnover por centro de resultado",
+          "span": 1,
+          "sql": "SELECT centro_resultado, (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) * 12.0 / (SELECT COUNT(*) FROM meses), 0.12 FROM colaboradores GROUP BY centro_resultado",
+          "extra_sql": null,
+          "options": {
+            "fmt": "0.0%",
+            "better": "lower",
+            "target_label": "Meta"
+          }
+        },
+        {
           "id": "centro",
           "kind": "bars",
           "title": "Headcount por centro de resultado",
@@ -193,20 +308,8 @@
           "options": {
             "fmt": "#,0",
             "top": null,
-            "tone": 0
-          }
-        },
-        {
-          "id": "vinculo",
-          "kind": "donut",
-          "title": "Vínculo empregatício",
-          "span": 1,
-          "sql": "SELECT vinculo, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY vinculo",
-          "extra_sql": null,
-          "options": {
-            "fmt": "#,0",
-            "center": "ativos",
-            "colours": {}
+            "tone": 0,
+            "diverging": false
           }
         }
       ]
@@ -259,6 +362,17 @@
           }
         },
         {
+          "id": "q1",
+          "kind": "section",
+          "title": "1 · Perfil do quadro",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Quem são as pessoas do time hoje"
+          }
+        },
+        {
           "id": "cargo",
           "kind": "bars",
           "title": "Headcount por grupo de cargo",
@@ -268,7 +382,8 @@
           "options": {
             "fmt": "#,0",
             "top": null,
-            "tone": 2
+            "tone": 2,
+            "diverging": false
           }
         },
         {
@@ -281,7 +396,21 @@
           "options": {
             "fmt": "#,0",
             "top": null,
-            "tone": 3
+            "tone": 3,
+            "diverging": false
+          }
+        },
+        {
+          "id": "vinculo",
+          "kind": "donut",
+          "title": "Vínculo empregatício",
+          "span": 1,
+          "sql": "SELECT vinculo, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY vinculo",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "center": "ativos",
+            "colours": {}
           }
         },
         {
@@ -298,11 +427,22 @@
           }
         },
         {
+          "id": "q2",
+          "kind": "section",
+          "title": "2 · Unidades",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Quadro, salário e turnover por unidade"
+          }
+        },
+        {
           "id": "unidades",
           "kind": "table",
           "title": "Quadro por unidade",
-          "span": 1,
-          "sql": "SELECT unidade, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(CASE WHEN data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) THEN salario END) / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) AND sexo = 'Feminino') * 1.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) FROM colaboradores GROUP BY unidade",
+          "span": 2,
+          "sql": "SELECT unidade, SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(CASE WHEN data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) THEN salario END) / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses)) AND sexo = 'Feminino') * 1.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))), (SUM(data_admissao BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses)) + SUM(data_desligamento BETWEEN (SELECT MIN(inicio) FROM meses) AND (SELECT MAX(fim) FROM meses))) / 2.0 / SUM(data_admissao <= (SELECT MAX(fim) FROM meses) AND (data_desligamento IS NULL OR data_desligamento > (SELECT MAX(fim) FROM meses))) * 12.0 / (SELECT COUNT(*) FROM meses) FROM colaboradores GROUP BY unidade",
           "extra_sql": null,
           "options": {
             "groups": [
@@ -328,7 +468,8 @@
                 "fmt": "0.0%"
               }
             ],
-            "top": null
+            "top": null,
+            "order": "desc"
           }
         }
       ]

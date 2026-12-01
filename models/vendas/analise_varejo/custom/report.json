@@ -168,6 +168,97 @@
           }
         },
         {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT SUM(valor_liquido), (SELECT SUM(valor_liquido) FROM vendas_todas WHERE strftime('%Y', data) = (SELECT MAX(strftime('%Y', data)) FROM vendas)) * 1.0 / (SELECT SUM(valor_liquido) FROM vendas_todas WHERE strftime('%Y', data) = CAST((SELECT MAX(strftime('%Y', data)) FROM vendas) - 1 AS TEXT)) - 1 FROM vendas) AS x UNION ALL SELECT 1 AS ordem, x.* FROM (SELECT categoria, g FROM (SELECT p.categoria, SUM(CASE WHEN strftime('%Y', v.data) = (SELECT MAX(strftime('%Y', data)) FROM vendas) THEN v.valor_liquido END) * 1.0 / SUM(CASE WHEN strftime('%Y', v.data) = CAST((SELECT MAX(strftime('%Y', data)) FROM vendas) - 1 AS TEXT) THEN v.valor_liquido END) - 1 AS g FROM vendas_todas v JOIN produtos p USING (id_produto) GROUP BY p.categoria) ORDER BY g DESC LIMIT 1) AS x UNION ALL SELECT 2 AS ordem, x.* FROM (SELECT l.regiao, SUM(v.valor_liquido) * 1.0 / (SELECT SUM(valor_liquido) FROM vendas) FROM vendas v JOIN lojas l USING (id_loja) GROUP BY l.regiao ORDER BY 2 DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT (SUM(valor_liquido) - SUM(custo_total)) / SUM(valor_liquido), SUM(valor_liquido) / SUM(quantidade) FROM vendas) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Vendas líquidas de {liq}; o último ano fecha {var} contra o anterior",
+                "values": [
+                  {
+                    "name": "liq",
+                    "fmt": "R$ #,0"
+                  },
+                  {
+                    "name": "var",
+                    "fmt": "+0.0%;-0.0%;0.0%"
+                  }
+                ],
+                "tone": [
+                  "var",
+                  ">=",
+                  0
+                ]
+              },
+              {
+                "text": "{cat} é a categoria que mais cresce: {vc} no último ano",
+                "values": [
+                  {
+                    "name": "cat",
+                    "fmt": null
+                  },
+                  {
+                    "name": "vc",
+                    "fmt": "+0.0%;-0.0%;0.0%"
+                  }
+                ],
+                "tone": [
+                  "vc",
+                  ">=",
+                  0
+                ]
+              },
+              {
+                "text": "{reg} lidera as vendas, com {share} do total",
+                "values": [
+                  {
+                    "name": "reg",
+                    "fmt": null
+                  },
+                  {
+                    "name": "share",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Margem de {mg}, com preço médio de {pm} por unidade",
+                "values": [
+                  {
+                    "name": "mg",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "pm",
+                    "fmt": "R$ #,0.00"
+                  }
+                ],
+                "tone": [
+                  "mg",
+                  ">=",
+                  0.35
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Desempenho",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Vendas contra o ano anterior, no total e por categoria"
+          }
+        },
+        {
           "id": "mensal",
           "kind": "timeseries",
           "title": "Vendas líquidas e ano anterior",
@@ -189,16 +280,28 @@
           }
         },
         {
-          "id": "categorias",
+          "id": "crescimento",
           "kind": "bars",
-          "title": "Vendas por categoria",
+          "title": "Crescimento por categoria no último ano",
           "span": 1,
-          "sql": "SELECT p.categoria, SUM(v.valor_liquido) FROM vendas v JOIN produtos p USING (id_produto) GROUP BY p.categoria",
+          "sql": "SELECT categoria, g FROM (SELECT p.categoria, SUM(CASE WHEN strftime('%Y', v.data) = (SELECT MAX(strftime('%Y', data)) FROM vendas) THEN v.valor_liquido END) * 1.0 / SUM(CASE WHEN strftime('%Y', v.data) = CAST((SELECT MAX(strftime('%Y', data)) FROM vendas) - 1 AS TEXT) THEN v.valor_liquido END) - 1 AS g FROM vendas_todas v JOIN produtos p USING (id_produto) GROUP BY p.categoria)",
           "extra_sql": null,
           "options": {
-            "fmt": "R$ #,0",
+            "fmt": "+0.0%;-0.0%;0.0%",
             "top": null,
-            "tone": 0
+            "tone": 0,
+            "diverging": true
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Mix de vendas",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Onde e o que se vende"
           }
         },
         {
@@ -224,7 +327,8 @@
           "options": {
             "fmt": "R$ #,0",
             "top": 10,
-            "tone": 4
+            "tone": 4,
+            "diverging": false
           }
         }
       ]
@@ -277,6 +381,75 @@
           }
         },
         {
+          "id": "destaques_promo",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.*, NULL, NULL FROM (SELECT SUM(CASE WHEN r.tipo <> 'Sem promoção' THEN v.valor_liquido END) / SUM(v.valor_liquido) FROM vendas v JOIN produtos p USING (id_produto) JOIN lojas l USING (id_loja) JOIN promocoes r USING (id_promocao)) AS x UNION ALL SELECT 1 AS ordem, x.* FROM (SELECT SUM(CASE WHEN r.tipo <> 'Sem promoção' THEN v.valor_liquido - v.custo_total END) / SUM(CASE WHEN r.tipo <> 'Sem promoção' THEN v.valor_liquido END), SUM(CASE WHEN r.tipo = 'Sem promoção' THEN v.valor_liquido - v.custo_total END) / SUM(CASE WHEN r.tipo = 'Sem promoção' THEN v.valor_liquido END), SUM(CASE WHEN r.tipo <> 'Sem promoção' THEN v.valor_liquido - v.custo_total END) / SUM(CASE WHEN r.tipo <> 'Sem promoção' THEN v.valor_liquido END) - SUM(CASE WHEN r.tipo = 'Sem promoção' THEN v.valor_liquido - v.custo_total END) / SUM(CASE WHEN r.tipo = 'Sem promoção' THEN v.valor_liquido END) FROM vendas v JOIN produtos p USING (id_produto) JOIN lojas l USING (id_loja) JOIN promocoes r USING (id_promocao)) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL FROM (SELECT r.promocao, SUM(v.valor_liquido) FROM vendas v JOIN produtos p USING (id_produto) JOIN lojas l USING (id_loja) JOIN promocoes r USING (id_promocao) WHERE r.tipo <> 'Sem promoção' GROUP BY r.promocao ORDER BY 2 DESC LIMIT 1) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Promoções respondem por {pp} das vendas líquidas",
+                "values": [
+                  {
+                    "name": "pp",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Vendas com promoção têm margem de {mp}, contra {ms} sem promoção ({dif})",
+                "values": [
+                  {
+                    "name": "mp",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "ms",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "dif",
+                    "fmt": "+0.0%;-0.0%;0.0%"
+                  }
+                ],
+                "tone": [
+                  "dif",
+                  ">=",
+                  -0.1
+                ]
+              },
+              {
+                "text": "{promo} é a promoção de maior venda: {pv}",
+                "values": [
+                  {
+                    "name": "promo",
+                    "fmt": null
+                  },
+                  {
+                    "name": "pv",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1",
+          "kind": "section",
+          "title": "1 · Peso das promoções",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Quanto cada promoção vende"
+          }
+        },
+        {
           "id": "promocoes",
           "kind": "bars",
           "title": "Vendas por promoção",
@@ -286,7 +459,8 @@
           "options": {
             "fmt": "R$ #,0",
             "top": null,
-            "tone": 1
+            "tone": 1,
+            "diverging": false
           }
         },
         {
@@ -300,6 +474,17 @@
             "fmt": "R$ #,0",
             "center": "vendas",
             "colours": {}
+          }
+        },
+        {
+          "id": "p2",
+          "kind": "section",
+          "title": "2 · Retorno por promoção",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Desconto concedido contra margem obtida"
           }
         },
         {
@@ -336,7 +521,8 @@
                 "fmt": "0.0%"
               }
             ],
-            "top": null
+            "top": null,
+            "order": "desc"
           }
         }
       ]

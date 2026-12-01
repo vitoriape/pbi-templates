@@ -201,7 +201,9 @@ function renderPage() {
   const cards = page.visuals.filter((v) => v.kind !== 'kpis');
   main.classList.remove('loading');
   main.innerHTML = kpis.map((v) => `<section class="kpis" data-visual="${esc(v.id)}"></section>`).join('')
-    + `<section class="grid">${cards.map((v) => `<article class="card kind-${v.kind}${v.span === 2 ? ' span-2' : ''}"><h2>${esc(v.title)}</h2><div class="card-body" data-visual="${esc(v.id)}"></div></article>`).join('')}</section>`;
+    + `<section class="grid">${cards.map((v) => (v.kind === 'section'
+      ? `<header class="story-step span-2"><h2>${esc(v.title)}</h2>${v.options.subtitle ? `<p>${esc(v.options.subtitle)}</p>` : ''}</header>`
+      : `<article class="card kind-${v.kind}${v.span === 2 ? ' span-2' : ''}"><h2>${esc(v.title)}</h2><div class="card-body" data-visual="${esc(v.id)}"></div></article>`)).join('')}</section>`;
   page.visuals.forEach((v) => draw(v, $(`[data-visual="${CSS.escape(v.id)}"]`, main), results[v.id] || [],
     (state.data.extras || {})[v.id] || []));
   // Rendered height, read by tools that capture the page.
@@ -209,7 +211,9 @@ function renderPage() {
 }
 
 function draw(visual, el, rows, extra = []) {
-  const renderers = {kpis: drawKpis, bars: drawBars, donut: drawDonut, timeseries: drawTimeseries, table: drawTable, progress: drawProgress, map: drawMap};
+  const renderers = {kpis: drawKpis, bars: drawBars, donut: drawDonut, timeseries: drawTimeseries, table: drawTable, progress: drawProgress,
+    map: drawMap, bullet: drawBullet, insights: drawInsights, section: () => {}};
+  if (!el) return;
   renderers[visual.kind](el, visual.options, rows, extra);
 }
 
@@ -277,6 +281,7 @@ function hover(el, selector, html) {
 }
 
 function drawBars(el, o, rows) {
+  if (o.diverging) return drawDiverging(el, o, rows);
   const data = rows.filter((r) => r[1]).sort((a, b) => b[1] - a[1]).slice(0, o.top || undefined);
   if (!data.length) return empty(el);
   const max = Math.max(...data.map((r) => Math.abs(r[1])));
@@ -371,13 +376,71 @@ function drawTimeseries(el, o, rows) {
   });
 }
 
+// Page narrative: rows of (order, values...). The first insight is the headline; tone marks on target or attention.
+function drawInsights(el, o, rows) {
+  const byOrder = new Map(rows.map((r) => [r[0], r.slice(1)]));
+  const items = o.items.map((item, i) => {
+    const values = byOrder.get(i) || [];
+    const named = Object.fromEntries(item.values.map((v, k) => [v.name, values[k]]));
+    if (item.values.some((v, k) => values[k] === null || values[k] === undefined)) return null;
+    const html = esc(item.text).replace(/\{(\w+)\}/g, (_, name) => {
+      const spec = item.values.find((v) => v.name === name);
+      return spec ? `<b>${esc(spec.fmt ? fmt(named[name], spec.fmt) : named[name])}</b>` : '';
+    });
+    let tone = 'neutral';
+    if (item.tone) {
+      const [name, op, threshold] = item.tone;
+      const ok = op === '>=' ? named[name] >= threshold : named[name] <= threshold;
+      tone = ok ? 'good' : 'attention';
+    }
+    return {html, tone};
+  }).filter(Boolean);
+  if (!items.length) return empty(el);
+  const mark = {good: '✔', attention: '!', neutral: '•'};
+  const [headline, ...rest] = items;
+  el.innerHTML = `<div class="insights"><p class="headline tone-${headline.tone}"><i>${mark[headline.tone]}</i><span>${headline.html}</span></p>`
+    + `<ul>${rest.map((it) => `<li class="tone-${it.tone}"><i>${mark[it.tone]}</i><span>${it.html}</span></li>`).join('')}</ul></div>`;
+}
+
+// Value against target per category: rows of (label, value, target).
+function drawBullet(el, o, rows) {
+  const data = rows.filter((r) => r[1] !== null);
+  if (!data.length) return empty(el);
+  const higher = o.better !== 'lower';
+  data.sort((a, b) => (higher ? b[1] - a[1] : a[1] - b[1]));
+  const max = Math.max(...data.map((r) => Math.max(r[1] || 0, r[2] || 0))) * 1.08 || 1;
+  el.innerHTML = `<div class="legend"><span><i style="background:var(--good)"></i>Na meta</span><span><i style="background:var(--attention)"></i>Fora da meta</span><span><i class="target-key"></i>${esc(o.target_label)}</span></div>`
+    + `<div class="bullets">${data.map((r) => {
+      const ok = r[2] === null ? true : (higher ? r[1] >= r[2] : r[1] <= r[2]);
+      const target = r[2] === null ? '' : `<em style="left:${(r[2] / max * 100).toFixed(1)}%"></em>`;
+      return `<div class="bullet-row" data-tip="${esc(r[0])}"><span title="${esc(r[0])}">${esc(r[0])}</span><div class="bullet-track"><i class="${ok ? 'good' : 'attention'}" data-width="${(r[1] / max * 100).toFixed(1)}"></i>${target}</div>`
+        + `<b>${esc(fmt(r[1], o.fmt))}</b><small>${r[2] === null ? '' : `${esc(o.target_label.toLowerCase())} ${esc(fmt(r[2], o.fmt))}`}</small></div>`;
+    }).join('')}</div>`;
+  requestAnimationFrame(() => el.querySelectorAll('[data-width]').forEach((i) => { i.style.width = `${i.dataset.width}%`; }));
+  hover(el, '.bullet-row', (_, i) => `<strong>${esc(data[i][0])}</strong>${tipRow(null, 'Realizado', fmt(data[i][1], o.fmt, true))}${data[i][2] === null ? '' : tipRow(null, o.target_label, fmt(data[i][2], o.fmt, true))}`);
+}
+
+// Values that can be negative (growth): bars from a centre line, green up, red down.
+function drawDiverging(el, o, rows) {
+  const data = rows.filter((r) => r[1] !== null).sort((a, b) => b[1] - a[1]);
+  if (!data.length) return empty(el);
+  const max = Math.max(...data.map((r) => Math.abs(r[1]))) || 1;
+  el.innerHTML = `<div class="bars diverging">${data.map((r) => {
+    const w = Math.abs(r[1]) / max * 50;
+    const style = r[1] >= 0 ? `left:50%;width:${w.toFixed(1)}%` : `left:${(50 - w).toFixed(1)}%;width:${w.toFixed(1)}%`;
+    return `<div class="bar-row"><span title="${esc(r[0])}">${esc(r[0])}</span><div class="track centre"><i class="${r[1] >= 0 ? 'good' : 'attention'}" style="${style}"></i></div><b class="${r[1] >= 0 ? 'up' : 'down'}">${esc(fmt(r[1], o.fmt))}</b></div>`;
+  }).join('')}</div>`;
+  hover(el, '.bar-row', (_, i) => `<strong>${esc(data[i][0])}</strong>${tipRow(null, 'Variação', fmt(data[i][1], o.fmt, true))}`);
+}
+
 function drawTable(el, o, rows) {
   const g = o.groups.length;
-  const data = rows.filter((r) => r[g] !== null).sort((a, b) => b[g] - a[g]).slice(0, o.top || undefined);
+  const direction = o.order === 'asc' ? 1 : -1;
+  const data = rows.filter((r) => r[g] !== null).sort((a, b) => direction * (a[g] - b[g])).slice(0, o.top || undefined);
   if (!data.length) return empty(el);
   const max = Math.max(...data.map((r) => r[g])) || 1;
   const head = o.groups.map((c) => `<th>${esc(c.label)}</th>`).join('') + o.values.map((c) => `<th class="num">${esc(c.label)}</th>`).join('');
-  const body = data.map((r) => `<tr>${r.slice(0, g).map((v) => `<td>${esc(v)}</td>`).join('')}${o.values.map((c, i) => {
+  const body = data.map((r) => `<tr>${r.slice(0, g).map((v) => `<td>${esc(fmt(v))}</td>`).join('')}${o.values.map((c, i) => {
     const v = r[g + i];
     return i === 0 ? `<td class="num lead" style="--p:${(v / max * 100).toFixed(1)}%">${esc(fmt(v, c.fmt))}</td>` : `<td class="num">${esc(fmt(v, c.fmt))}</td>`;
   }).join('')}</tr>`).join('');

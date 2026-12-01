@@ -43,6 +43,48 @@ table Medidas
 		formatString: #,0.0 kg
 		lineageTag: 2077fa83-50b4-55b4-9f6a-2da5fbec603b
 
+	measure meta_taxa_prenhez = ```
+			0.8
+			```
+		formatString: 0%
+		lineageTag: 75448509-c3bb-533f-a637-2a8eb5ce85e9
+
+	measure desvio_meta_prenhez = ```
+			[taxa_prenhez] - 0.8
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 59a1831b-0b3e-5f07-a050-f15e10f317f6
+
+	measure vazias = ```
+			[expostas] - [prenhes]
+			```
+		formatString: #,0
+		lineageTag: 6391a9b8-2723-5b37-a62f-854e1dcdf547
+
+	measure insight_destaques_1 = ```
+			IF([taxa_prenhez] >= 0.8, "✔ ", "⚠ ") & "Taxa de prenhez de " & FORMAT([taxa_prenhez], "0.0%") & ", " & FORMAT([desvio_meta_prenhez], "+0.0%;-0.0%;0.0%") & " em relação à meta de 80%"
+			```
+		displayFolder: Insights
+		lineageTag: 2e6e3f09-5915-5e59-8b6b-d751bedc6e9b
+
+	measure insight_destaques_2 = ```
+			IF(MAXX(VALUES('tb_estacao'[protocolo]), [taxa_prenhez]) >= 0.8, "✔ ", "⚠ ") & MAXX(TOPN(1, FILTER(VALUES('tb_estacao'[protocolo]), NOT ISBLANK([taxa_prenhez])), [taxa_prenhez], DESC), 'tb_estacao'[protocolo]) & " é o protocolo mais eficiente, com " & FORMAT(MAXX(VALUES('tb_estacao'[protocolo]), [taxa_prenhez]), "0.0%") & " de prenhez"
+			```
+		displayFolder: Insights
+		lineageTag: 68a9dd50-f150-54d8-bcfc-321e009d5194
+
+	measure insight_destaques_3 = ```
+			IF([vazias] <= 0, "✔ ", "⚠ ") & FORMAT([vazias], "#,0") & " matrizes vazias para ressincronizar na próxima estação"
+			```
+		displayFolder: Insights
+		lineageTag: ecb1a989-819d-5b77-a6d3-1687f342386a
+
+	measure insight_destaques_4 = ```
+			"• " & FORMAT([partos], "#,0") & " partos registrados, com peso médio ao nascer de " & FORMAT([peso_nascer], "#,0.0 kg")
+			```
+		displayFolder: Insights
+		lineageTag: debbd12a-7787-5509-8e52-537fd26fc361
+
 	column Medidas
 		dataType: string
 		isHidden

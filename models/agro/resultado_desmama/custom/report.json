@@ -159,6 +159,109 @@
           }
         },
         {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.*, NULL, NULL FROM (SELECT (SELECT SUM(valor_venda) FROM desmame), (SELECT SUM(valor_venda) FROM desmame) / ((SELECT COUNT(*) FROM rebanho) * 3500.0)) AS x UNION ALL SELECT 1 AS ordem, x.* FROM (SELECT (SELECT COUNT(data_venda) FROM desmame), (SELECT AVG(peso_venda) FROM desmame), (SELECT r.manejo FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.manejo ORDER BY AVG(d.peso_venda) DESC LIMIT 1), (SELECT AVG(d.peso_venda) FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.manejo ORDER BY 1 DESC LIMIT 1)) AS x UNION ALL SELECT 2 AS ordem, x.* FROM (SELECT (SELECT COUNT(*) FROM baixas) * 1.0 / (SELECT COUNT(*) FROM rebanho), (SELECT causa FROM baixas GROUP BY causa ORDER BY COUNT(*) DESC LIMIT 1), (SELECT COUNT(*) FROM baixas GROUP BY causa ORDER BY COUNT(*) DESC LIMIT 1), (SELECT COUNT(*) FROM baixas)) AS x UNION ALL SELECT 3 AS ordem, x.*, NULL, NULL, NULL FROM (SELECT COUNT(*) FROM desmame WHERE data_venda IS NULL) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Faturamento de {fat} na desmama, {ating} da meta de R$ 3.500 por animal do rebanho",
+                "values": [
+                  {
+                    "name": "fat",
+                    "fmt": "R$ #,0"
+                  },
+                  {
+                    "name": "ating",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": [
+                  "ating",
+                  ">=",
+                  1
+                ]
+              },
+              {
+                "text": "{n} bezerros desmamados com peso médio de {peso}; o manejo {melhor} entrega o maior peso ({pm})",
+                "values": [
+                  {
+                    "name": "n",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "peso",
+                    "fmt": "#,0.0 kg"
+                  },
+                  {
+                    "name": "melhor",
+                    "fmt": null
+                  },
+                  {
+                    "name": "pm",
+                    "fmt": "#,0.0 kg"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Mortalidade de {mort}: {causa} responde por {qtd} das {total} baixas",
+                "values": [
+                  {
+                    "name": "mort",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "causa",
+                    "fmt": null
+                  },
+                  {
+                    "name": "qtd",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "total",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": [
+                  "mort",
+                  "<=",
+                  0.04
+                ]
+              },
+              {
+                "text": "Animais com desmame vencido e ainda não vendidos: {pend}",
+                "values": [
+                  {
+                    "name": "pend",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": [
+                  "pend",
+                  "<=",
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Resultado da operação",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Quanto a desmama faturou e quão perto está das metas"
+          }
+        },
+        {
           "id": "faturamento_mensal",
           "kind": "timeseries",
           "title": "Faturamento mensal",
@@ -196,6 +299,17 @@
           }
         },
         {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Rebanho e perdas",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Composição do rebanho e o que está causando baixas"
+          }
+        },
+        {
           "id": "raca",
           "kind": "donut",
           "title": "Rebanho por raça",
@@ -218,7 +332,51 @@
           "options": {
             "fmt": "#,0",
             "top": null,
-            "tone": 6
+            "tone": 6,
+            "diverging": false
+          }
+        },
+        {
+          "id": "s3",
+          "kind": "section",
+          "title": "3 · Onde agir",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Animais com desmame vencido, do maior atraso para o menor"
+          }
+        },
+        {
+          "id": "pendentes",
+          "kind": "table",
+          "title": "Desmames pendentes",
+          "span": 2,
+          "sql": "SELECT r.brinco, r.raca, r.manejo, d.previsao_desmame, CAST(julianday((SELECT MAX(data_venda) FROM tb_desmame)) - julianday(d.previsao_desmame) AS INTEGER) FROM desmame d JOIN rebanho r USING (id_animal) WHERE d.data_venda IS NULL",
+          "extra_sql": null,
+          "options": {
+            "groups": [
+              {
+                "label": "Brinco"
+              },
+              {
+                "label": "Raça"
+              },
+              {
+                "label": "Manejo"
+              },
+              {
+                "label": "Previsão"
+              }
+            ],
+            "values": [
+              {
+                "label": "Dias de atraso",
+                "fmt": "#,0"
+              }
+            ],
+            "top": 20,
+            "order": "desc"
           }
         }
       ]
@@ -279,16 +437,27 @@
           }
         },
         {
+          "id": "m1",
+          "kind": "section",
+          "title": "1 · Desempenho por manejo",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Peso na venda contra a meta de 230 kg e resultado financeiro"
+          }
+        },
+        {
           "id": "peso_manejo",
-          "kind": "bars",
-          "title": "Peso médio por manejo",
+          "kind": "bullet",
+          "title": "Peso médio na venda por manejo",
           "span": 1,
-          "sql": "SELECT r.manejo, AVG(d.peso_venda) FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.manejo",
+          "sql": "SELECT r.manejo, AVG(d.peso_venda), 230 FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.manejo",
           "extra_sql": null,
           "options": {
             "fmt": "#,0.0 kg",
-            "top": null,
-            "tone": 1
+            "better": "higher",
+            "target_label": "Meta"
           }
         },
         {
@@ -335,7 +504,8 @@
                 "fmt": "R$ #,0.00"
               }
             ],
-            "top": null
+            "top": null,
+            "order": "desc"
           }
         }
       ]

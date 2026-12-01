@@ -134,6 +134,101 @@
           }
         },
         {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT AVG(status = 'Vendido'), AVG(status = 'Vendido') - MIN(40, ((CAST(strftime('%Y', MAX(data_venda)) AS INTEGER) - 2024) * 12 + CAST(strftime('%m', MAX(data_venda)) AS INTEGER))) * 0.025, MIN(40, ((CAST(strftime('%Y', MAX(data_venda)) AS INTEGER) - 2024) * 12 + CAST(strftime('%m', MAX(data_venda)) AS INTEGER))) * 0.025 FROM lotes) AS x UNION ALL SELECT 1 AS ordem, x.* FROM (SELECT (SELECT COUNT(*) FROM lotes WHERE status = 'Vendido' AND data_venda > date((SELECT MAX(data_venda) FROM tb_lotes), '-6 months')) / 6.0, SUM(status <> 'Vendido'), SUM(status <> 'Vendido') / NULLIF((SELECT COUNT(*) FROM lotes WHERE status = 'Vendido' AND data_venda > date((SELECT MAX(data_venda) FROM tb_lotes), '-6 months')) / 6.0, 0) FROM lotes) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL FROM (SELECT SUM(status = 'Reservado'), SUM(CASE WHEN status = 'Reservado' THEN valor_total END) FROM lotes) AS x UNION ALL SELECT 3 AS ordem, x.*, NULL FROM (SELECT SUM(CASE WHEN status = 'Vendido' THEN valor_total END) / SUM(status = 'Vendido'), SUM(CASE WHEN status = 'Vendido' THEN valor_total END) / SUM(CASE WHEN status = 'Vendido' THEN area_m2 END) FROM lotes) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "{vend} dos lotes vendidos, {gap} em relação à meta de {meta} até hoje",
+                "values": [
+                  {
+                    "name": "vend",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "gap",
+                    "fmt": "+0.0%;-0.0%;0.0%"
+                  },
+                  {
+                    "name": "meta",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": [
+                  "gap",
+                  ">=",
+                  0
+                ]
+              },
+              {
+                "text": "No ritmo dos últimos 6 meses ({ritmo} lotes por mês), os {estoque} lotes ainda não vendidos se esgotam em {meses} meses",
+                "values": [
+                  {
+                    "name": "ritmo",
+                    "fmt": "#,0.0"
+                  },
+                  {
+                    "name": "estoque",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "meses",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": [
+                  "meses",
+                  "<=",
+                  18
+                ]
+              },
+              {
+                "text": "{res} lotes reservados somam {vgvres} em VGV a converter",
+                "values": [
+                  {
+                    "name": "res",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "vgvres",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Ticket médio de {ticket} por lote vendido, a {m2} por m²",
+                "values": [
+                  {
+                    "name": "ticket",
+                    "fmt": "R$ #,0"
+                  },
+                  {
+                    "name": "m2",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Onde estamos",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Lotes por situação no loteamento e no mapa municipal"
+          }
+        },
+        {
           "id": "mapa",
           "kind": "map",
           "title": "Mapa de lotes",
@@ -158,6 +253,17 @@
                 "Não informado": "#cbd5e1"
               }
             }
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Ritmo de vendas",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Absorção acumulada contra a meta de 2,5% dos lotes por mês"
           }
         },
         {
