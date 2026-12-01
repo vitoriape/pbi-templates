@@ -1,0 +1,60 @@
+// Demonstrativo de Resultado: DAX of the Power BI model.
+
+// Calculated table calendario
+calendario =
+VAR _inicio = DATE(YEAR(MIN('tb_caixa'[dt_pagamento])), 1, 1)
+VAR _fim = DATE(YEAR(MAX('tb_caixa'[dt_pagamento])), 12, 31)
+RETURN
+    SELECTCOLUMNS(
+        CALENDAR(_inicio, _fim),
+        "data", [Date],
+        "ano", YEAR([Date]),
+        "mes_num", MONTH([Date]),
+        "mes", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3),
+        "ano_mes_num", YEAR([Date]) * 100 + MONTH([Date]),
+        "mes_ano", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3) & "/" & RIGHT(YEAR([Date]), 2)
+    )
+
+[receita] =  // format: R$ #,0
+CALCULATE(SUM('tb_caixa'[valor]), 'tb_caixa'[grupo_caixa] IN {"1 · Receitas (+)"})
+
+[despesa] =  // format: R$ #,0
+-CALCULATE(SUM('tb_caixa'[valor]), 'tb_caixa'[grupo_caixa] IN {"2 · Despesas (−)"})
+
+[resultado_bruto] =  // format: R$ #,0
+CALCULATE(SUM('tb_caixa'[valor]), 'tb_caixa'[grupo_caixa] IN {"1 · Receitas (+)", "2 · Despesas (−)"})
+
+[resultado_liquido] =  // format: R$ #,0
+SUM('tb_caixa'[valor])
+
+[mutuos_aportes] =  // format: R$ #,0
+CALCULATE(SUM('tb_caixa'[valor]), 'tb_caixa'[grupo_caixa] IN {"3 · Mútuos e aportes (±)"})
+
+[margem_bruta] =  // format: 0.0%
+DIVIDE([resultado_bruto], [receita])
+
+[margem_liquida] =  // format: 0.0%
+DIVIDE([resultado_liquido], [receita])
+
+[peso_despesa] =  // format: 0.0%
+DIVIDE([despesa], [receita])
+
+[valor] =  // format: R$ #,0
+SUM('tb_caixa'[valor])
+
+[pct_receita] =  // format: 0.0%
+DIVIDE([valor], CALCULATE([receita], REMOVEFILTERS('tb_caixa'[grupo_caixa], 'tb_caixa'[subgrupo])))
+
+// ---- Insights
+
+[insight_destaques_1] =
+IF([margem_liquida] >= 0.1, "✔ ", "⚠ ") & "Resultado líquido de " & FORMAT([resultado_liquido], "R$ #,0") & ", margem de " & FORMAT([margem_liquida], "0.0%") & " sobre a receita"
+
+[insight_destaques_2] =
+IF([peso_despesa] <= 0.8, "✔ ", "⚠ ") & "Despesas consomem " & FORMAT([peso_despesa], "0.0%") & " da receita"
+
+[insight_destaques_3] =
+"• " & MAXX(TOPN(1, FILTER(VALUES('tb_caixa'[centro_custo]), NOT ISBLANK([despesa])), [despesa], DESC), 'tb_caixa'[centro_custo]) & " é o centro de custos com maior despesa: " & FORMAT(MAXX(VALUES('tb_caixa'[centro_custo]), [despesa]), "R$ #,0")
+
+[insight_destaques_4] =
+IF(MINX(VALUES('tb_caixa'[projeto]), [resultado_bruto]) >= 0, "✔ ", "⚠ ") & MAXX(TOPN(1, FILTER(VALUES('tb_caixa'[projeto]), NOT ISBLANK([resultado_bruto])), [resultado_bruto], ASC), 'tb_caixa'[projeto]) & " tem o pior resultado operacional (" & FORMAT(MINX(VALUES('tb_caixa'[projeto]), [resultado_bruto]), "R$ #,0") & "); " & MAXX(TOPN(1, FILTER(VALUES('tb_caixa'[projeto]), NOT ISBLANK([resultado_bruto])), [resultado_bruto], DESC), 'tb_caixa'[projeto]) & " lidera com " & FORMAT(MAXX(VALUES('tb_caixa'[projeto]), [resultado_bruto]), "R$ #,0")

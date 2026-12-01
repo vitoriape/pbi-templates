@@ -1,0 +1,3 @@
+relationship 69552a53-4970-5fe2-a3ae-5fdbd970d1bd
+	fromColumn: tb_caixa.dt_pagamento
+	toColumn: calendario.data

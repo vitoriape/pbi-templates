@@ -1,0 +1,15 @@
+relationship 2c505f2f-a5b6-5887-b574-6f5bef986745
+	fromColumn: tb_resultado.data
+	toColumn: calendario.data
+
+relationship e0dea065-5f7a-528a-b4ea-5a6cdbecb471
+	fromColumn: tb_cobranca.data
+	toColumn: calendario.data
+
+relationship ee387319-5b41-5bc7-ad1d-15a64f14fa0d
+	fromColumn: tb_cobranca.id_lojista
+	toColumn: tb_lojistas.id_lojista
+
+relationship defe21c5-20f7-508a-9b3e-77e4f9647011
+	fromColumn: tb_consumo.data
+	toColumn: calendario.data

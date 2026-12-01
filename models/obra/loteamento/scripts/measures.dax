@@ -1,0 +1,141 @@
+// Loteamento: DAX of the Power BI model.
+
+// Calculated table calendario
+calendario =
+VAR _inicio = DATE(YEAR(MIN('tb_lotes'[data_venda])), 1, 1)
+VAR _fim = DATE(YEAR(MAX('tb_lotes'[data_venda])), 12, 31)
+RETURN
+    SELECTCOLUMNS(
+        CALENDAR(_inicio, _fim),
+        "data", [Date],
+        "ano", YEAR([Date]),
+        "mes_num", MONTH([Date]),
+        "mes", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3),
+        "ano_mes_num", YEAR([Date]) * 100 + MONTH([Date]),
+        "mes_ano", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3) & "/" & RIGHT(YEAR([Date]), 2)
+    )
+
+[lotes] =  // format: #,0
+COUNTROWS('tb_lotes')
+
+[vendidos] =  // format: #,0
+CALCULATE(COUNTROWS('tb_lotes'), 'tb_lotes'[status] = "Vendido")
+
+[disponiveis] =  // format: #,0
+CALCULATE(COUNTROWS('tb_lotes'), 'tb_lotes'[status] = "Disponível")
+
+[pct_vendido] =  // format: 0.0%
+DIVIDE([vendidos], [lotes])
+
+[vgv] =  // format: R$ #,0
+SUM('tb_lotes'[valor_total])
+
+[vgv_vendido] =  // format: R$ #,0
+CALCULATE([vgv], 'tb_lotes'[status] = "Vendido")
+
+[area_total] =  // format: #,0 m²
+SUM('tb_lotes'[area_m2])
+
+[area_media] =  // format: #,0 m²
+AVERAGE('tb_lotes'[area_m2])
+
+[valor_m2_medio] =  // format: R$ #,0.00
+DIVIDE([vgv], [area_total])
+
+[ticket_medio] =  // format: R$ #,0
+DIVIDE([vgv_vendido], [vendidos])
+
+[vgv_disponivel] =  // format: R$ #,0
+CALCULATE([vgv], 'tb_lotes'[status] = "Disponível")
+
+[absorcao_acumulada] =  // format: 0%
+VAR _d = MAX('calendario'[data])
+RETURN DIVIDE(CALCULATE([vendidos], 'calendario'[data] <= _d, REMOVEFILTERS('calendario')), CALCULATE([lotes], REMOVEFILTERS('calendario')))
+
+[meta_absorcao] =  // format: 0%
+VAR _inicio = MINX(ALL('calendario'), 'calendario'[data])
+VAR _d = MAX('calendario'[data])
+RETURN MIN(1, ((YEAR(_d) - YEAR(_inicio)) * 12 + MONTH(_d)) * 0.025)
+
+[reservados] =  // format: #,0
+CALCULATE(COUNTROWS('tb_lotes'), 'tb_lotes'[status] = "Reservado")
+
+[vgv_reservado] =  // format: R$ #,0
+CALCULATE([vgv], 'tb_lotes'[status] = "Reservado")
+
+[estoque] =  // format: #,0
+[disponiveis] + [reservados]
+
+[meta_absorcao_hoje] =  // format: 0%
+VAR _d = CALCULATE(MAX('tb_lotes'[data_venda]), REMOVEFILTERS())
+RETURN MIN(1, ((YEAR(_d) - 2024) * 12 + MONTH(_d)) * 0.025)
+
+[desvio_absorcao] =  // format: +0.0%;-0.0%;0.0%
+[pct_vendido] - [meta_absorcao_hoje]
+
+[ritmo_mensal] =  // format: #,0.0
+VAR _fim = CALCULATE(MAX('tb_lotes'[data_venda]), REMOVEFILTERS())
+RETURN DIVIDE(CALCULATE([vendidos], 'calendario'[data] > EDATE(_fim, -6), 'calendario'[data] <= _fim), 6)
+
+[meses_para_vender] =  // format: #,0
+DIVIDE([estoque], [ritmo_mensal])
+
+// ---- Comercialização
+
+[compradores] =  // format: #,0
+COUNTROWS('tb_vendas')
+
+[valor_ato] =  // format: R$ #,0
+SUM('tb_vendas'[valor_ato])
+
+[parcela_media] =  // format: R$ #,0
+CALCULATE(AVERAGE('tb_vendas'[valor_parcela]), 'tb_vendas'[parcelas] > 1)
+
+[prazo_medio] =  // format: #,0
+AVERAGE('tb_vendas'[parcelas])
+
+[vendas_financiadas] =  // format: 0%
+DIVIDE(CALCULATE(COUNTROWS('tb_vendas'), 'tb_vendas'[parcelas] > 1), COUNTROWS('tb_vendas'))
+
+// ---- Recebíveis
+
+[recebido] =  // format: R$ #,0
+CALCULATE(SUM('tb_recebiveis'[valor]), 'tb_recebiveis'[situacao] = "Recebido")
+
+[a_receber] =  // format: R$ #,0
+CALCULATE(SUM('tb_recebiveis'[valor]), 'tb_recebiveis'[situacao] = "A receber")
+
+[em_atraso] =  // format: R$ #,0
+CALCULATE(SUM('tb_recebiveis'[valor]), 'tb_recebiveis'[situacao] = "Em atraso")
+
+[recebiveis] =  // format: R$ #,0
+SUM('tb_recebiveis'[valor])
+
+[inadimplencia] =  // format: 0.0%
+DIVIDE([em_atraso], [recebido] + [em_atraso])
+
+// ---- Insights
+
+[insight_destaques_1] =
+IF([desvio_absorcao] >= 0, "✔ ", "⚠ ") & FORMAT([pct_vendido], "0.0%") & " dos lotes vendidos, " & FORMAT([desvio_absorcao], "+0.0%;-0.0%;0.0%") & " em relação à meta de " & FORMAT([meta_absorcao_hoje], "0%") & " até hoje"
+
+[insight_destaques_2] =
+IF([meses_para_vender] <= 18, "✔ ", "⚠ ") & "No ritmo dos últimos 6 meses (" & FORMAT([ritmo_mensal], "#,0.0") & " lotes por mês), os " & FORMAT([estoque], "#,0") & " lotes ainda não vendidos se esgotam em " & FORMAT([meses_para_vender], "#,0") & " meses"
+
+[insight_destaques_3] =
+"• " & FORMAT([reservados], "#,0") & " lotes reservados somam " & FORMAT([vgv_reservado], "R$ #,0") & " em VGV a converter"
+
+[insight_destaques_4] =
+"• " & "Ticket médio de " & FORMAT([ticket_medio], "R$ #,0") & " por lote vendido, a " & FORMAT(DIVIDE([vgv_vendido], CALCULATE([area_total], 'tb_lotes'[status] = "Vendido")), "R$ #,0") & " por m²"
+
+[insight_destaques_com_1] =
+"• " & FORMAT([vendas_financiadas], "0%") & " das vendas são financiadas, com parcela média de " & FORMAT([parcela_media], "R$ #,0")
+
+[insight_destaques_com_2] =
+IF([inadimplencia] <= 0.05, "✔ ", "⚠ ") & FORMAT([inadimplencia], "0.0%") & " da carteira vencida está em atraso (" & FORMAT([em_atraso], "R$ #,0") & ")"
+
+[insight_destaques_com_3] =
+"• " & MAXX(TOPN(1, FILTER(VALUES('tb_vendas'[imobiliaria]), NOT ISBLANK([compradores])), [compradores], DESC), 'tb_vendas'[imobiliaria]) & " lidera as vendas, com " & FORMAT(MAXX(VALUES('tb_vendas'[imobiliaria]), [compradores]), "#,0") & " lotes"
+
+[insight_destaques_com_4] =
+"• " & MAXX(TOPN(1, FILTER(VALUES('tb_vendas'[cidade_comprador]), NOT ISBLANK([compradores])), [compradores], DESC), 'tb_vendas'[cidade_comprador]) & " concentra " & FORMAT(DIVIDE(MAXX(VALUES('tb_vendas'[cidade_comprador]), [compradores]), [compradores]), "0%") & " dos compradores"

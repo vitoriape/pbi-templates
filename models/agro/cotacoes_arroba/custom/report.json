@@ -286,7 +286,8 @@
             "fmt": "R$ #,0.00",
             "top": null,
             "tone": 1,
-            "diverging": false
+            "diverging": false,
+            "order": "value"
           }
         },
         {

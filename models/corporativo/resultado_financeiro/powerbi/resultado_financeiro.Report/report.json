@@ -1,0 +1,196 @@
+{
+  "config": "{\"version\": \"5.59\", \"themeCollection\": {\"customTheme\": {\"name\": \"template-theme.json\", \"version\": \"5.59\", \"type\": 1}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1, \"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true, \"useEnhancedTooltips\": true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "RegisteredResources",
+        "type": 1,
+        "disabled": false,
+        "items": [
+          {
+            "type": 202,
+            "path": "template-theme.json",
+            "name": "template-theme.json"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "4cfd079da2265c9c8f0e",
+      "displayName": "Resultado",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 16,
+          "z": 0,
+          "width": 440,
+          "height": 64,
+          "config": "{\"name\": \"9bfaed8b5dc459f79237\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 440, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Demonstrativo de Resultado\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#132235\"}}]}, {\"textRuns\": [{\"value\": \"Receitas, despesas e resultado em regime de caixa\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#47566b\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 468,
+          "y": 16,
+          "z": 1000,
+          "width": 190,
+          "height": 64,
+          "config": "{\"name\": \"f2606f3849fa5386b95d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 468, \"y\": 16, \"z\": 1000, \"width\": 190, \"height\": 64, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"calendario.ano\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"ano\"}, \"Name\": \"calendario.ano\", \"NativeReferenceName\": \"ano\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ano'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 670,
+          "y": 16,
+          "z": 2000,
+          "width": 190,
+          "height": 64,
+          "config": "{\"name\": \"b58fdb4565e3505eb393\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 670, \"y\": 16, \"z\": 2000, \"width\": 190, \"height\": 64, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_caixa.empresa\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_caixa\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"empresa\"}, \"Name\": \"tb_caixa.empresa\", \"NativeReferenceName\": \"empresa\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Empresa'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 872,
+          "y": 16,
+          "z": 3000,
+          "width": 190,
+          "height": 64,
+          "config": "{\"name\": \"3d66e2b7d74d55268e6f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 872, \"y\": 16, \"z\": 3000, \"width\": 190, \"height\": 64, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_caixa.centro_custo\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_caixa\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"centro_custo\"}, \"Name\": \"tb_caixa.centro_custo\", \"NativeReferenceName\": \"centro_custo\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Centro de custos'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1074,
+          "y": 16,
+          "z": 4000,
+          "width": 190,
+          "height": 64,
+          "config": "{\"name\": \"85fbafd5dcc15cf9b0c6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1074, \"y\": 16, \"z\": 4000, \"width\": 190, \"height\": 64, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_caixa.dre_tipo\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_caixa\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"dre_tipo\"}, \"Name\": \"tb_caixa.dre_tipo\", \"NativeReferenceName\": \"dre_tipo\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tipo DRE'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 92,
+          "z": 5000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"f85a3bbaa6535b45a7cd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 92, \"z\": 5000, \"width\": 240, \"height\": 96, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.receita\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"receita\"}, \"Name\": \"Medidas.receita\", \"NativeReferenceName\": \"receita\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Receita'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 268,
+          "y": 92,
+          "z": 6000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"92570ce0fe78583ebae0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 268, \"y\": 92, \"z\": 6000, \"width\": 240, \"height\": 96, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.despesa\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"despesa\"}, \"Name\": \"Medidas.despesa\", \"NativeReferenceName\": \"despesa\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Despesa'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 92,
+          "z": 7000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"30109b167ed253d3bfdd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 92, \"z\": 7000, \"width\": 240, \"height\": 96, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.resultado_bruto\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"resultado_bruto\"}, \"Name\": \"Medidas.resultado_bruto\", \"NativeReferenceName\": \"resultado_bruto\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resultado bruto'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 772,
+          "y": 92,
+          "z": 8000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"a38a89761d3451f19468\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772, \"y\": 92, \"z\": 8000, \"width\": 240, \"height\": 96, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.resultado_liquido\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"resultado_liquido\"}, \"Name\": \"Medidas.resultado_liquido\", \"NativeReferenceName\": \"resultado_liquido\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resultado líquido'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1024,
+          "y": 92,
+          "z": 9000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"6ae20fcc98a75defa95e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1024, \"y\": 92, \"z\": 9000, \"width\": 240, \"height\": 96, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.margem_liquida\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"margem_liquida\"}, \"Name\": \"Medidas.margem_liquida\", \"NativeReferenceName\": \"margem_liquida\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Margem líquida'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 200,
+          "z": 10000,
+          "width": 1248,
+          "height": 176,
+          "config": "{\"name\": \"a850449782fb5070aea7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 10000, \"width\": 1248, \"height\": 176, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"multiRowCard\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.insight_destaques_1\", \"active\": true}, {\"queryRef\": \"Medidas.insight_destaques_2\"}, {\"queryRef\": \"Medidas.insight_destaques_3\"}, {\"queryRef\": \"Medidas.insight_destaques_4\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_1\"}, \"Name\": \"Medidas.insight_destaques_1\", \"NativeReferenceName\": \"insight_destaques_1\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_2\"}, \"Name\": \"Medidas.insight_destaques_2\", \"NativeReferenceName\": \"insight_destaques_2\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_3\"}, \"Name\": \"Medidas.insight_destaques_3\", \"NativeReferenceName\": \"insight_destaques_3\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_4\"}, \"Name\": \"Medidas.insight_destaques_4\", \"NativeReferenceName\": \"insight_destaques_4\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataLabels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"cardTitle\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"13D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Destaques'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 388,
+          "z": 11000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"5f0d187305de5208a76d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 388, \"z\": 11000, \"width\": 1248, \"height\": 48, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"1 · Resultado do período\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Receitas, despesas e resultado líquido mês a mês\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 448,
+          "z": 12000,
+          "width": 1248,
+          "height": 280,
+          "config": "{\"name\": \"15f8437fbbfc5fa282c6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 448, \"z\": 12000, \"width\": 1248, \"height\": 280, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"calendario.mes_ano\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.receita\"}, {\"queryRef\": \"Medidas.despesa\"}], \"Y2\": [{\"queryRef\": \"Medidas.resultado_liquido\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"calendario\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mes_ano\"}, \"Name\": \"calendario.mes_ano\", \"NativeReferenceName\": \"mes_ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"receita\"}, \"Name\": \"Medidas.receita\", \"NativeReferenceName\": \"receita\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"despesa\"}, \"Name\": \"Medidas.despesa\", \"NativeReferenceName\": \"despesa\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"resultado_liquido\"}, \"Name\": \"Medidas.resultado_liquido\", \"NativeReferenceName\": \"resultado_liquido\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.receita\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#2f6c9e'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.despesa\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#f2b21b'\"}}}}}}}, {\"selector\": {\"metadata\": \"Medidas.resultado_liquido\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#7fb0d6'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Receita, despesa e resultado líquido'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 740,
+          "z": 13000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"9d5c236368c75dba97db\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 740, \"z\": 13000, \"width\": 1248, \"height\": 48, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2 · Demonstrativo de resultado\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Grupos e subgrupos de caixa, com o peso de cada um sobre a receita\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 800,
+          "z": 14000,
+          "width": 1248,
+          "height": 280,
+          "config": "{\"name\": \"885328edc0425c83ac98\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 800, \"z\": 14000, \"width\": 1248, \"height\": 280, \"tabOrder\": 14000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_caixa.grupo_caixa\", \"active\": true}, {\"queryRef\": \"tb_caixa.subgrupo\"}, {\"queryRef\": \"Medidas.valor\"}, {\"queryRef\": \"Medidas.pct_receita\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_caixa\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"grupo_caixa\"}, \"Name\": \"tb_caixa.grupo_caixa\", \"NativeReferenceName\": \"grupo_caixa\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"subgrupo\"}, \"Name\": \"tb_caixa.subgrupo\", \"NativeReferenceName\": \"subgrupo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"valor\"}, \"Name\": \"Medidas.valor\", \"NativeReferenceName\": \"valor\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"pct_receita\"}, \"Name\": \"Medidas.pct_receita\", \"NativeReferenceName\": \"pct_receita\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'DRE gerencial (regime de caixa)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1092,
+          "z": 15000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"48259e09ff775f66b54e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1092, \"z\": 15000, \"width\": 1248, \"height\": 48, \"tabOrder\": 15000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"3 · Onde agir\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Onde a despesa se concentra e quais projetos dão resultado\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1152,
+          "z": 16000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"c06bb3975913530db3d8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1152, \"z\": 16000, \"width\": 618, \"height\": 280, \"tabOrder\": 16000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_caixa.centro_custo\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.despesa\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_caixa\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"centro_custo\"}, \"Name\": \"tb_caixa.centro_custo\", \"NativeReferenceName\": \"centro_custo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"despesa\"}, \"Name\": \"Medidas.despesa\", \"NativeReferenceName\": \"despesa\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"despesa\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.despesa\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#e05d5d'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Despesa por centro de custos'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 1152,
+          "z": 17000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"fce670ee07365c3ba955\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 1152, \"z\": 17000, \"width\": 618, \"height\": 280, \"tabOrder\": 17000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_caixa.projeto\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.resultado_bruto\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_caixa\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"projeto\"}, \"Name\": \"tb_caixa.projeto\", \"NativeReferenceName\": \"projeto\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"resultado_bruto\"}, \"Name\": \"Medidas.resultado_bruto\", \"NativeReferenceName\": \"resultado_bruto\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"resultado_bruto\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.resultado_bruto\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#2f6c9e'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resultado operacional por projeto'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 2,
+      "width": 1280,
+      "height": 1448
+    }
+  ]
+}

@@ -75,6 +75,16 @@
         "status": "status",
         "quadra": "quadra"
       }
+    },
+    {
+      "name": "vendas",
+      "sql": "SELECT * FROM tb_vendas WHERE lote IN (SELECT lote FROM lotes)",
+      "where": {}
+    },
+    {
+      "name": "recebiveis",
+      "sql": "SELECT * FROM tb_recebiveis WHERE lote IN (SELECT lote FROM lotes)",
+      "where": {}
     }
   ],
   "pages": [
@@ -252,7 +262,8 @@
                 "Irregular": "#ff55ff",
                 "Não informado": "#cbd5e1"
               }
-            }
+            },
+            "base": "satellite"
           }
         },
         {
@@ -302,6 +313,318 @@
               "Reservado": "#e2b354",
               "Disponível": "#7d8a99"
             }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comercialização",
+      "visuals": [
+        {
+          "id": "kpis_com",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT (SELECT COUNT(*) FROM vendas), (SELECT AVG(CASE WHEN parcelas > 1 THEN valor_parcela END) FROM vendas), SUM(CASE WHEN situacao = 'Recebido' THEN valor END), SUM(CASE WHEN situacao = 'A receber' THEN valor END), SUM(CASE WHEN situacao = 'Em atraso' THEN valor END), (SELECT AVG(parcelas > 1) FROM vendas), (SELECT AVG(parcelas) FROM vendas), SUM(CASE WHEN situacao = 'Em atraso' THEN valor END) / (SUM(CASE WHEN situacao = 'Recebido' THEN valor END) + SUM(CASE WHEN situacao = 'Em atraso' THEN valor END)) FROM recebiveis",
+          "extra_sql": "SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', vencimento) AS INTEGER) AS k, SUM(valor) AS v FROM recebiveis WHERE vencimento IS NOT NULL AND situacao = 'Recebido' GROUP BY k) ORDER BY i, k",
+          "options": {
+            "items": [
+              {
+                "label": "Compradores",
+                "fmt": "#,0",
+                "note": "{} com venda financiada",
+                "note_fmt": "0%",
+                "icon": "users",
+                "chart": null
+              },
+              {
+                "label": "Parcela média",
+                "fmt": "R$ #,0",
+                "note": "prazo médio de {} meses",
+                "note_fmt": "#,0",
+                "icon": "calendar",
+                "chart": null
+              },
+              {
+                "label": "Recebido",
+                "fmt": "R$ #,0",
+                "note": "parcelas pagas",
+                "note_fmt": null,
+                "icon": "money",
+                "chart": "columns"
+              },
+              {
+                "label": "A receber",
+                "fmt": "R$ #,0",
+                "note": "parcelas a vencer",
+                "note_fmt": null,
+                "icon": "trend",
+                "chart": null
+              },
+              {
+                "label": "Em atraso",
+                "fmt": "R$ #,0",
+                "note": "{} de inadimplência",
+                "note_fmt": "0.0%",
+                "icon": "filter",
+                "chart": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "destaques_com",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT AVG(parcelas > 1), AVG(CASE WHEN parcelas > 1 THEN valor_parcela END) FROM vendas) AS x UNION ALL SELECT 1 AS ordem, x.* FROM (SELECT SUM(CASE WHEN situacao = 'Em atraso' THEN valor END) / (SUM(CASE WHEN situacao = 'Recebido' THEN valor END) + SUM(CASE WHEN situacao = 'Em atraso' THEN valor END)), SUM(CASE WHEN situacao = 'Em atraso' THEN valor END) FROM recebiveis) AS x UNION ALL SELECT 2 AS ordem, x.* FROM (SELECT imobiliaria, COUNT(*) FROM vendas GROUP BY imobiliaria ORDER BY 2 DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT cidade_comprador, COUNT(*) * 1.0 / (SELECT COUNT(*) FROM vendas) FROM vendas GROUP BY cidade_comprador ORDER BY 2 DESC LIMIT 1) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "{fin} das vendas são financiadas, com parcela média de {parc}",
+                "values": [
+                  {
+                    "name": "fin",
+                    "fmt": "0%"
+                  },
+                  {
+                    "name": "parc",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "{inad} da carteira vencida está em atraso ({atraso})",
+                "values": [
+                  {
+                    "name": "inad",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "atraso",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": [
+                  "inad",
+                  "<=",
+                  0.05
+                ]
+              },
+              {
+                "text": "{imob} lidera as vendas, com {n} lotes",
+                "values": [
+                  {
+                    "name": "imob",
+                    "fmt": null
+                  },
+                  {
+                    "name": "n",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "{cid} concentra {share} dos compradores",
+                "values": [
+                  {
+                    "name": "cid",
+                    "fmt": null
+                  },
+                  {
+                    "name": "share",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "kind": "section",
+          "title": "1 · Quem compra",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Perfil dos compradores dos lotes vendidos"
+          }
+        },
+        {
+          "id": "pessoa",
+          "kind": "donut",
+          "title": "Tipo de comprador",
+          "span": 1,
+          "sql": "SELECT tipo_pessoa, COUNT(*) FROM vendas GROUP BY tipo_pessoa",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "center": "compradores",
+            "colours": {}
+          }
+        },
+        {
+          "id": "renda",
+          "kind": "bars",
+          "title": "Faixa de renda (pessoa física)",
+          "span": 1,
+          "sql": "SELECT faixa_renda, COUNT(*) FROM vendas WHERE tipo_pessoa = 'Pessoa física' GROUP BY faixa_renda",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 0,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "setor",
+          "kind": "bars",
+          "title": "Setor econômico",
+          "span": 1,
+          "sql": "SELECT setor_economico, COUNT(*) FROM vendas GROUP BY setor_economico",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 1,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "cidade",
+          "kind": "bars",
+          "title": "Cidade do comprador",
+          "span": 1,
+          "sql": "SELECT cidade_comprador, COUNT(*) FROM vendas GROUP BY cidade_comprador",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 1,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "c2",
+          "kind": "section",
+          "title": "2 · Quem vende",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Vendas por imobiliária e corretor"
+          }
+        },
+        {
+          "id": "imobiliaria",
+          "kind": "bars",
+          "title": "Lotes vendidos por imobiliária",
+          "span": 1,
+          "sql": "SELECT imobiliaria, COUNT(*) FROM vendas GROUP BY imobiliaria",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 0,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "corretor",
+          "kind": "bars",
+          "title": "Lotes vendidos por corretor",
+          "span": 1,
+          "sql": "SELECT corretor, COUNT(*) FROM vendas GROUP BY corretor",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 2,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "c3",
+          "kind": "section",
+          "title": "3 · Como pagam",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Planos de pagamento e a carteira de recebíveis"
+          }
+        },
+        {
+          "id": "planos",
+          "kind": "table",
+          "title": "Planos de pagamento",
+          "span": 1,
+          "sql": "SELECT plano, COUNT(*), SUM(valor_ato), AVG(CASE WHEN parcelas > 1 THEN valor_parcela END) FROM vendas GROUP BY plano",
+          "extra_sql": null,
+          "options": {
+            "groups": [
+              {
+                "label": "Plano"
+              }
+            ],
+            "values": [
+              {
+                "label": "Lotes",
+                "fmt": "#,0"
+              },
+              {
+                "label": "Entrada",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "Parcela média",
+                "fmt": "R$ #,0"
+              }
+            ],
+            "top": null,
+            "order": "desc"
+          }
+        },
+        {
+          "id": "carteira",
+          "kind": "table",
+          "title": "Recebíveis por ano de vencimento",
+          "span": 1,
+          "sql": "SELECT CAST(ano AS TEXT), COALESCE(SUM(CASE WHEN situacao = 'Recebido' THEN valor END), 0), COALESCE(SUM(CASE WHEN situacao = 'Em atraso' THEN valor END), 0), COALESCE(SUM(CASE WHEN situacao = 'A receber' THEN valor END), 0) FROM recebiveis GROUP BY ano",
+          "extra_sql": null,
+          "options": {
+            "groups": [
+              {
+                "label": "Ano"
+              }
+            ],
+            "values": [
+              {
+                "label": "Recebido",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "Em atraso",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "A receber",
+                "fmt": "R$ #,0"
+              }
+            ],
+            "top": null,
+            "order": "label"
           }
         }
       ]

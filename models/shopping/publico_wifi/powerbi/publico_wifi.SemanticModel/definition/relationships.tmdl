@@ -1,0 +1,7 @@
+relationship 1e00844f-45b9-551d-bf85-129452fb2a84
+	fromColumn: tb_acessos.id_area
+	toColumn: tb_areas.id_area
+
+relationship 18711f43-bfff-50b6-ac06-a15cbd9dfe1e
+	fromColumn: tb_acessos.data
+	toColumn: calendario.data

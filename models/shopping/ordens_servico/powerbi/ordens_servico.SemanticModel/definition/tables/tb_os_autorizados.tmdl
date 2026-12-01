@@ -1,0 +1,43 @@
+table tb_os_autorizados
+	lineageTag: 3ee9c189-c144-54d8-b79d-716f280a4ef6
+
+	column id_os
+		dataType: string
+		lineageTag: 76fe2b20-16c4-5720-b269-b83ee4243bba
+		summarizeBy: none
+		sourceColumn: id_os
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: f27c4489-3029-5472-931a-1032f698ad6f
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column documento
+		dataType: string
+		lineageTag: c05a0e25-d5bd-53fc-9e39-39e035d70d8a
+		summarizeBy: none
+		sourceColumn: documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column prestador
+		dataType: string
+		lineageTag: 85441cda-0eb8-57fc-8a79-060844babc67
+		summarizeBy: none
+		sourceColumn: prestador
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_os_autorizados = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_os_autorizados"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_os", type text}, {"nome", type text}, {"documento", type text}, {"prestador", type text}})
+				in
+				    Typed

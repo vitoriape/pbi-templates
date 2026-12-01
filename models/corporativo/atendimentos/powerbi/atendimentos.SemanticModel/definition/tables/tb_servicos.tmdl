@@ -1,0 +1,37 @@
+table tb_servicos
+	lineageTag: d3b26c14-5418-50d6-a64d-0aba2a80b08a
+
+	column id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 427b8fd1-dc1f-59c1-aa3f-bcee12de6da1
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column servico
+		dataType: string
+		lineageTag: 298d386d-7751-5ff0-837b-74e674c670f1
+		summarizeBy: none
+		sourceColumn: servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 9bd6e6f2-e5a5-5f58-aea6-4071d4b291d8
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_servicos = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_servicos"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id", Int64.Type}, {"servico", type text}, {"data", type date}})
+				in
+				    Typed

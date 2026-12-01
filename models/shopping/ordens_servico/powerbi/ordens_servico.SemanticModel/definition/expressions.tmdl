@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\models\shopping\ordens_servico" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cc829da2-7c14-5592-b71a-551588ab33bc
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\ordens_servico.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: b8f6f8b4-376e-59b7-a8c6-01202aacecc1
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM tb_os LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\ordens_servico.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: 2a4c74b7-1813-55b6-9584-c9451ab542c4
+
+	annotation PBI_ResultType = Function

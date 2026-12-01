@@ -1,0 +1,46 @@
+table tb_atendimento_humano
+	lineageTag: 7b588c5f-d908-5cf1-8f0a-0080b9f07a04
+
+	column id
+		dataType: int64
+		formatString: #,0
+		lineageTag: c79b55d0-b26d-5d04-9b15-bb791392a42d
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 032134d8-9083-57b1-97f8-1eee11d79be4
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tempo_resposta_min
+		dataType: double
+		formatString: #,0
+		lineageTag: eb23e278-36b2-51d8-85ba-2764f7ae8685
+		summarizeBy: sum
+		sourceColumn: tempo_resposta_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_resposta
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: acdc4f60-70fa-55fa-bb22-bbeb738ad330
+		summarizeBy: none
+		sourceColumn: data_resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_atendimento_humano = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_atendimento_humano"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id", Int64.Type}, {"tipo", type text}, {"tempo_resposta_min", type number}, {"data_resposta", type date}})
+				in
+				    Typed

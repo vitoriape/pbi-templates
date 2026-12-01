@@ -309,7 +309,8 @@
             "fmt": "#,0",
             "top": null,
             "tone": 0,
-            "diverging": false
+            "diverging": false,
+            "order": "value"
           }
         }
       ]
@@ -383,7 +384,8 @@
             "fmt": "#,0",
             "top": null,
             "tone": 2,
-            "diverging": false
+            "diverging": false,
+            "order": "value"
           }
         },
         {
@@ -397,7 +399,8 @@
             "fmt": "#,0",
             "top": null,
             "tone": 3,
-            "diverging": false
+            "diverging": false,
+            "order": "value"
           }
         },
         {

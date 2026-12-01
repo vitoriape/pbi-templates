@@ -160,6 +160,198 @@
       "displayOption": 2,
       "width": 1280,
       "height": 1236
+    },
+    {
+      "name": "de596e4a077359399d84",
+      "displayName": "Comercialização",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 16,
+          "z": 0,
+          "width": 844,
+          "height": 64,
+          "config": "{\"name\": \"1c26929c6b7e508baad9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 844, \"height\": 64, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Loteamento\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#22272e\"}}]}, {\"textRuns\": [{\"value\": \"Mapa de lotes, vendas e valor geral de vendas (VGV)\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#525a64\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 872,
+          "y": 16,
+          "z": 1000,
+          "width": 190,
+          "height": 64,
+          "config": "{\"name\": \"900a58ee1f3a5668b1b5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 872, \"y\": 16, \"z\": 1000, \"width\": 190, \"height\": 64, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_lotes.status\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_lotes\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"status\"}, \"Name\": \"tb_lotes.status\", \"NativeReferenceName\": \"status\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Situação'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1074,
+          "y": 16,
+          "z": 2000,
+          "width": 190,
+          "height": 64,
+          "config": "{\"name\": \"1d761b65999a5d6ba232\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1074, \"y\": 16, \"z\": 2000, \"width\": 190, \"height\": 64, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_lotes.quadra\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_lotes\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"quadra\"}, \"Name\": \"tb_lotes.quadra\", \"NativeReferenceName\": \"quadra\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Quadra'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 92,
+          "z": 3000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"ced8cdba7b095c2da27c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 92, \"z\": 3000, \"width\": 240, \"height\": 96, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.compradores\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"compradores\"}, \"Name\": \"Medidas.compradores\", \"NativeReferenceName\": \"compradores\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Compradores'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 268,
+          "y": 92,
+          "z": 4000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"04a15a0657ad5df29a1e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 268, \"y\": 92, \"z\": 4000, \"width\": 240, \"height\": 96, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.parcela_media\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"parcela_media\"}, \"Name\": \"Medidas.parcela_media\", \"NativeReferenceName\": \"parcela_media\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Parcela média'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 92,
+          "z": 5000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"610b15d4be265420b48f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 92, \"z\": 5000, \"width\": 240, \"height\": 96, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.recebido\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"recebido\"}, \"Name\": \"Medidas.recebido\", \"NativeReferenceName\": \"recebido\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Recebido'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 772,
+          "y": 92,
+          "z": 6000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"c810ea17d08f51dc8192\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772, \"y\": 92, \"z\": 6000, \"width\": 240, \"height\": 96, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.a_receber\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"a_receber\"}, \"Name\": \"Medidas.a_receber\", \"NativeReferenceName\": \"a_receber\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'A receber'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1024,
+          "y": 92,
+          "z": 7000,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"82638cece27a5020b18e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1024, \"y\": 92, \"z\": 7000, \"width\": 240, \"height\": 96, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.em_atraso\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"em_atraso\"}, \"Name\": \"Medidas.em_atraso\", \"NativeReferenceName\": \"em_atraso\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Em atraso'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 200,
+          "z": 8000,
+          "width": 1248,
+          "height": 176,
+          "config": "{\"name\": \"fe8a1d1f334b555cb542\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 200, \"z\": 8000, \"width\": 1248, \"height\": 176, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"multiRowCard\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.insight_destaques_com_1\", \"active\": true}, {\"queryRef\": \"Medidas.insight_destaques_com_2\"}, {\"queryRef\": \"Medidas.insight_destaques_com_3\"}, {\"queryRef\": \"Medidas.insight_destaques_com_4\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_com_1\"}, \"Name\": \"Medidas.insight_destaques_com_1\", \"NativeReferenceName\": \"insight_destaques_com_1\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_com_2\"}, \"Name\": \"Medidas.insight_destaques_com_2\", \"NativeReferenceName\": \"insight_destaques_com_2\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_com_3\"}, \"Name\": \"Medidas.insight_destaques_com_3\", \"NativeReferenceName\": \"insight_destaques_com_3\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"insight_destaques_com_4\"}, \"Name\": \"Medidas.insight_destaques_com_4\", \"NativeReferenceName\": \"insight_destaques_com_4\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataLabels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}], \"cardTitle\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"13D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Destaques'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 388,
+          "z": 9000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"871cbccdff015812aae9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 388, \"z\": 9000, \"width\": 1248, \"height\": 48, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"1 · Quem compra\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Perfil dos compradores dos lotes vendidos\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 448,
+          "z": 10000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"90d7be57654a58479483\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 448, \"z\": 10000, \"width\": 618, \"height\": 280, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_vendas.tipo_pessoa\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.compradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_vendas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tipo_pessoa\"}, \"Name\": \"tb_vendas.tipo_pessoa\", \"NativeReferenceName\": \"tipo_pessoa\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}, \"Name\": \"Medidas.compradores\", \"NativeReferenceName\": \"compradores\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tipo de comprador'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 448,
+          "z": 11000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"4a817943cd035d3d94ac\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 448, \"z\": 11000, \"width\": 618, \"height\": 280, \"tabOrder\": 11000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_vendas.faixa_renda\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.compradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_vendas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"faixa_renda\"}, \"Name\": \"tb_vendas.faixa_renda\", \"NativeReferenceName\": \"faixa_renda\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}, \"Name\": \"Medidas.compradores\", \"NativeReferenceName\": \"compradores\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.compradores\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#c97a1c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Faixa de renda (pessoa física)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 740,
+          "z": 12000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"bb3e6fa7887451479404\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 740, \"z\": 12000, \"width\": 618, \"height\": 280, \"tabOrder\": 12000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_vendas.setor_economico\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.compradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_vendas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"setor_economico\"}, \"Name\": \"tb_vendas.setor_economico\", \"NativeReferenceName\": \"setor_economico\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}, \"Name\": \"Medidas.compradores\", \"NativeReferenceName\": \"compradores\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.compradores\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3d4a5c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Setor econômico'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 740,
+          "z": 13000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"5bf7b0963e955950b8df\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 740, \"z\": 13000, \"width\": 618, \"height\": 280, \"tabOrder\": 13000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_vendas.cidade_comprador\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.compradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_vendas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cidade_comprador\"}, \"Name\": \"tb_vendas.cidade_comprador\", \"NativeReferenceName\": \"cidade_comprador\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}, \"Name\": \"Medidas.compradores\", \"NativeReferenceName\": \"compradores\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.compradores\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#3d4a5c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cidade do comprador'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1032,
+          "z": 14000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"4347d7f097105636a35f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1032, \"z\": 14000, \"width\": 1248, \"height\": 48, \"tabOrder\": 14000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2 · Quem vende\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Vendas por imobiliária e corretor\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1092,
+          "z": 15000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"c2ac55dd19f651b18fa5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1092, \"z\": 15000, \"width\": 618, \"height\": 280, \"tabOrder\": 15000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_vendas.imobiliaria\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.compradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_vendas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"imobiliaria\"}, \"Name\": \"tb_vendas.imobiliaria\", \"NativeReferenceName\": \"imobiliaria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}, \"Name\": \"Medidas.compradores\", \"NativeReferenceName\": \"compradores\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.compradores\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#c97a1c'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lotes vendidos por imobiliária'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 1092,
+          "z": 16000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"c10a60eaaa46575784a5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 1092, \"z\": 16000, \"width\": 618, \"height\": 280, \"tabOrder\": 16000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"tb_vendas.corretor\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.compradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_vendas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"corretor\"}, \"Name\": \"tb_vendas.corretor\", \"NativeReferenceName\": \"corretor\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}, \"Name\": \"Medidas.compradores\", \"NativeReferenceName\": \"compradores\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"selector\": {\"metadata\": \"Medidas.compradores\"}, \"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#e2b354'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lotes vendidos por corretor'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1384,
+          "z": 17000,
+          "width": 1248,
+          "height": 48,
+          "config": "{\"name\": \"8bf9b725c6ed51918981\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1384, \"z\": 17000, \"width\": 1248, \"height\": 48, \"tabOrder\": 17000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"3 · Como pagam\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Planos de pagamento e a carteira de recebíveis\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#6B7280\"}}]}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 1444,
+          "z": 18000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"0e4d7ebad717545e8daa\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 1444, \"z\": 18000, \"width\": 618, \"height\": 280, \"tabOrder\": 18000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_vendas.plano\", \"active\": true}, {\"queryRef\": \"Medidas.compradores\"}, {\"queryRef\": \"Medidas.valor_ato\"}, {\"queryRef\": \"Medidas.parcela_media\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_vendas\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"plano\"}, \"Name\": \"tb_vendas.plano\", \"NativeReferenceName\": \"plano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}, \"Name\": \"Medidas.compradores\", \"NativeReferenceName\": \"compradores\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"valor_ato\"}, \"Name\": \"Medidas.valor_ato\", \"NativeReferenceName\": \"valor_ato\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"parcela_media\"}, \"Name\": \"Medidas.parcela_media\", \"NativeReferenceName\": \"parcela_media\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"compradores\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Planos de pagamento'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 1444,
+          "z": 19000,
+          "width": 618,
+          "height": 280,
+          "config": "{\"name\": \"c4a28e92c0a658778965\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 1444, \"z\": 19000, \"width\": 618, \"height\": 280, \"tabOrder\": 19000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"tb_recebiveis.ano\", \"active\": true}, {\"queryRef\": \"Medidas.recebido\"}, {\"queryRef\": \"Medidas.em_atraso\"}, {\"queryRef\": \"Medidas.a_receber\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"tb_recebiveis\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"ano\"}, \"Name\": \"tb_recebiveis.ano\", \"NativeReferenceName\": \"ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"recebido\"}, \"Name\": \"Medidas.recebido\", \"NativeReferenceName\": \"recebido\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"em_atraso\"}, \"Name\": \"Medidas.em_atraso\", \"NativeReferenceName\": \"em_atraso\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"a_receber\"}, \"Name\": \"Medidas.a_receber\", \"NativeReferenceName\": \"a_receber\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Recebíveis por ano de vencimento'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 2,
+      "width": 1280,
+      "height": 1740
     }
   ]
 }

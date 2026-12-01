@@ -1,0 +1,63 @@
+table tb_recebiveis
+	lineageTag: 0f155df7-4a41-5eef-babc-00f7a88a6d66
+
+	column lote
+		dataType: string
+		lineageTag: 4eb10b93-0ccd-5830-8d7f-e40afda5b749
+		summarizeBy: none
+		sourceColumn: lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column parcela
+		dataType: int64
+		formatString: #,0
+		lineageTag: 984b9fbc-b2f8-5b29-bf3e-4432d8453372
+		summarizeBy: sum
+		sourceColumn: parcela
+
+		annotation SummarizationSetBy = Automatic
+
+	column vencimento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 66e7dbbf-6ab3-547d-b907-1e12803906e3
+		summarizeBy: none
+		sourceColumn: vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 8da76ec7-24d9-5689-a521-a21a49454525
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 169a32f1-fc24-5be0-9e8e-28679feaac71
+		summarizeBy: sum
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: d8effbc3-61b5-53c7-93c8-77de62f37e9e
+		summarizeBy: none
+		sourceColumn: situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_recebiveis = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_recebiveis"),
+				    Typed = Table.TransformColumnTypes(Source, {{"lote", type text}, {"parcela", Int64.Type}, {"vencimento", type date}, {"ano", Int64.Type}, {"valor", type number}, {"situacao", type text}})
+				in
+				    Typed

@@ -1,0 +1,7 @@
+relationship 77e99cbf-bb86-59b4-b821-adf970638bc3
+	fromColumn: tb_os.dt_cadastro
+	toColumn: calendario.data
+
+relationship a1dd8706-1ebe-5030-8474-ff306d082632
+	fromColumn: tb_os_autorizados.id_os
+	toColumn: tb_os.id_os

@@ -1,0 +1,70 @@
+// Resultado da Desmama: DAX of the Power BI model.
+
+// Calculated table calendario
+calendario =
+VAR _inicio = DATE(YEAR(MIN('tb_desmame'[data_venda])), 1, 1)
+VAR _fim = DATE(YEAR(MAX('tb_desmame'[data_venda])), 12, 31)
+RETURN
+    SELECTCOLUMNS(
+        CALENDAR(_inicio, _fim),
+        "data", [Date],
+        "ano", YEAR([Date]),
+        "mes_num", MONTH([Date]),
+        "mes", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3),
+        "ano_mes_num", YEAR([Date]) * 100 + MONTH([Date]),
+        "mes_ano", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3) & "/" & RIGHT(YEAR([Date]), 2)
+    )
+
+[rebanho] =  // format: #,0
+COUNTROWS('tb_rebanho')
+
+[desmamados] =  // format: #,0
+CALCULATE(COUNTROWS('tb_desmame'), NOT ISBLANK('tb_desmame'[data_venda]))
+
+[faturamento] =  // format: R$ #,0
+SUM('tb_desmame'[valor_venda])
+
+[meta_faturamento] =  // format: R$ #,0
+[rebanho] * 3500
+
+[peso_medio] =  // format: #,0.0 kg
+AVERAGE('tb_desmame'[peso_venda])
+
+[preco_medio_kg] =  // format: R$ #,0.00
+DIVIDE([faturamento], SUM('tb_desmame'[peso_venda]))
+
+[baixas] =  // format: #,0
+COUNTROWS('tb_baixas')
+
+[mortalidade] =  // format: 0.0%
+DIVIDE([baixas], [rebanho])
+
+[meta_desmame] =  // format: #,0
+[rebanho] * 0.85
+
+[atingimento_faturamento] =  // format: 0%
+DIVIDE([faturamento], [meta_faturamento])
+
+[meta_peso_venda] =  // format: #,0 kg
+230
+
+[desmames_pendentes] =  // format: #,0
+CALCULATE(COUNTROWS('tb_desmame'), ISBLANK('tb_desmame'[data_venda]))
+
+[dias_atraso] =  // format: #,0
+VAR _d = CALCULATE(MAX('tb_desmame'[data_venda]), REMOVEFILTERS())
+RETURN MAXX(FILTER('tb_desmame', ISBLANK('tb_desmame'[data_venda])), INT(_d - 'tb_desmame'[previsao_desmame]))
+
+// ---- Insights
+
+[insight_destaques_1] =
+IF([atingimento_faturamento] >= 1, "✔ ", "⚠ ") & "Faturamento de " & FORMAT([faturamento], "R$ #,0") & " na desmama, " & FORMAT([atingimento_faturamento], "0%") & " da meta de R$ 3.500 por animal do rebanho"
+
+[insight_destaques_2] =
+"• " & FORMAT([desmamados], "#,0") & " bezerros desmamados com peso médio de " & FORMAT([peso_medio], "#,0.0 kg") & "; o manejo " & MAXX(TOPN(1, FILTER(VALUES('tb_rebanho'[manejo]), NOT ISBLANK([peso_medio])), [peso_medio], DESC), 'tb_rebanho'[manejo]) & " entrega o maior peso (" & FORMAT(MAXX(VALUES('tb_rebanho'[manejo]), [peso_medio]), "#,0.0 kg") & ")"
+
+[insight_destaques_3] =
+IF([mortalidade] <= 0.04, "✔ ", "⚠ ") & "Mortalidade de " & FORMAT([mortalidade], "0.0%") & ": " & MAXX(TOPN(1, FILTER(VALUES('tb_baixas'[causa]), NOT ISBLANK([baixas])), [baixas], DESC), 'tb_baixas'[causa]) & " responde por " & FORMAT(MAXX(VALUES('tb_baixas'[causa]), [baixas]), "#,0") & " das " & FORMAT([baixas], "#,0") & " baixas"
+
+[insight_destaques_4] =
+IF([desmames_pendentes] <= 0, "✔ ", "⚠ ") & "Animais com desmame vencido e ainda não vendidos: " & FORMAT([desmames_pendentes], "#,0")

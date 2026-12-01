@@ -1,0 +1,55 @@
+// Público do Wi-Fi: DAX of the Power BI model.
+
+// Calculated table calendario
+calendario =
+VAR _inicio = DATE(YEAR(MIN('tb_acessos'[data])), 1, 1)
+VAR _fim = DATE(YEAR(MAX('tb_acessos'[data])), 12, 31)
+RETURN
+    SELECTCOLUMNS(
+        CALENDAR(_inicio, _fim),
+        "data", [Date],
+        "ano", YEAR([Date]),
+        "mes_num", MONTH([Date]),
+        "mes", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3),
+        "ano_mes_num", YEAR([Date]) * 100 + MONTH([Date]),
+        "mes_ano", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3) & "/" & RIGHT(YEAR([Date]), 2)
+    )
+
+[acessos] =  // format: #,0
+COUNTROWS('tb_acessos')
+
+[usuarios] =  // format: #,0
+DISTINCTCOUNT('tb_acessos'[usuario])
+
+[novos_usuarios] =  // format: #,0
+VAR _inicio = MIN('calendario'[data])
+RETURN CALCULATE(DISTINCTCOUNT('tb_acessos'[usuario]), 'tb_acessos'[data_cadastro] >= _inicio)
+
+[frequencia] =  // format: #,0.0
+DIVIDE([acessos], [usuarios])
+
+[populacao] =  // format: #,0
+SUM('tb_areas'[populacao])
+
+[penetracao] =  // format: 0.00%
+DIVIDE([usuarios], [populacao])
+
+[participacao_primaria] =  // format: 0%
+DIVIDE(CALCULATE([usuarios], 'tb_areas'[zona] = "Primária"), [usuarios])
+
+[participacao_maior_faixa] =  // format: 0%
+DIVIDE(MAXX(VALUES('tb_acessos'[faixa_etaria]), [usuarios]), [usuarios])
+
+// ---- Insights
+
+[insight_destaques_1] =
+"• " & FORMAT([usuarios], "#,0") & " usuários únicos no período, " & FORMAT([novos_usuarios], "#,0") & " deles conectados pela primeira vez"
+
+[insight_destaques_2] =
+IF([participacao_primaria] >= 0.5, "✔ ", "⚠ ") & "A zona primária concentra " & FORMAT([participacao_primaria], "0%") & " do público"
+
+[insight_destaques_3] =
+"• " & "Público predominante: " & MAXX(TOPN(1, FILTER(VALUES('tb_acessos'[faixa_etaria]), NOT ISBLANK([usuarios])), [usuarios], DESC), 'tb_acessos'[faixa_etaria]) & " anos, " & FORMAT([participacao_maior_faixa], "0%") & " dos usuários"
+
+[insight_destaques_4] =
+"• " & "Pico de conexões às " & FORMAT(MAXX(TOPN(1, FILTER(VALUES('tb_acessos'[hora]), NOT ISBLANK([acessos])), [acessos], DESC), 'tb_acessos'[hora]), "00") & "h; " & MAXX(TOPN(1, FILTER(VALUES('tb_areas'[cidade]), NOT ISBLANK([penetracao])), [penetracao], DESC), 'tb_areas'[cidade]) & " tem a maior penetração (" & FORMAT(MAXX(VALUES('tb_areas'[cidade]), [penetracao]), "0.00%") & " da população)"

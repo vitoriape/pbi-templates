@@ -1,0 +1,119 @@
+table tb_caixa
+	lineageTag: 0b4a2111-c92f-57e4-9942-5f750c83a2cb
+
+	column lancamento
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9b490793-9a2d-589c-b427-23732067970c
+		summarizeBy: none
+		sourceColumn: lancamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column empresa
+		dataType: string
+		lineageTag: efe086a7-fdc8-560e-a22c-fa372030617b
+		summarizeBy: none
+		sourceColumn: empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column filial
+		dataType: string
+		lineageTag: 02486974-1535-5e9b-8670-147cd4672b31
+		summarizeBy: none
+		sourceColumn: filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column centro_custo
+		dataType: string
+		lineageTag: 9f67549c-70da-5dae-b7c5-73a311199994
+		summarizeBy: none
+		sourceColumn: centro_custo
+
+		annotation SummarizationSetBy = Automatic
+
+	column projeto
+		dataType: string
+		lineageTag: cb59dff9-e8d5-5ba3-b8b1-dfd14b48e175
+		summarizeBy: none
+		sourceColumn: projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_caixa
+		dataType: string
+		lineageTag: cc90f57a-377c-5871-a8cb-0c28442462fe
+		summarizeBy: none
+		sourceColumn: grupo_caixa
+
+		annotation SummarizationSetBy = Automatic
+
+	column subgrupo
+		dataType: string
+		lineageTag: 792fcd8e-e485-553b-bb14-7f6ec8fdd86e
+		summarizeBy: none
+		sourceColumn: subgrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column dre_tipo
+		dataType: string
+		lineageTag: 28f43113-e6aa-5402-9019-da7bae24e936
+		summarizeBy: none
+		sourceColumn: dre_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column variacao
+		dataType: string
+		lineageTag: 38b3bd46-e507-5fa8-bf04-5a626220a2fb
+		summarizeBy: none
+		sourceColumn: variacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column contraparte
+		dataType: string
+		lineageTag: fa46084c-0881-57f1-b414-ee05b375ba74
+		summarizeBy: none
+		sourceColumn: contraparte
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_vencimento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 9479aa01-13ce-5626-af4c-41ab6113f618
+		summarizeBy: none
+		sourceColumn: dt_vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_pagamento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 91a3b105-bd72-5394-85de-f291f5b2c5cb
+		summarizeBy: none
+		sourceColumn: dt_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 06545fef-2b1e-5698-af2e-1315cd43b8ed
+		summarizeBy: sum
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_caixa = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_caixa"),
+				    Typed = Table.TransformColumnTypes(Source, {{"lancamento", Int64.Type}, {"empresa", type text}, {"filial", type text}, {"centro_custo", type text}, {"projeto", type text}, {"grupo_caixa", type text}, {"subgrupo", type text}, {"dre_tipo", type text}, {"variacao", type text}, {"contraparte", type text}, {"dt_vencimento", type date}, {"dt_pagamento", type date}, {"valor", type number}})
+				in
+				    Typed

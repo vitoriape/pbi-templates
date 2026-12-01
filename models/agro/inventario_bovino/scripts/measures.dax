@@ -1,0 +1,57 @@
+// Inventário Bovino: DAX of the Power BI model.
+
+// Calculated table calendario
+calendario =
+VAR _inicio = DATE(YEAR(MIN('tb_inventario_mensal'[data])), 1, 1)
+VAR _fim = DATE(YEAR(MAX('tb_inventario_mensal'[data])), 12, 31)
+RETURN
+    SELECTCOLUMNS(
+        CALENDAR(_inicio, _fim),
+        "data", [Date],
+        "ano", YEAR([Date]),
+        "mes_num", MONTH([Date]),
+        "mes", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3),
+        "ano_mes_num", YEAR([Date]) * 100 + MONTH([Date]),
+        "mes_ano", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3) & "/" & RIGHT(YEAR([Date]), 2)
+    )
+
+[cabecas] =  // format: #,0
+COUNTROWS('tb_bovinos')
+
+[ua_total] =  // format: #,0.0
+SUM('tb_bovinos'[ua])
+
+[area_total] =  // format: #,0 ha
+SUM('tb_propriedades'[area_ha])
+
+[lotacao] =  // format: #,0.00 UA/ha
+DIVIDE([ua_total], [area_total])
+
+[pct_parceria] =  // format: 0.0%
+DIVIDE(CALCULATE([cabecas], 'tb_bovinos'[regime] = "Parceria"), [cabecas])
+
+[peso_medio] =  // format: #,0.0 kg
+AVERAGE('tb_bovinos'[peso_kg])
+
+[cabecas_mensal] =  // format: #,0
+SUM('tb_inventario_mensal'[cabecas])
+
+[lotacao_limite] =  // format: #,0.00 UA/ha
+1
+
+[participacao_maior_categoria] =  // format: 0%
+DIVIDE(MAXX(VALUES('tb_bovinos'[categoria]), [cabecas]), [cabecas])
+
+// ---- Insights
+
+[insight_destaques_1] =
+IF([lotacao] <= 1, "✔ ", "⚠ ") & FORMAT([cabecas], "#,0") & " cabeças em " & FORMAT([area_total], "#,0 ha") & " de pasto: lotação de " & FORMAT([lotacao], "#,0.00 UA/ha") & ", contra o limite de 1 UA/ha"
+
+[insight_destaques_2] =
+IF(MAXX(VALUES('tb_propriedades'[propriedade]), [lotacao]) <= 1, "✔ ", "⚠ ") & MAXX(TOPN(1, FILTER(VALUES('tb_propriedades'[propriedade]), NOT ISBLANK([lotacao])), [lotacao], DESC), 'tb_propriedades'[propriedade]) & " é a propriedade mais lotada, com " & FORMAT(MAXX(VALUES('tb_propriedades'[propriedade]), [lotacao]), "#,0.00 UA/ha")
+
+[insight_destaques_3] =
+"• " & MAXX(TOPN(1, FILTER(VALUES('tb_bovinos'[categoria]), NOT ISBLANK([cabecas])), [cabecas], DESC), 'tb_bovinos'[categoria]) & " é a maior categoria, com " & FORMAT([participacao_maior_categoria], "0%") & " do rebanho"
+
+[insight_destaques_4] =
+"• " & FORMAT([pct_parceria], "0.0%") & " do rebanho está em regime de parceria"

@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\models\corporativo\atendimentos" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 85c0f791-099c-5414-b9dc-db8f582a80c6
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\atendimentos.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: 9252e4cb-ff84-59aa-981d-d37b1dbcc48b
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM tb_atendimentos LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\atendimentos.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: e9802883-1e66-5a98-b125-854c0b962d3d
+
+	annotation PBI_ResultType = Function

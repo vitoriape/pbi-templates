@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\models\corporativo\resultado_financeiro" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0ecc5501-a6d8-50cb-9b60-f6ecdcca44fe
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\resultado_financeiro.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: 473c1f0d-9b37-556e-a56a-06c55e4ddb70
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM tb_caixa LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\resultado_financeiro.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: da2a33dd-75bb-5112-90ab-7ff95da2bbf1
+
+	annotation PBI_ResultType = Function

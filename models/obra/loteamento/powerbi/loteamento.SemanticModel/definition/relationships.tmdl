@@ -1,3 +1,11 @@
 relationship 6baf1d59-d461-500e-8e91-89405c3155fb
 	fromColumn: tb_lotes.data_venda
 	toColumn: calendario.data
+
+relationship 1a84ab43-9254-5a15-9d7a-b168cb65c6d5
+	fromColumn: tb_vendas.lote
+	toColumn: tb_lotes.lote
+
+relationship 87622eef-cfec-57a4-aee1-5e5053869b16
+	fromColumn: tb_recebiveis.lote
+	toColumn: tb_lotes.lote

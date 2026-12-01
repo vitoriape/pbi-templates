@@ -1,0 +1,353 @@
+{
+  "title": "Demonstrativo de Resultado",
+  "subtitle": "Receitas, despesas e resultado em regime de caixa",
+  "core": "corporativo",
+  "coreLabel": "Corporativo",
+  "database": "resultado_financeiro",
+  "layout": "resultado",
+  "kicker": "Diretoria",
+  "theme": {
+    "light": {
+      "bg": "#f3f5f8",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f6f8fb",
+      "border": "#dfe4ec",
+      "rule": "#b5c0d0",
+      "text": "#132235",
+      "text2": "#47566b",
+      "text3": "#6b788c",
+      "accent": "#133953",
+      "accentSoft": "#e2eaf2",
+      "track": "#e8ecf2"
+    },
+    "dark": {
+      "bg": "#0a131d",
+      "onAccent": "#0a131d",
+      "surface": "#0f1c2a",
+      "surface2": "#142436",
+      "border": "#213449",
+      "rule": "#2d4560",
+      "text": "#e7edf4",
+      "text2": "#a9b8ca",
+      "text3": "#7f90a6",
+      "accent": "#f2b21b",
+      "accentSoft": "#2a2614",
+      "track": "#1b2c40"
+    },
+    "palette": [
+      "#2f6c9e",
+      "#f2b21b",
+      "#7fb0d6",
+      "#e05d5d",
+      "#5bb08a",
+      "#c98c2e",
+      "#8e6bbf",
+      "#9aa9b8"
+    ],
+    "icon": "<rect x='3' y='7' width='18' height='13' rx='2'/><path d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'/><path d='M3 13h18'/>",
+    "chrome": {
+      "banner": "#133953",
+      "band": "#0c2638",
+      "onChrome": "#ffffff",
+      "sidebar": "#133953"
+    },
+    "font": "IBM Plex Sans"
+  },
+  "latest_sql": "SELECT MAX(dt_pagamento) FROM caixa",
+  "filters": [
+    {
+      "id": "ano",
+      "label": "Ano",
+      "options_sql": "SELECT strftime('%Y', dt_pagamento) AS y, COUNT(*) FROM tb_caixa WHERE dt_pagamento IS NOT NULL GROUP BY y ORDER BY y"
+    },
+    {
+      "id": "empresa",
+      "label": "Empresa",
+      "options_sql": "SELECT empresa, COUNT(*) FROM tb_caixa GROUP BY empresa ORDER BY 1"
+    },
+    {
+      "id": "centro",
+      "label": "Centro de custos",
+      "options_sql": "SELECT centro_custo, COUNT(*) FROM tb_caixa GROUP BY centro_custo ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "dre",
+      "label": "Tipo DRE",
+      "options_sql": "SELECT dre_tipo, COUNT(*) FROM tb_caixa GROUP BY dre_tipo ORDER BY 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "caixa",
+      "sql": "SELECT * FROM tb_caixa",
+      "where": {
+        "ano": "strftime('%Y', dt_pagamento)",
+        "empresa": "empresa",
+        "centro": "centro_custo",
+        "dre": "dre_tipo"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "Resultado",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)') THEN valor END), -SUM(CASE WHEN grupo_caixa IN ('2 · Despesas (−)') THEN valor END), SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)', '2 · Despesas (−)') THEN valor END), SUM(valor), SUM(valor) / SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)') THEN valor END), (-SUM(CASE WHEN grupo_caixa IN ('2 · Despesas (−)') THEN valor END)) / SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)') THEN valor END), SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)', '2 · Despesas (−)') THEN valor END) / SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)') THEN valor END) FROM caixa",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', dt_pagamento) AS INTEGER) AS k, SUM(valor) AS v FROM caixa WHERE dt_pagamento IS NOT NULL AND grupo_caixa = '1 · Receitas (+)' GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', dt_pagamento) AS INTEGER) AS k, -SUM(valor) AS v FROM caixa WHERE dt_pagamento IS NOT NULL AND grupo_caixa = '2 · Despesas (−)' GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', dt_pagamento) AS INTEGER) AS k, SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)', '2 · Despesas (−)') THEN valor END) AS v FROM caixa WHERE dt_pagamento IS NOT NULL GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', dt_pagamento) AS INTEGER) AS k, SUM(valor) AS v FROM caixa WHERE dt_pagamento IS NOT NULL GROUP BY k) ORDER BY i, k",
+          "options": {
+            "items": [
+              {
+                "label": "Receita",
+                "fmt": "R$ #,0",
+                "note": "entradas operacionais",
+                "note_fmt": null,
+                "icon": "money",
+                "chart": "spark"
+              },
+              {
+                "label": "Despesa",
+                "fmt": "R$ #,0",
+                "note": "{} da receita",
+                "note_fmt": "0%",
+                "icon": "filter",
+                "chart": "spark"
+              },
+              {
+                "label": "Resultado bruto",
+                "fmt": "R$ #,0",
+                "note": "margem de {}",
+                "note_fmt": "0.0%",
+                "icon": "trend",
+                "chart": "spark"
+              },
+              {
+                "label": "Resultado líquido",
+                "fmt": "R$ #,0",
+                "note": "após mútuos e outros",
+                "note_fmt": null,
+                "icon": "check",
+                "chart": "spark"
+              },
+              {
+                "label": "Margem líquida",
+                "fmt": "0.0%",
+                "note": "sobre a receita",
+                "note_fmt": null,
+                "icon": "percent",
+                "chart": "bar"
+              }
+            ]
+          }
+        },
+        {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.*, NULL, NULL FROM (SELECT SUM(valor), SUM(valor) / SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)') THEN valor END) FROM caixa) AS x UNION ALL SELECT 1 AS ordem, x.*, NULL, NULL, NULL FROM (SELECT (-SUM(CASE WHEN grupo_caixa IN ('2 · Despesas (−)') THEN valor END)) / SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)') THEN valor END) FROM caixa) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL, NULL FROM (SELECT centro_custo, -SUM(CASE WHEN grupo_caixa IN ('2 · Despesas (−)') THEN valor END) AS d FROM caixa GROUP BY centro_custo ORDER BY d DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT p.projeto, p.g, b.projeto, b.g FROM (SELECT projeto, SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)', '2 · Despesas (−)') THEN valor END) AS g FROM caixa GROUP BY projeto ORDER BY g ASC LIMIT 1) p, (SELECT projeto, SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)', '2 · Despesas (−)') THEN valor END) AS g FROM caixa GROUP BY projeto ORDER BY g DESC LIMIT 1) b) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "Resultado líquido de {rl}, margem de {m} sobre a receita",
+                "values": [
+                  {
+                    "name": "rl",
+                    "fmt": "R$ #,0"
+                  },
+                  {
+                    "name": "m",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "m",
+                  ">=",
+                  0.1
+                ]
+              },
+              {
+                "text": "Despesas consomem {pd} da receita",
+                "values": [
+                  {
+                    "name": "pd",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "pd",
+                  "<=",
+                  0.8
+                ]
+              },
+              {
+                "text": "{cc} é o centro de custos com maior despesa: {v}",
+                "values": [
+                  {
+                    "name": "cc",
+                    "fmt": null
+                  },
+                  {
+                    "name": "v",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "{pior} tem o pior resultado operacional ({vp}); {melhor} lidera com {vm}",
+                "values": [
+                  {
+                    "name": "pior",
+                    "fmt": null
+                  },
+                  {
+                    "name": "vp",
+                    "fmt": "R$ #,0"
+                  },
+                  {
+                    "name": "melhor",
+                    "fmt": null
+                  },
+                  {
+                    "name": "vm",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": [
+                  "vp",
+                  ">=",
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Resultado do período",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Receitas, despesas e resultado líquido mês a mês"
+          }
+        },
+        {
+          "id": "mensal",
+          "kind": "timeseries",
+          "title": "Receita, despesa e resultado líquido",
+          "span": 2,
+          "sql": "SELECT CAST(strftime('%Y%m', dt_pagamento) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', dt_pagamento) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', dt_pagamento), 3, 2) AS l, SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)') THEN valor END), -SUM(CASE WHEN grupo_caixa IN ('2 · Despesas (−)') THEN valor END), SUM(valor) FROM caixa GROUP BY k",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "Receita",
+                "kind": "bar"
+              },
+              {
+                "name": "Despesa",
+                "kind": "bar"
+              },
+              {
+                "name": "Resultado líquido",
+                "kind": "line"
+              }
+            ],
+            "fmt": "R$ #,0"
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Demonstrativo de resultado",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Grupos e subgrupos de caixa, com o peso de cada um sobre a receita"
+          }
+        },
+        {
+          "id": "dre",
+          "kind": "table",
+          "title": "DRE gerencial (regime de caixa)",
+          "span": 2,
+          "sql": "SELECT grupo_caixa, subgrupo, SUM(valor), SUM(valor) / (SELECT SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)') THEN valor END) FROM caixa) FROM caixa GROUP BY grupo_caixa, subgrupo",
+          "extra_sql": null,
+          "options": {
+            "groups": [
+              {
+                "label": "Grupo"
+              },
+              {
+                "label": "Subgrupo"
+              }
+            ],
+            "values": [
+              {
+                "label": "Valor",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "% da receita",
+                "fmt": "0.0%"
+              }
+            ],
+            "top": null,
+            "order": "label"
+          }
+        },
+        {
+          "id": "s3",
+          "kind": "section",
+          "title": "3 · Onde agir",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Onde a despesa se concentra e quais projetos dão resultado"
+          }
+        },
+        {
+          "id": "centros",
+          "kind": "bars",
+          "title": "Despesa por centro de custos",
+          "span": 1,
+          "sql": "SELECT centro_custo, -SUM(CASE WHEN grupo_caixa IN ('2 · Despesas (−)') THEN valor END) FROM caixa GROUP BY centro_custo",
+          "extra_sql": null,
+          "options": {
+            "fmt": "R$ #,0",
+            "top": null,
+            "tone": 3,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "projetos",
+          "kind": "bars",
+          "title": "Resultado operacional por projeto",
+          "span": 1,
+          "sql": "SELECT projeto, SUM(CASE WHEN grupo_caixa IN ('1 · Receitas (+)', '2 · Despesas (−)') THEN valor END) FROM caixa GROUP BY projeto",
+          "extra_sql": null,
+          "options": {
+            "fmt": "R$ #,0",
+            "top": null,
+            "tone": 0,
+            "diverging": true,
+            "order": "value"
+          }
+        }
+      ]
+    }
+  ]
+}

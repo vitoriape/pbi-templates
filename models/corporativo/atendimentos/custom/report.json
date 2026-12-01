@@ -1,0 +1,389 @@
+{
+  "title": "Atendimentos",
+  "subtitle": "Atendimento automatizado e humano: volume, serviços, resolução e satisfação",
+  "core": "corporativo",
+  "coreLabel": "Corporativo",
+  "database": "atendimentos",
+  "layout": "lateral",
+  "kicker": "Atendimento ao cliente",
+  "theme": {
+    "light": {
+      "bg": "#f3f5f8",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f6f8fb",
+      "border": "#dfe4ec",
+      "rule": "#b5c0d0",
+      "text": "#132235",
+      "text2": "#47566b",
+      "text3": "#6b788c",
+      "accent": "#133953",
+      "accentSoft": "#e2eaf2",
+      "track": "#e8ecf2"
+    },
+    "dark": {
+      "bg": "#0a131d",
+      "onAccent": "#0a131d",
+      "surface": "#0f1c2a",
+      "surface2": "#142436",
+      "border": "#213449",
+      "rule": "#2d4560",
+      "text": "#e7edf4",
+      "text2": "#a9b8ca",
+      "text3": "#7f90a6",
+      "accent": "#f2b21b",
+      "accentSoft": "#2a2614",
+      "track": "#1b2c40"
+    },
+    "palette": [
+      "#2f6c9e",
+      "#f2b21b",
+      "#7fb0d6",
+      "#e05d5d",
+      "#5bb08a",
+      "#c98c2e",
+      "#8e6bbf",
+      "#9aa9b8"
+    ],
+    "icon": "<rect x='3' y='7' width='18' height='13' rx='2'/><path d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'/><path d='M3 13h18'/>",
+    "chrome": {
+      "banner": "#133953",
+      "band": "#0c2638",
+      "onChrome": "#ffffff",
+      "sidebar": "#133953"
+    },
+    "font": "IBM Plex Sans"
+  },
+  "latest_sql": "SELECT MAX(data) FROM atendimentos",
+  "filters": [
+    {
+      "id": "ano",
+      "label": "Ano",
+      "options_sql": "SELECT strftime('%Y', data) AS y, COUNT(*) FROM tb_atendimentos WHERE data IS NOT NULL GROUP BY y ORDER BY y"
+    },
+    {
+      "id": "bot",
+      "label": "Assistente",
+      "options_sql": "SELECT bot, COUNT(*) FROM tb_atendimentos GROUP BY bot ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "motivo",
+      "label": "Motivo do contato",
+      "options_sql": "SELECT motivo, COUNT(*) FROM tb_contato_inicial GROUP BY motivo ORDER BY COUNT(*) DESC, 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "atendimentos",
+      "sql": "SELECT a.*, c.motivo FROM tb_atendimentos a LEFT JOIN tb_contato_inicial c ON c.id = a.id",
+      "where": {
+        "ano": "strftime('%Y', data)",
+        "bot": "bot",
+        "motivo": "motivo"
+      }
+    },
+    {
+      "name": "contatos",
+      "sql": "SELECT * FROM tb_contato_inicial WHERE id IN (SELECT id FROM atendimentos)",
+      "where": {}
+    },
+    {
+      "name": "interacoes",
+      "sql": "SELECT * FROM tb_interacoes_ia WHERE id IN (SELECT id FROM atendimentos)",
+      "where": {}
+    },
+    {
+      "name": "servicos",
+      "sql": "SELECT * FROM tb_servicos WHERE id IN (SELECT id FROM atendimentos)",
+      "where": {}
+    },
+    {
+      "name": "humano",
+      "sql": "SELECT * FROM tb_atendimento_humano WHERE id IN (SELECT id FROM atendimentos)",
+      "where": {}
+    },
+    {
+      "name": "finais",
+      "sql": "SELECT * FROM tb_contato_final WHERE id IN (SELECT id FROM atendimentos)",
+      "where": {}
+    },
+    {
+      "name": "avaliacoes",
+      "sql": "SELECT * FROM tb_avaliacoes WHERE id IN (SELECT id FROM atendimentos)",
+      "where": {}
+    }
+  ],
+  "pages": [
+    {
+      "name": "Atendimentos",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT (SELECT COUNT(DISTINCT id_cliente) FROM atendimentos), (SELECT COUNT(*) FROM servicos WHERE servico LIKE '%Ocorrência%'), (SELECT COUNT(*) FROM servicos WHERE servico LIKE '%Boleto%'), (SELECT COUNT(*) FROM servicos WHERE servico LIKE '%Saldo%'), (SELECT AVG(tempo_resposta_min) / 60.0 FROM humano), (SELECT COUNT(DISTINCT id_cliente) FROM atendimentos WHERE novo_cliente = 'Sim')",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, COUNT(DISTINCT id_cliente) AS v FROM atendimentos WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, COUNT(*) AS v FROM servicos WHERE data IS NOT NULL AND servico LIKE '%Ocorrência%' GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, COUNT(*) AS v FROM servicos WHERE data IS NOT NULL AND servico LIKE '%Boleto%' GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, COUNT(*) AS v FROM servicos WHERE data IS NOT NULL AND servico LIKE '%Saldo%' GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_resposta) AS INTEGER) AS k, AVG(tempo_resposta_min) / 60.0 AS v FROM humano WHERE data_resposta IS NOT NULL GROUP BY k) ORDER BY i, k",
+          "options": {
+            "items": [
+              {
+                "label": "Clientes atendidos",
+                "fmt": "#,0",
+                "note": "{} pela primeira vez",
+                "note_fmt": "#,0",
+                "icon": "users",
+                "chart": "spark"
+              },
+              {
+                "label": "Ocorrências registradas",
+                "fmt": "#,0",
+                "note": "chamados abertos",
+                "note_fmt": null,
+                "icon": "filter",
+                "chart": "spark"
+              },
+              {
+                "label": "Boletos emitidos",
+                "fmt": "#,0",
+                "note": "segundas vias",
+                "note_fmt": null,
+                "icon": "money",
+                "chart": "spark"
+              },
+              {
+                "label": "Saldos consultados",
+                "fmt": "#,0",
+                "note": "consultas de saldo",
+                "note_fmt": null,
+                "icon": "check",
+                "chart": "spark"
+              },
+              {
+                "label": "Tempo de resposta",
+                "fmt": "#,0.0 h",
+                "note": "atendimento humano, meta 24 h",
+                "note_fmt": null,
+                "icon": "calendar",
+                "chart": "spark"
+              }
+            ]
+          }
+        },
+        {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT COUNT(DISTINCT id_cliente), COUNT(DISTINCT CASE WHEN novo_cliente = 'Sim' THEN id_cliente END) FROM atendimentos) AS x UNION ALL SELECT 1 AS ordem, x.*, NULL FROM (SELECT AVG(resolvido = 'Sim') FROM finais) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL FROM (SELECT AVG(tempo_resposta_min) / 60.0 FROM humano) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT AVG(nota), AVG(nota >= 4) FROM avaliacoes) AS x UNION ALL SELECT 4 AS ordem, x.* FROM (SELECT motivo, COUNT(*) * 1.0 / (SELECT COUNT(*) FROM contatos) FROM contatos GROUP BY motivo ORDER BY 2 DESC LIMIT 1) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "{c} clientes atendidos no período, {n} deles pela primeira vez",
+                "values": [
+                  {
+                    "name": "c",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "n",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "{r} dos clientes que responderam tiveram o problema resolvido",
+                "values": [
+                  {
+                    "name": "r",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "r",
+                  ">=",
+                  0.8
+                ]
+              },
+              {
+                "text": "Tempo médio de resposta do atendimento humano: {t}, contra a meta de 24 h",
+                "values": [
+                  {
+                    "name": "t",
+                    "fmt": "#,0.0 h"
+                  }
+                ],
+                "tone": [
+                  "t",
+                  "<=",
+                  24
+                ]
+              },
+              {
+                "text": "Nota média de {nota} em 5, com {sat} de avaliações 4 ou 5",
+                "values": [
+                  {
+                    "name": "nota",
+                    "fmt": "0.0"
+                  },
+                  {
+                    "name": "sat",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": [
+                  "sat",
+                  ">=",
+                  0.75
+                ]
+              },
+              {
+                "text": "{motivo} é o principal motivo de contato ({share})",
+                "values": [
+                  {
+                    "name": "motivo",
+                    "fmt": null
+                  },
+                  {
+                    "name": "share",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Volume de atendimentos",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Clientes atendidos por mês e quantos saíram com o problema resolvido"
+          }
+        },
+        {
+          "id": "volume",
+          "kind": "timeseries",
+          "title": "Clientes atendidos por mês",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, COUNT(DISTINCT CASE WHEN novo_cliente = 'Sim' THEN id_cliente END), COUNT(DISTINCT id_cliente) - COUNT(DISTINCT CASE WHEN novo_cliente = 'Sim' THEN id_cliente END) FROM atendimentos GROUP BY k",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "Novos",
+                "kind": "bar"
+              },
+              {
+                "name": "Recorrentes",
+                "kind": "bar"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        },
+        {
+          "id": "resolvido",
+          "kind": "donut",
+          "title": "Seu problema foi resolvido?",
+          "span": 1,
+          "sql": "SELECT resolvido, COUNT(*) FROM finais GROUP BY resolvido",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "center": "respostas",
+            "colours": {
+              "Sim": "#2f8f5b",
+              "Não": "#e05d5d"
+            }
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · O que os clientes buscam",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Motivos de contato e como a IA respondeu"
+          }
+        },
+        {
+          "id": "motivos",
+          "kind": "bars",
+          "title": "Motivo do contato",
+          "span": 1,
+          "sql": "SELECT motivo, COUNT(*) FROM contatos GROUP BY motivo",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 0,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "ia",
+          "kind": "bars",
+          "title": "Interações com a IA",
+          "span": 1,
+          "sql": "SELECT tag, COUNT(*) FROM interacoes GROUP BY tag",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 2,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "s3",
+          "kind": "section",
+          "title": "3 · Qualidade do atendimento",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Avaliações dos clientes e tempo de resposta por tipo de atendimento"
+          }
+        },
+        {
+          "id": "avaliacoes",
+          "kind": "bars",
+          "title": "Avaliação do atendimento",
+          "span": 1,
+          "sql": "SELECT avaliacao, COUNT(*) FROM avaliacoes GROUP BY avaliacao",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 1,
+            "diverging": false,
+            "order": "label"
+          }
+        },
+        {
+          "id": "tempo_tipo",
+          "kind": "bullet",
+          "title": "Tempo de resposta por tipo",
+          "span": 1,
+          "sql": "SELECT tipo, AVG(tempo_resposta_min) / 60.0, 24 FROM humano GROUP BY tipo",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0.0 h",
+            "better": "lower",
+            "target_label": "Meta"
+          }
+        }
+      ]
+    }
+  ]
+}

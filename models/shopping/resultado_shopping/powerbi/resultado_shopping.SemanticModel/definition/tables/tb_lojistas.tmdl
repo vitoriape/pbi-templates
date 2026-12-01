@@ -1,0 +1,63 @@
+table tb_lojistas
+	lineageTag: 59c3267d-4287-5c62-8e84-eb17a30673fc
+
+	column id_lojista
+		dataType: int64
+		formatString: #,0
+		lineageTag: b6a13517-d678-5168-90d3-c58b2a580f4f
+		summarizeBy: none
+		sourceColumn: id_lojista
+
+		annotation SummarizationSetBy = Automatic
+
+	column lojista
+		dataType: string
+		lineageTag: d3518fac-e36f-5eaa-9f0f-14a8a1f0acf7
+		summarizeBy: none
+		sourceColumn: lojista
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento
+		dataType: string
+		lineageTag: e9c478ac-861e-58f9-a3c9-7fd2c5963046
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column luc
+		dataType: string
+		lineageTag: 920c50cd-fd97-5e8f-b5f3-9e3a3fc085c2
+		summarizeBy: none
+		sourceColumn: luc
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_m2
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 9a3247db-ca60-5ca0-9ac2-3514fc9a5fd1
+		summarizeBy: sum
+		sourceColumn: area_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column risco
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 3ce9f44f-791d-58a4-98e2-af3afd462973
+		summarizeBy: sum
+		sourceColumn: risco
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_lojistas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_lojistas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_lojista", Int64.Type}, {"lojista", type text}, {"segmento", type text}, {"luc", type text}, {"area_m2", type number}, {"risco", type number}})
+				in
+				    Typed

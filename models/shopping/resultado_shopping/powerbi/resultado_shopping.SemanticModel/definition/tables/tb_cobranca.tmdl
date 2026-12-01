@@ -1,0 +1,56 @@
+table tb_cobranca
+	lineageTag: fab9582b-1f9d-5c21-a913-9f1ddabb8f44
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 69d869ee-3662-50ca-adf4-4c477a745694
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_lojista
+		dataType: int64
+		formatString: #,0
+		lineageTag: 80963c79-958a-5edc-a615-04fb61e0e9af
+		summarizeBy: none
+		sourceColumn: id_lojista
+
+		annotation SummarizationSetBy = Automatic
+
+	column faturado
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 9f8a6e9a-9f53-5f26-a785-7e0d0142c623
+		summarizeBy: sum
+		sourceColumn: faturado
+
+		annotation SummarizationSetBy = Automatic
+
+	column recebido
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: b5a25c90-06e2-5be4-b219-1dcb2784e4f9
+		summarizeBy: sum
+		sourceColumn: recebido
+
+		annotation SummarizationSetBy = Automatic
+
+	column recuperado
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 80bb5ccc-fcc5-5aba-b775-2cbe639cbfec
+		summarizeBy: sum
+		sourceColumn: recuperado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_cobranca = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_cobranca"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"id_lojista", Int64.Type}, {"faturado", type number}, {"recebido", type number}, {"recuperado", type number}})
+				in
+				    Typed

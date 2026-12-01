@@ -1,0 +1,92 @@
+table Medidas
+	lineageTag: c75cb02f-11c9-5a7d-b1f5-c96c5ad1878f
+
+	measure acessos = ```
+			COUNTROWS('tb_acessos')
+			```
+		formatString: #,0
+		lineageTag: 7e6d6942-6db9-5a3f-84ee-49ab27b4bad1
+
+	measure usuarios = ```
+			DISTINCTCOUNT('tb_acessos'[usuario])
+			```
+		formatString: #,0
+		lineageTag: b71c948b-63dd-5dd2-906f-15e216e8c6e1
+
+	measure novos_usuarios = ```
+			VAR _inicio = MIN('calendario'[data])
+			RETURN CALCULATE(DISTINCTCOUNT('tb_acessos'[usuario]), 'tb_acessos'[data_cadastro] >= _inicio)
+			```
+		formatString: #,0
+		lineageTag: 51412c0f-dc09-516a-9ce9-a2d4f601367b
+
+	measure frequencia = ```
+			DIVIDE([acessos], [usuarios])
+			```
+		formatString: #,0.0
+		lineageTag: 9a444e90-93e0-5247-a5b3-830f8790d9a5
+
+	measure populacao = ```
+			SUM('tb_areas'[populacao])
+			```
+		formatString: #,0
+		lineageTag: 7458dd8f-3b80-531d-83e6-c4927cd1a195
+
+	measure penetracao = ```
+			DIVIDE([usuarios], [populacao])
+			```
+		formatString: 0.00%
+		lineageTag: 52642025-d06e-5843-a5bd-2b4faae02ef2
+
+	measure participacao_primaria = ```
+			DIVIDE(CALCULATE([usuarios], 'tb_areas'[zona] = "Primária"), [usuarios])
+			```
+		formatString: 0%
+		lineageTag: 397b55a3-458a-5358-a2be-5276ee04f083
+
+	measure participacao_maior_faixa = ```
+			DIVIDE(MAXX(VALUES('tb_acessos'[faixa_etaria]), [usuarios]), [usuarios])
+			```
+		formatString: 0%
+		lineageTag: ff11c727-f7c0-5cdf-b40c-c31cdd4a68be
+
+	measure insight_destaques_1 = ```
+			"• " & FORMAT([usuarios], "#,0") & " usuários únicos no período, " & FORMAT([novos_usuarios], "#,0") & " deles conectados pela primeira vez"
+			```
+		displayFolder: Insights
+		lineageTag: 0de35724-ade5-54ae-b584-7c1c88a89321
+
+	measure insight_destaques_2 = ```
+			IF([participacao_primaria] >= 0.5, "✔ ", "⚠ ") & "A zona primária concentra " & FORMAT([participacao_primaria], "0%") & " do público"
+			```
+		displayFolder: Insights
+		lineageTag: 60c6c9bb-33a7-5d6b-a1a7-dfe457ab2c9a
+
+	measure insight_destaques_3 = ```
+			"• " & "Público predominante: " & MAXX(TOPN(1, FILTER(VALUES('tb_acessos'[faixa_etaria]), NOT ISBLANK([usuarios])), [usuarios], DESC), 'tb_acessos'[faixa_etaria]) & " anos, " & FORMAT([participacao_maior_faixa], "0%") & " dos usuários"
+			```
+		displayFolder: Insights
+		lineageTag: bff60b3a-3373-5943-8c50-6a5a0952ee94
+
+	measure insight_destaques_4 = ```
+			"• " & "Pico de conexões às " & FORMAT(MAXX(TOPN(1, FILTER(VALUES('tb_acessos'[hora]), NOT ISBLANK([acessos])), [acessos], DESC), 'tb_acessos'[hora]), "00") & "h; " & MAXX(TOPN(1, FILTER(VALUES('tb_areas'[cidade]), NOT ISBLANK([penetracao])), [penetracao], DESC), 'tb_areas'[cidade]) & " tem a maior penetração (" & FORMAT(MAXX(VALUES('tb_areas'[cidade]), [penetracao]), "0.00%") & " da população)"
+			```
+		displayFolder: Insights
+		lineageTag: e1857de0-f927-593f-8037-9db7e0fd7e2e
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: a618e61b-727b-57ca-a94d-090b608d80d8
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

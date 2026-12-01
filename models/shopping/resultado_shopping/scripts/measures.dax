@@ -1,0 +1,93 @@
+// Resultado do Shopping: DAX of the Power BI model.
+
+// Calculated table calendario
+calendario =
+VAR _inicio = DATE(YEAR(MIN('tb_resultado'[data])), 1, 1)
+VAR _fim = DATE(YEAR(MAX('tb_resultado'[data])), 12, 31)
+RETURN
+    SELECTCOLUMNS(
+        CALENDAR(_inicio, _fim),
+        "data", [Date],
+        "ano", YEAR([Date]),
+        "mes_num", MONTH([Date]),
+        "mes", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3),
+        "ano_mes_num", YEAR([Date]) * 100 + MONTH([Date]),
+        "mes_ano", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3) & "/" & RIGHT(YEAR([Date]), 2)
+    )
+
+[receita] =  // format: R$ #,0
+CALCULATE(SUM('tb_resultado'[receita]), 'tb_resultado'[cenario] = "Real")
+
+[despesa] =  // format: R$ #,0
+CALCULATE(SUM('tb_resultado'[despesa]), 'tb_resultado'[cenario] = "Real")
+
+[noi] =  // format: R$ #,0
+[receita] - [despesa]
+
+[receita_meta] =  // format: R$ #,0
+CALCULATE(SUM('tb_resultado'[receita]), 'tb_resultado'[cenario] = "Meta")
+
+[despesa_meta] =  // format: R$ #,0
+CALCULATE(SUM('tb_resultado'[despesa]), 'tb_resultado'[cenario] = "Meta")
+
+[noi_meta] =  // format: R$ #,0
+[receita_meta] - [despesa_meta]
+
+[margem_noi] =  // format: 0.0%
+DIVIDE([noi], [receita])
+
+[atingimento_noi] =  // format: 0%
+DIVIDE([noi], [noi_meta])
+
+[noi_ano_anterior] =  // format: R$ #,0
+CALCULATE([noi], DATEADD('calendario'[data], -1, YEAR))
+
+[faturado] =  // format: R$ #,0
+SUM('tb_cobranca'[faturado])
+
+[em_aberto] =  // format: R$ #,0
+SUM('tb_cobranca'[faturado]) - SUM('tb_cobranca'[recebido])
+
+[em_aberto_liquido] =  // format: R$ #,0
+[em_aberto] - SUM('tb_cobranca'[recuperado])
+
+[inad_bruta] =  // format: 0.0%
+DIVIDE([em_aberto], [faturado])
+
+[inad_liquida] =  // format: 0.0%
+DIVIDE([em_aberto_liquido], [faturado])
+
+[meta_inad_liquida] =  // format: 0%
+0.04
+
+[energia] =  // format: #,0 kWh
+CALCULATE(SUM('tb_consumo'[quantidade]), 'tb_consumo'[utilidade] = "Energia", 'tb_consumo'[cenario] = "Real")
+
+[energia_meta] =  // format: #,0 kWh
+CALCULATE(SUM('tb_consumo'[quantidade]), 'tb_consumo'[utilidade] = "Energia", 'tb_consumo'[cenario] = "Meta")
+
+[agua] =  // format: #,0 m³
+CALCULATE(SUM('tb_consumo'[quantidade]), 'tb_consumo'[utilidade] = "Água", 'tb_consumo'[cenario] = "Real")
+
+[agua_meta] =  // format: #,0 m³
+CALCULATE(SUM('tb_consumo'[quantidade]), 'tb_consumo'[utilidade] = "Água", 'tb_consumo'[cenario] = "Meta")
+
+[energia_vs_meta] =  // format: 0%
+DIVIDE([energia], [energia_meta])
+
+[agua_vs_meta] =  // format: 0%
+DIVIDE([agua], [agua_meta])
+
+// ---- Insights
+
+[insight_destaques_1] =
+IF([atingimento_noi] >= 1, "✔ ", "⚠ ") & "NOI de " & FORMAT([noi], "R$ #,0") & ", " & FORMAT([atingimento_noi], "0%") & " da meta, com margem de " & FORMAT([margem_noi], "0.0%")
+
+[insight_destaques_2] =
+IF([inad_liquida] <= 0.04, "✔ ", "⚠ ") & "Inadimplência líquida de " & FORMAT([inad_liquida], "0.0%") & ", contra a meta de até 4%; a bruta está em " & FORMAT([inad_bruta], "0.0%")
+
+[insight_destaques_3] =
+"• " & MAXX(TOPN(1, FILTER(VALUES('tb_lojistas'[lojista]), NOT ISBLANK([em_aberto_liquido])), [em_aberto_liquido], DESC), 'tb_lojistas'[lojista]) & " é o maior ofensor, com " & FORMAT(MAXX(VALUES('tb_lojistas'[lojista]), [em_aberto_liquido]), "R$ #,0") & " em aberto"
+
+[insight_destaques_4] =
+IF([energia_vs_meta] <= 1, "✔ ", "⚠ ") & "Consumo de energia em " & FORMAT([energia_vs_meta], "0%") & " da meta e de água em " & FORMAT([agua_vs_meta], "0%")

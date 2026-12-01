@@ -1,0 +1,75 @@
+// Folha de Obra: DAX of the Power BI model.
+
+// Calculated table calendario
+calendario =
+VAR _inicio = DATE(YEAR(MIN('tb_folha'[semana])), 1, 1)
+VAR _fim = DATE(YEAR(MAX('tb_folha'[semana])), 12, 31)
+RETURN
+    SELECTCOLUMNS(
+        CALENDAR(_inicio, _fim),
+        "data", [Date],
+        "ano", YEAR([Date]),
+        "mes_num", MONTH([Date]),
+        "mes", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3),
+        "ano_mes_num", YEAR([Date]) * 100 + MONTH([Date]),
+        "mes_ano", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3) & "/" & RIGHT(YEAR([Date]), 2)
+    )
+
+[total_geral] =  // format: R$ #,0
+SUM('tb_folha'[total])
+
+[mao_de_obra] =  // format: R$ #,0
+SUM('tb_folha'[total_diaria]) + SUM('tb_folha'[hora_extra])
+
+[demais_custos] =  // format: R$ #,0
+[total_geral] - [mao_de_obra]
+
+[dias_trabalhados] =  // format: #,0
+SUM('tb_folha'[dias_trabalhados])
+
+[custo_medio_dia] =  // format: R$ #,0.00
+DIVIDE([mao_de_obra], [dias_trabalhados])
+
+[colaboradores] =  // format: #,0
+DISTINCTCOUNT('tb_folha'[colaborador])
+
+[material] =  // format: R$ #,0
+SUM('tb_folha'[material])
+
+[alimentacao] =  // format: R$ #,0
+SUM('tb_folha'[alimentacao])
+
+[combustivel] =  // format: R$ #,0
+SUM('tb_folha'[combustivel])
+
+[impostos] =  // format: R$ #,0
+SUM('tb_folha'[impostos])
+
+[hora_extra] =  // format: R$ #,0
+SUM('tb_folha'[hora_extra])
+
+[pct_hora_extra] =  // format: 0.0%
+DIVIDE([hora_extra], [mao_de_obra])
+
+[limite_hora_extra] =  // format: 0%
+0.08
+
+[pct_mao_de_obra] =  // format: 0%
+DIVIDE([mao_de_obra], [total_geral])
+
+[participacao_maior_funcao] =  // format: 0%
+DIVIDE(MAXX(VALUES('tb_folha'[funcao]), [mao_de_obra]), [mao_de_obra])
+
+// ---- Insights
+
+[insight_destaques_1] =
+"• " & "Custo total de " & FORMAT([total_geral], "R$ #,0") & ", com " & FORMAT([pct_mao_de_obra], "0%") & " em mão de obra"
+
+[insight_destaques_2] =
+IF([pct_hora_extra] <= 0.08, "✔ ", "⚠ ") & "Hora extra em " & FORMAT([pct_hora_extra], "0.0%") & " da mão de obra, contra o limite de 8%"
+
+[insight_destaques_3] =
+"• " & MAXX(TOPN(1, FILTER(VALUES('tb_folha'[projeto]), NOT ISBLANK([total_geral])), [total_geral], DESC), 'tb_folha'[projeto]) & " é o projeto de maior custo: " & FORMAT(MAXX(VALUES('tb_folha'[projeto]), [total_geral]), "R$ #,0")
+
+[insight_destaques_4] =
+"• " & MAXX(TOPN(1, FILTER(VALUES('tb_folha'[funcao]), NOT ISBLANK([mao_de_obra])), [mao_de_obra], DESC), 'tb_folha'[funcao]) & " concentra " & FORMAT([participacao_maior_funcao], "0%") & " da mão de obra"

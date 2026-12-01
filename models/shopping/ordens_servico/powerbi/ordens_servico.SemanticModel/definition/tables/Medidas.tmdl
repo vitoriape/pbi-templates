@@ -1,0 +1,111 @@
+table Medidas
+	lineageTag: 0e3291dd-4678-57d1-a486-706021c34bb8
+
+	measure os = ```
+			COUNTROWS('tb_os')
+			```
+		formatString: #,0
+		lineageTag: a3ee9946-1f19-5bc9-bc31-299ec5f67ed4
+
+	measure em_aberto = ```
+			CALCULATE([os], 'tb_os'[status] IN {"Aberta", "Em execução"})
+			```
+		formatString: #,0
+		lineageTag: 1127bf56-fe7e-5a51-aa2c-47c54f89193d
+
+	measure concluidas = ```
+			CALCULATE([os], 'tb_os'[status] = "Concluída")
+			```
+		formatString: #,0
+		lineageTag: 097bb5ba-eb0b-56b3-a61f-14448b2efbf2
+
+	measure no_prazo = ```
+			DIVIDE(COUNTROWS(FILTER('tb_os', 'tb_os'[status] = "Concluída" && 'tb_os'[dt_conclusao] <= 'tb_os'[dt_prazo])), [concluidas])
+			```
+		formatString: 0.0%
+		lineageTag: ea6cb0fa-d53f-5b7d-8867-4204cef0e919
+
+	measure meta_no_prazo = ```
+			0.9
+			```
+		formatString: 0%
+		lineageTag: a7cac744-f221-5470-bb92-d6cd5d857066
+
+	measure atrasadas = ```
+			VAR _ref = CALCULATE(MAX('tb_os'[dt_cadastro]), REMOVEFILTERS())
+			RETURN COUNTROWS(FILTER('tb_os', 'tb_os'[status] IN {"Aberta", "Em execução"} && 'tb_os'[dt_prazo] < _ref))
+			```
+		formatString: #,0
+		lineageTag: 41158248-daf4-5dcb-b2f8-6a1ad2a293c0
+
+	measure prazo_medio = ```
+			AVERAGEX(FILTER('tb_os', 'tb_os'[status] = "Concluída"), 'tb_os'[dt_conclusao] - 'tb_os'[dt_inicio])
+			```
+		formatString: #,0.0 dias
+		lineageTag: fe27ce69-966b-5adc-8d7f-76c93d5691f5
+
+	measure dias_atraso = ```
+			VAR _ref = CALCULATE(MAX('tb_os'[dt_cadastro]), REMOVEFILTERS())
+			RETURN MAXX(FILTER('tb_os', 'tb_os'[status] IN {"Aberta", "Em execução"}), INT(_ref - 'tb_os'[dt_prazo]))
+			```
+		formatString: #,0
+		lineageTag: bacca7b3-d5d5-598f-bdae-f89e6ce48fb6
+
+	measure autorizados = ```
+			COUNTROWS('tb_os_autorizados')
+			```
+		formatString: #,0
+		lineageTag: 3d7ee42a-0498-578a-9b30-6ad5b1c259c2
+
+	measure duracao_prevista = ```
+			AVERAGEX('tb_os', 'tb_os'[dt_prazo] - 'tb_os'[dt_inicio])
+			```
+		formatString: #,0
+		lineageTag: 69c3534b-4082-552d-af1b-a787e4efdc37
+
+	measure participacao_maior_setor = ```
+			DIVIDE(MAXX(VALUES('tb_os'[setor]), [os]), [os])
+			```
+		formatString: 0%
+		lineageTag: a71be565-5e10-5493-83b9-5d5230181923
+
+	measure insight_destaques_1 = ```
+			"• " & FORMAT([os], "#,0") & " ordens de serviço no período: " & FORMAT([concluidas], "#,0") & " concluídas e " & FORMAT([em_aberto], "#,0") & " em aberto"
+			```
+		displayFolder: Insights
+		lineageTag: 83db4830-80bf-5db9-a647-969f9f224089
+
+	measure insight_destaques_2 = ```
+			IF([no_prazo] >= 0.9, "✔ ", "⚠ ") & FORMAT([no_prazo], "0.0%") & " das OS concluídas dentro do prazo, contra a meta de 90%"
+			```
+		displayFolder: Insights
+		lineageTag: b052e54c-b89c-5392-90ce-44076a9fc979
+
+	measure insight_destaques_3 = ```
+			IF([atrasadas] <= 0, "✔ ", "⚠ ") & FORMAT([atrasadas], "#,0") & " OS em aberto já passaram do prazo"
+			```
+		displayFolder: Insights
+		lineageTag: 93f346ba-ceb2-50d1-a234-3696c3a5647e
+
+	measure insight_destaques_4 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_os'[setor]), NOT ISBLANK([os])), [os], DESC), 'tb_os'[setor]) & " concentra " & FORMAT([participacao_maior_setor], "0%") & " das OS; " & MAXX(TOPN(1, FILTER(VALUES('tb_os'[prestador]), NOT ISBLANK([os])), [os], DESC), 'tb_os'[prestador]) & " é o prestador mais acionado"
+			```
+		displayFolder: Insights
+		lineageTag: b870e356-d575-5bda-975b-b2ed638fc71c
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 7b5cba0b-bf77-5440-a754-b896cc114306
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

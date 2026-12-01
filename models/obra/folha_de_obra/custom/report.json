@@ -280,7 +280,8 @@
             "fmt": "R$ #,0",
             "top": null,
             "tone": 0,
-            "diverging": false
+            "diverging": false,
+            "order": "value"
           }
         },
         {
@@ -294,7 +295,8 @@
             "fmt": "R$ #,0",
             "top": null,
             "tone": 1,
-            "diverging": false
+            "diverging": false,
+            "order": "value"
           }
         },
         {

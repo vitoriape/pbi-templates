@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\models\shopping\resultado_shopping" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cd6588b1-87d5-5866-a7ca-a161baf8d3f3
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\resultado_shopping.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: f0055a56-7ef8-5b41-a387-72b062ac36b3
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM tb_lojistas LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\resultado_shopping.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: 8584a869-c08c-59e2-9024-c0d6e5b60716
+
+	annotation PBI_ResultType = Function

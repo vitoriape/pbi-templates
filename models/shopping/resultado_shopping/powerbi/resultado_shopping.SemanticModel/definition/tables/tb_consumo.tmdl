@@ -1,0 +1,54 @@
+table tb_consumo
+	lineageTag: 4245d9c1-bd3d-5fff-99a5-549c3332471d
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: eaec7597-2de0-5843-914a-8e2d21dbb97a
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column utilidade
+		dataType: string
+		lineageTag: 807e29ab-baaa-5cdb-94c4-b45f827bf152
+		summarizeBy: none
+		sourceColumn: utilidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column cenario
+		dataType: string
+		lineageTag: 8b65280c-59f5-5a36-95ec-3d0121e9bde2
+		summarizeBy: none
+		sourceColumn: cenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade
+		dataType: double
+		formatString: #,0
+		lineageTag: d1186ee3-925a-50d3-92de-1191c1ef151e
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: c7c0ad3b-50df-5161-822e-fbca179922a6
+		summarizeBy: sum
+		sourceColumn: custo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_consumo = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_consumo"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"utilidade", type text}, {"cenario", type text}, {"quantidade", type number}, {"custo", type number}})
+				in
+				    Typed

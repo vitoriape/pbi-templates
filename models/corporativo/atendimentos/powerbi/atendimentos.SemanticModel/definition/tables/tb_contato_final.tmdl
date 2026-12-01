@@ -1,0 +1,37 @@
+table tb_contato_final
+	lineageTag: 75f0bd35-a880-50fe-b620-5060886bbfe3
+
+	column id
+		dataType: int64
+		formatString: #,0
+		lineageTag: aa7507a0-654e-5238-bd68-7b9641665adf
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolvido
+		dataType: string
+		lineageTag: 6aa0d12e-aace-5d3c-8422-cc3134ade228
+		summarizeBy: none
+		sourceColumn: resolvido
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 6d049725-b92f-5fb2-964c-e82695a02b28
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_contato_final = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_contato_final"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id", Int64.Type}, {"resolvido", type text}, {"data", type date}})
+				in
+				    Typed

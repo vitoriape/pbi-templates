@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\models\shopping\publico_wifi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cf794cc5-8993-59e5-b99d-3e3bed982732
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\publico_wifi.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: ad39fed5-97d8-5ae9-a111-c22f6e60cd72
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM tb_areas LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\publico_wifi.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: 2eac1941-0b2b-524c-9e88-498ff1660be9
+
+	annotation PBI_ResultType = Function

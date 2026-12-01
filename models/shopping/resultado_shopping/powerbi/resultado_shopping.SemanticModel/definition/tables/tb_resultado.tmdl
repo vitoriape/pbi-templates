@@ -1,0 +1,46 @@
+table tb_resultado
+	lineageTag: 752c34a3-8ac4-57fa-b561-cac2c4cbc6fe
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 6759c127-f3bd-52d6-9a89-f3e4156bfb49
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column cenario
+		dataType: string
+		lineageTag: fa6f3258-fbbf-5d20-801c-cfac992c5fdf
+		summarizeBy: none
+		sourceColumn: cenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column receita
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 01d1fae4-8c8c-51bc-beef-1076a77a9845
+		summarizeBy: sum
+		sourceColumn: receita
+
+		annotation SummarizationSetBy = Automatic
+
+	column despesa
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: a3d7bed4-485f-5485-a7e8-2771346f1293
+		summarizeBy: sum
+		sourceColumn: despesa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_resultado = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_resultado"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"cenario", type text}, {"receita", type number}, {"despesa", type number}})
+				in
+				    Typed

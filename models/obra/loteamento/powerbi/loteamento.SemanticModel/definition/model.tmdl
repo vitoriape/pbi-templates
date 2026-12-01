@@ -10,4 +10,6 @@ ref table calendario
 ref table tb_lotes
 ref table tb_areas
 ref table tb_loteamentos
+ref table tb_vendas
+ref table tb_recebiveis
 ref table Medidas

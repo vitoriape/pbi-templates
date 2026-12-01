@@ -1,0 +1,45 @@
+table tb_contato_inicial
+	lineageTag: e34f03bc-e864-5d2b-b1a5-39b5fed0d357
+
+	column id
+		dataType: int64
+		formatString: #,0
+		lineageTag: f8510aa0-0912-52cf-ac0c-76b3a087da13
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column motivo
+		dataType: string
+		lineageTag: 8e7124e9-635b-5426-87cd-10c581abfb01
+		summarizeBy: none
+		sourceColumn: motivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column menu
+		dataType: string
+		lineageTag: 929fade9-6d07-5a35-9f68-c326d132a4f2
+		summarizeBy: none
+		sourceColumn: menu
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 45a48802-db4a-5f1e-8ce7-1df74b6fa25b
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_contato_inicial = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_contato_inicial"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id", Int64.Type}, {"motivo", type text}, {"menu", type text}, {"data", type date}})
+				in
+				    Typed

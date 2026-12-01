@@ -333,7 +333,8 @@
             "fmt": "#,0",
             "top": null,
             "tone": 6,
-            "diverging": false
+            "diverging": false,
+            "order": "value"
           }
         },
         {

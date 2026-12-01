@@ -13,6 +13,8 @@
 - [Departamento Pessoal](#departamento-pessoal)
 - [Obra](#obra)
 - [Vendas](#vendas)
+- [Shopping Center](#shopping-center)
+- [Corporativo](#corporativo)
 
 </details>
 
@@ -47,9 +49,14 @@ Reports follow three frames, chosen by who reads them:
 | Agro | Resultado da Estação de Monta | Operacional | 1 | tb_estacoes, tb_matrizes, tb_estacao, tb_partos |
 | Departamento Pessoal | Headcount | Painel | 2 | tb_colaboradores |
 | Obra | Folha de Obra | Operacional | 2 | tb_folha |
-| Obra | Loteamento | Resultado | 1 | tb_lotes, tb_areas, tb_loteamentos |
+| Obra | Loteamento | Resultado | 2 | tb_lotes, tb_areas, tb_loteamentos, tb_vendas, tb_recebiveis |
 | Vendas | Balanço Anual de Vendas | Painel | 1 | tb_produtos, tb_lojas, tb_vendas, tb_metas |
 | Vendas | Análise de Varejo | Painel | 2 | d_produtos, d_lojas, d_promocoes, f_vendas |
+| Shopping Center | Resultado do Shopping | Resultado | 1 | tb_lojistas, tb_resultado, tb_cobranca, tb_consumo |
+| Shopping Center | Público do Wi-Fi | Painel | 1 | tb_areas, tb_acessos |
+| Shopping Center | Ordens de Serviço | Operacional | 2 | tb_os, tb_os_autorizados |
+| Corporativo | Atendimentos | Painel | 1 | tb_atendimentos, tb_contato_inicial, tb_interacoes_ia, tb_servicos, tb_atendimento_humano, tb_contato_final, tb_avaliacoes |
+| Corporativo | Demonstrativo de Resultado | Resultado | 1 | tb_caixa |
 
 ## Architecture
 
@@ -97,6 +104,9 @@ models/<core>/<project>/
 │   ├── <project>.Report/          report pages and theme
 │   ├── connection.pq              the Power Query (M) connection script
 │   └── set-path.ps1               points the connection at this project folder
+├── scripts/
+│   ├── schema.sql                 the model as SQLite DDL, with its relationships
+│   └── measures.dax               every DAX measure of the Power BI model
 ├── custom/
 │   ├── server.py                  local server: page, filters and queries
 │   ├── report.json                frame, pages, visuals, filters and the SQL behind each visual
@@ -469,7 +479,7 @@ erDiagram
 </details>
 
 <details>
-<summary><strong>Loteamento</strong> · Resultado · Land subdivision results: lots and common areas on the municipal subdivision layer, sales pace against target and stock.</summary>
+<summary><strong>Loteamento</strong> · Resultado · Land subdivision results: lots and common areas on the municipal subdivision layer, sales pace against target and stock, buyer profile, brokers, payment plans and receivables.</summary>
 
 <br>
 
@@ -484,11 +494,17 @@ erDiagram
 
 <img src="models/obra/loteamento/images/1-loteamento.png" alt="Loteamento: Loteamento" width="100%">
 
-**Data model:** `calendario` (DAX) · `tb_lotes` (50) · `tb_areas` (6) · `tb_loteamentos` (286)
+**Comercialização**
+
+<img src="models/obra/loteamento/images/2-comercializacao.png" alt="Loteamento: Comercialização" width="100%">
+
+**Data model:** `calendario` (DAX) · `tb_lotes` (50) · `tb_areas` (6) · `tb_loteamentos` (286) · `tb_vendas` (26) · `tb_recebiveis` (1.656)
 
 ```mermaid
 erDiagram
     calendario ||--o{ tb_lotes : "data_venda = data"
+    tb_lotes ||--o{ tb_vendas : "lote"
+    tb_lotes ||--o{ tb_recebiveis : "lote"
     calendario {
         date data
         int ano
@@ -529,9 +545,32 @@ erDiagram
         int lotes_cadastro
         string poligono
     }
+    tb_vendas {
+        string lote
+        date data_venda
+        string tipo_pessoa
+        string sexo
+        string faixa_renda
+        string setor_economico
+        string cidade_comprador
+        string imobiliaria
+        string corretor
+        string plano
+        int parcelas
+        float valor_ato
+        float valor_parcela
+    }
+    tb_recebiveis {
+        string lote
+        int parcela
+        date vencimento
+        int ano
+        float valor
+        string situacao
+    }
 ```
 
-**Measures:** `lotes`, `vendidos`, `disponiveis`, `pct_vendido`, `vgv`, `vgv_vendido`, `area_total`, `area_media`, `valor_m2_medio`, `ticket_medio`, `vgv_disponivel`, `absorcao_acumulada`, `meta_absorcao`, `reservados`, `vgv_reservado`, `estoque`, `meta_absorcao_hoje`, `desvio_absorcao`, `ritmo_mensal`, `meses_para_vender`
+**Measures:** `lotes`, `vendidos`, `disponiveis`, `pct_vendido`, `vgv`, `vgv_vendido`, `area_total`, `area_media`, `valor_m2_medio`, `ticket_medio`, `vgv_disponivel`, `absorcao_acumulada`, `meta_absorcao`, `reservados`, `vgv_reservado`, `estoque`, `meta_absorcao_hoje`, `desvio_absorcao`, `ritmo_mensal`, `meses_para_vender`, `compradores`, `valor_ato`, `parcela_media`, `prazo_medio`, `vendas_financiadas`, `recebido`, `a_receber`, `em_atraso`, `recebiveis`, `inadimplencia`
 
 > Lots are synthetic, laid out inside the registered boundary of subdivision 62 of the municipal subdivision layer (`tb_loteamentos`, the KML used as the map's reference layer), as many as its record lists.
 
@@ -680,6 +719,327 @@ erDiagram
 ```
 
 **Measures:** `vendas_brutas`, `descontos`, `vendas_liquidas`, `custo`, `margem`, `margem_pct`, `unidades`, `preco_medio`, `vendas_ano_anterior`, `vendas_ultimo_ano`, `vendas_ano_base`, `var_ano_anterior`, `pct_promocao`, `participacao_maior_regiao`, `margem_com_promocao`, `margem_sem_promocao`, `diferenca_margem_promocao`
+
+</details>
+
+## Shopping Center
+
+<details>
+<summary><strong>Resultado do Shopping</strong> · Resultado · Shopping center result: NOI against target, gross and net delinquency with the largest offenders, and utilities against target.</summary>
+
+<br>
+
+| Version | Folder | Open |
+| --- | --- | --- |
+| Custom | [`custom/`](models/shopping/resultado_shopping/custom/) | `python models/shopping/resultado_shopping/custom/server.py` |
+| Power BI | [`powerbi/`](models/shopping/resultado_shopping/powerbi/) | run `set-path.ps1`, then open `resultado_shopping.pbip` |
+
+**Filters:** Ano, Segmento
+
+**Resultado**
+
+<img src="models/shopping/resultado_shopping/images/1-resultado.png" alt="Resultado do Shopping: Resultado" width="100%">
+
+**Data model:** `calendario` (DAX) · `tb_lojistas` (60) · `tb_resultado` (48) · `tb_cobranca` (1.440) · `tb_consumo` (96)
+
+```mermaid
+erDiagram
+    calendario ||--o{ tb_resultado : "data"
+    calendario ||--o{ tb_cobranca : "data"
+    tb_lojistas ||--o{ tb_cobranca : "id_lojista"
+    calendario ||--o{ tb_consumo : "data"
+    calendario {
+        date data
+        int ano
+        int mes_num
+        string mes
+        int ano_mes_num
+        string mes_ano
+    }
+    tb_lojistas {
+        int id_lojista
+        string lojista
+        string segmento
+        string luc
+        float area_m2
+        float risco
+    }
+    tb_resultado {
+        date data
+        string cenario
+        float receita
+        float despesa
+    }
+    tb_cobranca {
+        date data
+        int id_lojista
+        float faturado
+        float recebido
+        float recuperado
+    }
+    tb_consumo {
+        date data
+        string utilidade
+        string cenario
+        float quantidade
+        float custo
+    }
+```
+
+**Measures:** `receita`, `despesa`, `noi`, `receita_meta`, `despesa_meta`, `noi_meta`, `margem_noi`, `atingimento_noi`, `noi_ano_anterior`, `faturado`, `em_aberto`, `em_aberto_liquido`, `inad_bruta`, `inad_liquida`, `meta_inad_liquida`, `energia`, `energia_meta`, `agua`, `agua_meta`, `energia_vs_meta`, `agua_vs_meta`
+
+</details>
+
+<details>
+<summary><strong>Público do Wi-Fi</strong> · Painel · Wi-Fi audience: unique and new users, age, sex and device, catchment areas on a map with penetration, and visit times.</summary>
+
+<br>
+
+| Version | Folder | Open |
+| --- | --- | --- |
+| Custom | [`custom/`](models/shopping/publico_wifi/custom/) | `python models/shopping/publico_wifi/custom/server.py` |
+| Power BI | [`powerbi/`](models/shopping/publico_wifi/powerbi/) | run `set-path.ps1`, then open `publico_wifi.pbip` |
+
+**Filters:** Ano, Zona, Sexo, Aparelho
+
+**Público**
+
+<img src="models/shopping/publico_wifi/images/1-publico.png" alt="Público do Wi-Fi: Público" width="100%">
+
+**Data model:** `calendario` (DAX) · `tb_areas` (10) · `tb_acessos` (47.038)
+
+```mermaid
+erDiagram
+    tb_areas ||--o{ tb_acessos : "id_area"
+    calendario ||--o{ tb_acessos : "data"
+    calendario {
+        date data
+        int ano
+        int mes_num
+        string mes
+        int ano_mes_num
+        string mes_ano
+    }
+    tb_areas {
+        string id_area
+        string area
+        string cidade
+        string zona
+        int populacao
+        float latitude
+        float longitude
+    }
+    tb_acessos {
+        int id_acesso
+        date data
+        int hora
+        string usuario
+        date data_cadastro
+        string sexo
+        string faixa_etaria
+        string aparelho
+        string id_area
+    }
+```
+
+**Measures:** `acessos`, `usuarios`, `novos_usuarios`, `frequencia`, `populacao`, `penetracao`, `participacao_primaria`, `participacao_maior_faixa`
+
+> Users are pseudonymous identifiers; no personal document is stored.
+
+</details>
+
+<details>
+<summary><strong>Ordens de Serviço</strong> · Operacional · Work orders: volume and status, on-time completion by sector against target, late orders to act on, and authorised people.</summary>
+
+<br>
+
+| Version | Folder | Open |
+| --- | --- | --- |
+| Custom | [`custom/`](models/shopping/ordens_servico/custom/) | `python models/shopping/ordens_servico/custom/server.py` |
+| Power BI | [`powerbi/`](models/shopping/ordens_servico/powerbi/) | run `set-path.ps1`, then open `ordens_servico.pbip` |
+
+**Filters:** Ano, Setor, Status, Tipo de serviço
+
+**Ordens de serviço**
+
+<img src="models/shopping/ordens_servico/images/1-ordens-de-servico.png" alt="Ordens de Serviço: Ordens de serviço" width="100%">
+
+**Pessoas autorizadas**
+
+<img src="models/shopping/ordens_servico/images/2-pessoas-autorizadas.png" alt="Ordens de Serviço: Pessoas autorizadas" width="100%">
+
+**Data model:** `calendario` (DAX) · `tb_os` (1.900) · `tb_os_autorizados` (4.780)
+
+```mermaid
+erDiagram
+    calendario ||--o{ tb_os : "dt_cadastro = data"
+    tb_os ||--o{ tb_os_autorizados : "id_os"
+    calendario {
+        date data
+        int ano
+        int mes_num
+        string mes
+        int ano_mes_num
+        string mes_ano
+    }
+    tb_os {
+        string id_os
+        string tipo
+        string prestador
+        string setor
+        string lojista
+        date dt_cadastro
+        date dt_inicio
+        date dt_prazo
+        date dt_conclusao
+        string status
+    }
+    tb_os_autorizados {
+        string id_os
+        string nome
+        string documento
+        string prestador
+    }
+```
+
+**Measures:** `os`, `em_aberto`, `concluidas`, `no_prazo`, `meta_no_prazo`, `atrasadas`, `prazo_medio`, `dias_atraso`, `autorizados`, `duracao_prevista`, `participacao_maior_setor`
+
+> People and documents are fictitious and masked; no real identification is stored.
+
+</details>
+
+## Corporativo
+
+<details>
+<summary><strong>Atendimentos</strong> · Painel · Customer service: clients served, cases, payment slips and balances against the previous month, human response time, resolution, ratings, contact reasons and AI interactions.</summary>
+
+<br>
+
+| Version | Folder | Open |
+| --- | --- | --- |
+| Custom | [`custom/`](models/corporativo/atendimentos/custom/) | `python models/corporativo/atendimentos/custom/server.py` |
+| Power BI | [`powerbi/`](models/corporativo/atendimentos/powerbi/) | run `set-path.ps1`, then open `atendimentos.pbip` |
+
+**Filters:** Ano, Assistente, Motivo do contato
+
+**Atendimentos**
+
+<img src="models/corporativo/atendimentos/images/1-atendimentos.png" alt="Atendimentos: Atendimentos" width="100%">
+
+**Data model:** `calendario` (DAX) · `tb_atendimentos` (14.000) · `tb_contato_inicial` (14.000) · `tb_interacoes_ia` (28.113) · `tb_servicos` (11.926) · `tb_atendimento_humano` (2.572) · `tb_contato_final` (10.042) · `tb_avaliacoes` (4.514)
+
+```mermaid
+erDiagram
+    tb_atendimentos ||--o{ tb_contato_inicial : "id"
+    tb_atendimentos ||--o{ tb_interacoes_ia : "id"
+    tb_atendimentos ||--o{ tb_servicos : "id"
+    tb_atendimentos ||--o{ tb_atendimento_humano : "id"
+    tb_atendimentos ||--o{ tb_contato_final : "id"
+    tb_atendimentos ||--o{ tb_avaliacoes : "id"
+    calendario ||--o{ tb_atendimentos : "data"
+    calendario {
+        date data
+        int ano
+        int mes_num
+        string mes
+        int ano_mes_num
+        string mes_ano
+    }
+    tb_atendimentos {
+        int id
+        string id_cliente
+        string bot
+        date data
+        string novo_cliente
+    }
+    tb_contato_inicial {
+        int id
+        string motivo
+        string menu
+        date data
+    }
+    tb_interacoes_ia {
+        int id
+        string tag
+        date data
+    }
+    tb_servicos {
+        int id
+        string servico
+        date data
+    }
+    tb_atendimento_humano {
+        int id
+        string tipo
+        float tempo_resposta_min
+        date data_resposta
+    }
+    tb_contato_final {
+        int id
+        string resolvido
+        date data
+    }
+    tb_avaliacoes {
+        int id
+        int nota
+        string avaliacao
+        date data
+    }
+```
+
+**Measures:** `atendimentos`, `clientes_atendidos`, `novos_clientes`, `clientes_recorrentes`, `ocorrencias_registradas`, `boletos_emitidos`, `saldos_consultados`, `clientes_atendidos_mes_anterior`, `ocorrencias_mes_anterior`, `boletos_mes_anterior`, `saldos_mes_anterior`, `interacoes_ia`, `tempo_resposta_h`, `meta_tempo_resposta_h`, `resolvidos`, `respostas_finais`, `avaliacoes`, `nota_media`, `satisfeitos`, `participacao_maior_motivo`, `contatos`
+
+> Each attendance is one conversation; the other tables hold its steps (first contact, AI interactions, services, transfer to a person, final answer and rating) and relate to it by `id`.
+
+</details>
+
+<details>
+<summary><strong>Demonstrativo de Resultado</strong> · Resultado · Cash-basis income statement: revenue, expenses, gross and net result, the statement by cash group, cost centres and projects.</summary>
+
+<br>
+
+| Version | Folder | Open |
+| --- | --- | --- |
+| Custom | [`custom/`](models/corporativo/resultado_financeiro/custom/) | `python models/corporativo/resultado_financeiro/custom/server.py` |
+| Power BI | [`powerbi/`](models/corporativo/resultado_financeiro/powerbi/) | run `set-path.ps1`, then open `resultado_financeiro.pbip` |
+
+**Filters:** Ano, Empresa, Centro de custos, Tipo DRE
+
+**Resultado**
+
+<img src="models/corporativo/resultado_financeiro/images/1-resultado.png" alt="Demonstrativo de Resultado: Resultado" width="100%">
+
+**Data model:** `calendario` (DAX) · `tb_caixa` (9.000)
+
+```mermaid
+erDiagram
+    calendario ||--o{ tb_caixa : "dt_pagamento = data"
+    calendario {
+        date data
+        int ano
+        int mes_num
+        string mes
+        int ano_mes_num
+        string mes_ano
+    }
+    tb_caixa {
+        int lancamento
+        string empresa
+        string filial
+        string centro_custo
+        string projeto
+        string grupo_caixa
+        string subgrupo
+        string dre_tipo
+        string variacao
+        string contraparte
+        date dt_vencimento
+        date dt_pagamento
+        float valor
+    }
+```
+
+**Measures:** `receita`, `despesa`, `resultado_bruto`, `resultado_liquido`, `mutuos_aportes`, `margem_bruta`, `margem_liquida`, `peso_despesa`, `valor`, `pct_receita`
 
 </details>
 

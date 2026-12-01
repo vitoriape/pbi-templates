@@ -1,0 +1,389 @@
+{
+  "title": "Público do Wi-Fi",
+  "subtitle": "Quem se conecta, de onde vem e quando visita o shopping",
+  "core": "shopping",
+  "coreLabel": "Shopping Center",
+  "database": "publico_wifi",
+  "layout": "lateral",
+  "kicker": "Inteligência de público",
+  "theme": {
+    "light": {
+      "bg": "#f2f6f7",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f5f9fa",
+      "border": "#dce6e8",
+      "rule": "#a9bfc3",
+      "text": "#0f2a30",
+      "text2": "#46646a",
+      "text3": "#6c868b",
+      "accent": "#1d8f99",
+      "accentSoft": "#dcf0f2",
+      "track": "#e6eef0"
+    },
+    "dark": {
+      "bg": "#071a1f",
+      "onAccent": "#071a1f",
+      "surface": "#0c252b",
+      "surface2": "#102d34",
+      "border": "#1b3e46",
+      "rule": "#2a5560",
+      "text": "#e4f2f3",
+      "text2": "#a5c4c8",
+      "text3": "#7c9ea3",
+      "accent": "#3cc6d1",
+      "accentSoft": "#11393f",
+      "track": "#173840"
+    },
+    "palette": [
+      "#1d8f99",
+      "#f2b705",
+      "#e0435a",
+      "#7cc6a1",
+      "#0f4c5c",
+      "#f28c38",
+      "#9b8cd9",
+      "#5aa9e6"
+    ],
+    "icon": "<path d='M5 8h14l-1 12H6z'/><path d='M9 8V6a3 3 0 0 1 6 0v2'/>",
+    "chrome": {
+      "banner": "#1d8f99",
+      "band": "#0b3a42",
+      "onChrome": "#ffffff",
+      "sidebar": "#0b3a42"
+    },
+    "font": "Red Hat Display"
+  },
+  "latest_sql": "SELECT MAX(data) FROM acessos",
+  "filters": [
+    {
+      "id": "ano",
+      "label": "Ano",
+      "options_sql": "SELECT strftime('%Y', data) AS y, COUNT(*) FROM tb_acessos WHERE data IS NOT NULL GROUP BY y ORDER BY y"
+    },
+    {
+      "id": "zona",
+      "label": "Zona",
+      "options_sql": "SELECT zona, COUNT(*) FROM tb_areas GROUP BY zona ORDER BY 1"
+    },
+    {
+      "id": "sexo",
+      "label": "Sexo",
+      "options_sql": "SELECT sexo, COUNT(*) FROM tb_acessos GROUP BY sexo ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "aparelho",
+      "label": "Aparelho",
+      "options_sql": "SELECT aparelho, COUNT(*) FROM tb_acessos GROUP BY aparelho ORDER BY COUNT(*) DESC, 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "areas",
+      "sql": "SELECT * FROM tb_areas",
+      "where": {
+        "zona": "zona"
+      }
+    },
+    {
+      "name": "acessos",
+      "sql": "SELECT * FROM tb_acessos WHERE id_area IN (SELECT id_area FROM areas)",
+      "where": {
+        "ano": "strftime('%Y', data)",
+        "sexo": "sexo",
+        "aparelho": "aparelho"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "Público",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT (SELECT COUNT(DISTINCT usuario) FROM acessos), (SELECT COUNT(DISTINCT usuario) FROM acessos WHERE data_cadastro >= (SELECT MIN(data) FROM acessos)), (SELECT COUNT(*) FROM acessos), (SELECT COUNT(*) FROM acessos) * 1.0 / (SELECT COUNT(DISTINCT usuario) FROM acessos), (SELECT COUNT(DISTINCT usuario) FROM acessos) * 1.0 / (SELECT SUM(populacao) FROM areas)",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, COUNT(DISTINCT usuario) AS v FROM acessos WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_cadastro) AS INTEGER) AS k, COUNT(DISTINCT usuario) AS v FROM acessos WHERE data_cadastro IS NOT NULL AND data_cadastro >= (SELECT MIN(data) FROM acessos) GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, COUNT(*) AS v FROM acessos WHERE data IS NOT NULL GROUP BY k) ORDER BY i, k",
+          "options": {
+            "items": [
+              {
+                "label": "Usuários únicos",
+                "fmt": "#,0",
+                "note": "conectados no período",
+                "note_fmt": null,
+                "icon": "users",
+                "chart": "spark"
+              },
+              {
+                "label": "Novos usuários",
+                "fmt": "#,0",
+                "note": "primeiro acesso no período",
+                "note_fmt": null,
+                "icon": "check",
+                "chart": "columns"
+              },
+              {
+                "label": "Acessos",
+                "fmt": "#,0",
+                "note": "conexões ao Wi-Fi",
+                "note_fmt": null,
+                "icon": "trend",
+                "chart": "spark"
+              },
+              {
+                "label": "Frequência",
+                "fmt": "#,0.0",
+                "note": "acessos por usuário",
+                "note_fmt": null,
+                "icon": "calendar",
+                "chart": null
+              },
+              {
+                "label": "Penetração",
+                "fmt": "0.00%",
+                "note": "da população da área",
+                "note_fmt": null,
+                "icon": "map",
+                "chart": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.*, NULL FROM (SELECT (SELECT COUNT(DISTINCT usuario) FROM acessos), (SELECT COUNT(DISTINCT usuario) FROM acessos WHERE data_cadastro >= (SELECT MIN(data) FROM acessos))) AS x UNION ALL SELECT 1 AS ordem, x.*, NULL, NULL FROM (SELECT (SELECT COUNT(DISTINCT x.usuario) FROM acessos x JOIN areas a USING (id_area) WHERE a.zona = 'Primária') * 1.0 / (SELECT COUNT(DISTINCT usuario) FROM acessos)) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL FROM (SELECT faixa_etaria, COUNT(DISTINCT usuario) * 1.0 / (SELECT COUNT(DISTINCT usuario) FROM acessos) FROM acessos GROUP BY faixa_etaria ORDER BY 2 DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT (SELECT hora FROM acessos GROUP BY hora ORDER BY COUNT(*) DESC LIMIT 1), c.cidade, c.p FROM (SELECT a.cidade, COUNT(DISTINCT x.usuario) * 1.0 / (SELECT SUM(populacao) FROM areas WHERE cidade = a.cidade) AS p FROM acessos x JOIN areas a USING (id_area) GROUP BY a.cidade ORDER BY p DESC LIMIT 1) c) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "{u} usuários únicos no período, {n} deles conectados pela primeira vez",
+                "values": [
+                  {
+                    "name": "u",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "n",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "A zona primária concentra {share} do público",
+                "values": [
+                  {
+                    "name": "share",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": [
+                  "share",
+                  ">=",
+                  0.5
+                ]
+              },
+              {
+                "text": "Público predominante: {faixa} anos, {share} dos usuários",
+                "values": [
+                  {
+                    "name": "faixa",
+                    "fmt": null
+                  },
+                  {
+                    "name": "share",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Pico de conexões às {hora}h; {area} tem a maior penetração ({p} da população)",
+                "values": [
+                  {
+                    "name": "hora",
+                    "fmt": "00"
+                  },
+                  {
+                    "name": "area",
+                    "fmt": null
+                  },
+                  {
+                    "name": "p",
+                    "fmt": "0.00%"
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Quem é o público",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Perfil de quem se conecta ao Wi-Fi do shopping"
+          }
+        },
+        {
+          "id": "faixa",
+          "kind": "bars",
+          "title": "Usuários por faixa etária",
+          "span": 1,
+          "sql": "SELECT faixa_etaria, COUNT(DISTINCT usuario) FROM acessos GROUP BY faixa_etaria",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 0,
+            "diverging": false,
+            "order": "label"
+          }
+        },
+        {
+          "id": "sexo",
+          "kind": "donut",
+          "title": "Usuários por sexo",
+          "span": 1,
+          "sql": "SELECT sexo, COUNT(DISTINCT usuario) FROM acessos GROUP BY sexo",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "center": "usuários",
+            "colours": {}
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · De onde vem",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Áreas de influência: usuários e penetração na população"
+          }
+        },
+        {
+          "id": "mapa",
+          "kind": "map",
+          "title": "Usuários por área de influência",
+          "span": 2,
+          "sql": "SELECT a.longitude, a.latitude, a.zona, a.area || ' · ' || a.cidade, NULL, json_array(json_array('Usuários', COUNT(DISTINCT x.usuario), '#,0'), json_array('População', a.populacao, '#,0'), json_array('Penetração', COUNT(DISTINCT x.usuario) * 1.0 / a.populacao, '0.00%')), 'lotes', COUNT(DISTINCT x.usuario) FROM areas a LEFT JOIN acessos x ON x.id_area = a.id_area GROUP BY a.id_area",
+          "extra_sql": null,
+          "options": {
+            "colours": {
+              "Primária": "#1d8f99",
+              "Secundária": "#f2b705",
+              "Terciária": "#e0435a"
+            },
+            "layer_colours": {},
+            "base": "streets"
+          }
+        },
+        {
+          "id": "areas",
+          "kind": "table",
+          "title": "Penetração por área",
+          "span": 2,
+          "sql": "SELECT a.cidade, a.area, a.zona, COUNT(DISTINCT x.usuario) * 1.0 / a.populacao, COUNT(DISTINCT x.usuario), a.populacao FROM areas a LEFT JOIN acessos x ON x.id_area = a.id_area GROUP BY a.id_area",
+          "extra_sql": null,
+          "options": {
+            "groups": [
+              {
+                "label": "Cidade"
+              },
+              {
+                "label": "Área"
+              },
+              {
+                "label": "Zona"
+              }
+            ],
+            "values": [
+              {
+                "label": "Penetração",
+                "fmt": "0.00%"
+              },
+              {
+                "label": "Usuários",
+                "fmt": "#,0"
+              },
+              {
+                "label": "População",
+                "fmt": "#,0"
+              }
+            ],
+            "top": null,
+            "order": "desc"
+          }
+        },
+        {
+          "id": "s3",
+          "kind": "section",
+          "title": "3 · Quando",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Usuários ao longo do tempo e horários de pico"
+          }
+        },
+        {
+          "id": "mensal",
+          "kind": "timeseries",
+          "title": "Usuários únicos por mês",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, COUNT(DISTINCT usuario) FROM acessos GROUP BY k",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "Usuários",
+                "kind": "bar"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        },
+        {
+          "id": "horas",
+          "kind": "bars",
+          "title": "Acessos por hora do dia",
+          "span": 1,
+          "sql": "SELECT printf('%02dh', hora), COUNT(*) FROM acessos GROUP BY hora",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 1,
+            "diverging": false,
+            "order": "label"
+          }
+        },
+        {
+          "id": "aparelho",
+          "kind": "donut",
+          "title": "Aparelhos",
+          "span": 1,
+          "sql": "SELECT aparelho, COUNT(DISTINCT usuario) FROM acessos GROUP BY aparelho",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "center": "usuários",
+            "colours": {}
+          }
+        }
+      ]
+    }
+  ]
+}

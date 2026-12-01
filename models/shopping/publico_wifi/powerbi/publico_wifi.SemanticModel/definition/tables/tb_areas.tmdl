@@ -1,0 +1,72 @@
+table tb_areas
+	lineageTag: a22775f4-61dc-50fc-8379-676af37f289d
+
+	column id_area
+		dataType: string
+		lineageTag: 9a029446-e86f-5e4a-bf92-3186efc381a2
+		summarizeBy: none
+		sourceColumn: id_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column area
+		dataType: string
+		lineageTag: e007801c-c0ff-5393-b8ef-1761b575f77c
+		summarizeBy: none
+		sourceColumn: area
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 08371158-9f9c-5318-a5b4-2f1c874fe764
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column zona
+		dataType: string
+		lineageTag: e3187d9b-ef11-5224-8548-e0bcc7556243
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column populacao
+		dataType: int64
+		formatString: #,0
+		lineageTag: ba26ce10-c60d-54e2-b68b-4be785e904f0
+		summarizeBy: sum
+		sourceColumn: populacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		dataCategory: Latitude
+		formatString: 0.0000
+		lineageTag: 612dbb48-e54b-52aa-a304-672a60be41db
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		dataCategory: Longitude
+		formatString: 0.0000
+		lineageTag: 6a98a20a-3277-5786-aa83-2b53fb80af55
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_areas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_areas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_area", type text}, {"area", type text}, {"cidade", type text}, {"zona", type text}, {"populacao", Int64.Type}, {"latitude", type number}, {"longitude", type number}})
+				in
+				    Typed

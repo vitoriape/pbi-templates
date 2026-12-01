@@ -1,0 +1,87 @@
+table tb_acessos
+	lineageTag: 8626f3b9-f975-5af5-86d2-bb0d40e00cff
+
+	column id_acesso
+		dataType: int64
+		formatString: #,0
+		lineageTag: 609f12d2-c5ee-5a3d-8443-0b81d1a837f3
+		summarizeBy: none
+		sourceColumn: id_acesso
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 77ac7823-7488-526f-a087-e54123a5b499
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora
+		dataType: int64
+		formatString: 00
+		lineageTag: 39064bc4-6f5f-5cec-9ebd-32bf6b881e25
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column usuario
+		dataType: string
+		lineageTag: 10b7110a-9823-5188-b17b-36f801eb7a4e
+		summarizeBy: none
+		sourceColumn: usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_cadastro
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b54867e1-fa95-5754-8e07-77cd8e47c1b8
+		summarizeBy: none
+		sourceColumn: data_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 23f46491-1a71-537f-b63b-275c0c8b44c8
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_etaria
+		dataType: string
+		lineageTag: 33993588-4eb0-57ee-ac6e-85a9c37c4d4a
+		summarizeBy: none
+		sourceColumn: faixa_etaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column aparelho
+		dataType: string
+		lineageTag: d736fccb-670a-5190-8136-8c5be15f3f35
+		summarizeBy: none
+		sourceColumn: aparelho
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_area
+		dataType: string
+		lineageTag: 2b2f77c2-5694-5052-9d89-0b6634f2f5da
+		summarizeBy: none
+		sourceColumn: id_area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_acessos = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_acessos"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_acesso", Int64.Type}, {"data", type date}, {"hora", Int64.Type}, {"usuario", type text}, {"data_cadastro", type date}, {"sexo", type text}, {"faixa_etaria", type text}, {"aparelho", type text}, {"id_area", type text}})
+				in
+				    Typed

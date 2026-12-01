@@ -1,0 +1,53 @@
+table tb_atendimentos
+	lineageTag: db6ad932-a95c-504e-b03c-920feb85c405
+
+	column id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7b4d1885-33cd-5d4f-b9b3-d9debcd0d97b
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cliente
+		dataType: string
+		lineageTag: f0a3bdea-e873-5de0-bf0e-09497e842e6e
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column bot
+		dataType: string
+		lineageTag: 3a9f1d76-e924-5fe0-a171-dc53e23360fe
+		summarizeBy: none
+		sourceColumn: bot
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 40a18f2b-16bd-5d2e-9c1f-7d598e5c2ee4
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column novo_cliente
+		dataType: string
+		lineageTag: 60a8a951-65c0-5df7-9154-10d311edc718
+		summarizeBy: none
+		sourceColumn: novo_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_atendimentos = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_atendimentos"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id", Int64.Type}, {"id_cliente", type text}, {"bot", type text}, {"data", type date}, {"novo_cliente", type text}})
+				in
+				    Typed

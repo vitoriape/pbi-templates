@@ -1,0 +1,169 @@
+table Medidas
+	lineageTag: 3852892c-2c92-5233-a903-152a26a81b4b
+
+	measure receita = ```
+			CALCULATE(SUM('tb_resultado'[receita]), 'tb_resultado'[cenario] = "Real")
+			```
+		formatString: R$ #,0
+		lineageTag: a1481f91-7dd4-5192-8799-2825aa858152
+
+	measure despesa = ```
+			CALCULATE(SUM('tb_resultado'[despesa]), 'tb_resultado'[cenario] = "Real")
+			```
+		formatString: R$ #,0
+		lineageTag: 7b3c8f22-cfc7-513e-9c05-96fb63a7b7e4
+
+	measure noi = ```
+			[receita] - [despesa]
+			```
+		formatString: R$ #,0
+		lineageTag: b5949b6f-6106-5134-9ef2-342d93284c1b
+
+	measure receita_meta = ```
+			CALCULATE(SUM('tb_resultado'[receita]), 'tb_resultado'[cenario] = "Meta")
+			```
+		formatString: R$ #,0
+		lineageTag: c5fb7814-077b-524e-81b7-605f139b8c01
+
+	measure despesa_meta = ```
+			CALCULATE(SUM('tb_resultado'[despesa]), 'tb_resultado'[cenario] = "Meta")
+			```
+		formatString: R$ #,0
+		lineageTag: 2ecc6789-0e43-5f51-b8af-ce50d06e3455
+
+	measure noi_meta = ```
+			[receita_meta] - [despesa_meta]
+			```
+		formatString: R$ #,0
+		lineageTag: 85579391-c97f-5c6b-b55e-abd7135d7466
+
+	measure margem_noi = ```
+			DIVIDE([noi], [receita])
+			```
+		formatString: 0.0%
+		lineageTag: d8e13a0f-318b-5e2b-9cff-5134e7791f74
+
+	measure atingimento_noi = ```
+			DIVIDE([noi], [noi_meta])
+			```
+		formatString: 0%
+		lineageTag: 20972b3d-5bc0-5c37-b332-a25fe5aedf69
+
+	measure noi_ano_anterior = ```
+			CALCULATE([noi], DATEADD('calendario'[data], -1, YEAR))
+			```
+		formatString: R$ #,0
+		lineageTag: 69f45a5e-0c96-5b56-84ed-693fbda803c1
+
+	measure faturado = ```
+			SUM('tb_cobranca'[faturado])
+			```
+		formatString: R$ #,0
+		lineageTag: 168c0ef1-1732-586b-919c-20fd41c16ac5
+
+	measure em_aberto = ```
+			SUM('tb_cobranca'[faturado]) - SUM('tb_cobranca'[recebido])
+			```
+		formatString: R$ #,0
+		lineageTag: 271928f3-85da-55ed-b6d6-6ee4c9e51ea4
+
+	measure em_aberto_liquido = ```
+			[em_aberto] - SUM('tb_cobranca'[recuperado])
+			```
+		formatString: R$ #,0
+		lineageTag: e5684448-5afc-56b2-ac78-d6ac0dd9da9c
+
+	measure inad_bruta = ```
+			DIVIDE([em_aberto], [faturado])
+			```
+		formatString: 0.0%
+		lineageTag: 37c7a14d-64be-5dc3-805a-a321522f4b17
+
+	measure inad_liquida = ```
+			DIVIDE([em_aberto_liquido], [faturado])
+			```
+		formatString: 0.0%
+		lineageTag: 9101dd4e-e6b3-57d5-ae3a-2b8f876f1c41
+
+	measure meta_inad_liquida = ```
+			0.04
+			```
+		formatString: 0%
+		lineageTag: 5191901b-5a3f-5414-8f6c-c439df9ec510
+
+	measure energia = ```
+			CALCULATE(SUM('tb_consumo'[quantidade]), 'tb_consumo'[utilidade] = "Energia", 'tb_consumo'[cenario] = "Real")
+			```
+		formatString: #,0 kWh
+		lineageTag: 9aa6e839-0d36-5c06-a2c4-c0f7787083f5
+
+	measure energia_meta = ```
+			CALCULATE(SUM('tb_consumo'[quantidade]), 'tb_consumo'[utilidade] = "Energia", 'tb_consumo'[cenario] = "Meta")
+			```
+		formatString: #,0 kWh
+		lineageTag: 3382eb31-726b-5b9b-a72f-58ebe1e45fec
+
+	measure agua = ```
+			CALCULATE(SUM('tb_consumo'[quantidade]), 'tb_consumo'[utilidade] = "Água", 'tb_consumo'[cenario] = "Real")
+			```
+		formatString: #,0 m³
+		lineageTag: 4b3c6386-7f90-5f24-82fb-981c761b162e
+
+	measure agua_meta = ```
+			CALCULATE(SUM('tb_consumo'[quantidade]), 'tb_consumo'[utilidade] = "Água", 'tb_consumo'[cenario] = "Meta")
+			```
+		formatString: #,0 m³
+		lineageTag: cc79ed96-6599-5a5b-a7ed-33f3be8d79b1
+
+	measure energia_vs_meta = ```
+			DIVIDE([energia], [energia_meta])
+			```
+		formatString: 0%
+		lineageTag: c7df3270-fc47-56fb-abbd-efb93f7bf953
+
+	measure agua_vs_meta = ```
+			DIVIDE([agua], [agua_meta])
+			```
+		formatString: 0%
+		lineageTag: 0d0b1d24-4dec-592f-b165-688348ef98cb
+
+	measure insight_destaques_1 = ```
+			IF([atingimento_noi] >= 1, "✔ ", "⚠ ") & "NOI de " & FORMAT([noi], "R$ #,0") & ", " & FORMAT([atingimento_noi], "0%") & " da meta, com margem de " & FORMAT([margem_noi], "0.0%")
+			```
+		displayFolder: Insights
+		lineageTag: 9c7d9d94-8703-5b38-9605-67fa3f2bf00a
+
+	measure insight_destaques_2 = ```
+			IF([inad_liquida] <= 0.04, "✔ ", "⚠ ") & "Inadimplência líquida de " & FORMAT([inad_liquida], "0.0%") & ", contra a meta de até 4%; a bruta está em " & FORMAT([inad_bruta], "0.0%")
+			```
+		displayFolder: Insights
+		lineageTag: a0f2ed9c-0863-56f3-b71c-a8f4799210aa
+
+	measure insight_destaques_3 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_lojistas'[lojista]), NOT ISBLANK([em_aberto_liquido])), [em_aberto_liquido], DESC), 'tb_lojistas'[lojista]) & " é o maior ofensor, com " & FORMAT(MAXX(VALUES('tb_lojistas'[lojista]), [em_aberto_liquido]), "R$ #,0") & " em aberto"
+			```
+		displayFolder: Insights
+		lineageTag: c8bfba1d-f9b6-5ef4-b5ee-d8d84c74a700
+
+	measure insight_destaques_4 = ```
+			IF([energia_vs_meta] <= 1, "✔ ", "⚠ ") & "Consumo de energia em " & FORMAT([energia_vs_meta], "0%") & " da meta e de água em " & FORMAT([agua_vs_meta], "0%")
+			```
+		displayFolder: Insights
+		lineageTag: 59f6a022-cad3-5b6b-a9e2-2410696ab419
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 6e2ff535-2874-5b9c-94a6-e980a0bc5fe0
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

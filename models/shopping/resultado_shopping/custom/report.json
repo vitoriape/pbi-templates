@@ -1,0 +1,447 @@
+{
+  "title": "Resultado do Shopping",
+  "subtitle": "NOI, inadimplência e condomínio contra as metas",
+  "core": "shopping",
+  "coreLabel": "Shopping Center",
+  "database": "resultado_shopping",
+  "layout": "resultado",
+  "kicker": "Painel de resultado",
+  "theme": {
+    "light": {
+      "bg": "#f2f6f7",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f5f9fa",
+      "border": "#dce6e8",
+      "rule": "#a9bfc3",
+      "text": "#0f2a30",
+      "text2": "#46646a",
+      "text3": "#6c868b",
+      "accent": "#1d8f99",
+      "accentSoft": "#dcf0f2",
+      "track": "#e6eef0"
+    },
+    "dark": {
+      "bg": "#071a1f",
+      "onAccent": "#071a1f",
+      "surface": "#0c252b",
+      "surface2": "#102d34",
+      "border": "#1b3e46",
+      "rule": "#2a5560",
+      "text": "#e4f2f3",
+      "text2": "#a5c4c8",
+      "text3": "#7c9ea3",
+      "accent": "#3cc6d1",
+      "accentSoft": "#11393f",
+      "track": "#173840"
+    },
+    "palette": [
+      "#1d8f99",
+      "#f2b705",
+      "#e0435a",
+      "#7cc6a1",
+      "#0f4c5c",
+      "#f28c38",
+      "#9b8cd9",
+      "#5aa9e6"
+    ],
+    "icon": "<path d='M5 8h14l-1 12H6z'/><path d='M9 8V6a3 3 0 0 1 6 0v2'/>",
+    "chrome": {
+      "banner": "#1d8f99",
+      "band": "#0b3a42",
+      "onChrome": "#ffffff",
+      "sidebar": "#0b3a42"
+    },
+    "font": "Red Hat Display"
+  },
+  "latest_sql": "SELECT MAX(data) FROM resultado",
+  "filters": [
+    {
+      "id": "ano",
+      "label": "Ano",
+      "options_sql": "SELECT strftime('%Y', data) AS y, COUNT(*) FROM tb_resultado WHERE data IS NOT NULL GROUP BY y ORDER BY y"
+    },
+    {
+      "id": "segmento",
+      "label": "Segmento",
+      "options_sql": "SELECT segmento, COUNT(*) FROM tb_lojistas GROUP BY segmento ORDER BY COUNT(*) DESC, 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "resultado",
+      "sql": "SELECT * FROM tb_resultado",
+      "where": {
+        "ano": "strftime('%Y', data)"
+      }
+    },
+    {
+      "name": "lojistas",
+      "sql": "SELECT * FROM tb_lojistas",
+      "where": {
+        "segmento": "segmento"
+      }
+    },
+    {
+      "name": "cobranca",
+      "sql": "SELECT * FROM tb_cobranca WHERE id_lojista IN (SELECT id_lojista FROM lojistas)",
+      "where": {
+        "ano": "strftime('%Y', data)"
+      }
+    },
+    {
+      "name": "consumo",
+      "sql": "SELECT * FROM tb_consumo",
+      "where": {
+        "ano": "strftime('%Y', data)"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "Resultado",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT (SELECT SUM(CASE WHEN cenario = 'Real' THEN receita - despesa END) FROM resultado), (SELECT SUM(CASE WHEN cenario = 'Real' THEN receita - despesa END) FROM resultado) / (SELECT SUM(CASE WHEN cenario = 'Real' THEN receita END) FROM resultado), (SELECT SUM(faturado - recebido - recuperado) FROM cobranca) / (SELECT SUM(faturado) FROM cobranca), (SELECT SUM(faturado - recebido) FROM cobranca) / (SELECT SUM(faturado) FROM cobranca), (SELECT SUM(quantidade) FROM consumo WHERE utilidade = 'Energia' AND cenario = 'Real'), (SELECT SUM(CASE WHEN cenario = 'Real' THEN receita - despesa END) FROM resultado) / (SELECT SUM(CASE WHEN cenario = 'Meta' THEN receita - despesa END) FROM resultado), (SELECT SUM(faturado - recebido) FROM cobranca), (SELECT SUM(quantidade) FROM consumo WHERE utilidade = 'Energia' AND cenario = 'Real') * 1.0 / (SELECT SUM(quantidade) FROM consumo WHERE utilidade = 'Energia' AND cenario = 'Meta')",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(receita - despesa) AS v FROM resultado WHERE data IS NOT NULL AND cenario = 'Real' GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(faturado - recebido - recuperado) * 1.0 / SUM(faturado) AS v FROM cobranca WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(faturado - recebido) * 1.0 / SUM(faturado) AS v FROM cobranca WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(quantidade) AS v FROM consumo WHERE data IS NOT NULL AND utilidade = 'Energia' AND cenario = 'Real' GROUP BY k) ORDER BY i, k",
+          "options": {
+            "items": [
+              {
+                "label": "NOI",
+                "fmt": "R$ #,0",
+                "note": "{} da meta",
+                "note_fmt": "0%",
+                "icon": "trend",
+                "chart": "spark"
+              },
+              {
+                "label": "Margem NOI",
+                "fmt": "0.0%",
+                "note": "sobre a receita",
+                "note_fmt": null,
+                "icon": "percent",
+                "chart": "bar"
+              },
+              {
+                "label": "Inadimplência líquida",
+                "fmt": "0.0%",
+                "note": "meta até 4%",
+                "note_fmt": null,
+                "icon": "money",
+                "chart": "spark"
+              },
+              {
+                "label": "Inadimplência bruta",
+                "fmt": "0.0%",
+                "note": "{} em aberto",
+                "note_fmt": "R$ #,0",
+                "icon": "money",
+                "chart": "spark"
+              },
+              {
+                "label": "Energia",
+                "fmt": "#,0 kWh",
+                "note": "{} da meta",
+                "note_fmt": "0%",
+                "icon": "trend",
+                "chart": "columns"
+              }
+            ]
+          }
+        },
+        {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT (SELECT SUM(CASE WHEN cenario = 'Real' THEN receita - despesa END) FROM resultado), (SELECT SUM(CASE WHEN cenario = 'Real' THEN receita - despesa END) FROM resultado) / (SELECT SUM(CASE WHEN cenario = 'Meta' THEN receita - despesa END) FROM resultado), (SELECT SUM(CASE WHEN cenario = 'Real' THEN receita - despesa END) FROM resultado) / (SELECT SUM(CASE WHEN cenario = 'Real' THEN receita END) FROM resultado)) AS x UNION ALL SELECT 1 AS ordem, x.*, NULL FROM (SELECT (SELECT SUM(faturado - recebido - recuperado) FROM cobranca) / (SELECT SUM(faturado) FROM cobranca), (SELECT SUM(faturado - recebido) FROM cobranca) / (SELECT SUM(faturado) FROM cobranca)) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL FROM (SELECT l.lojista, SUM(c.faturado - c.recebido - c.recuperado) FROM cobranca c JOIN lojistas l USING (id_lojista) GROUP BY l.lojista ORDER BY 2 DESC LIMIT 1) AS x UNION ALL SELECT 3 AS ordem, x.*, NULL FROM (SELECT (SELECT SUM(quantidade) FROM consumo WHERE utilidade = 'Energia' AND cenario = 'Real') * 1.0 / (SELECT SUM(quantidade) FROM consumo WHERE utilidade = 'Energia' AND cenario = 'Meta'), (SELECT SUM(quantidade) FROM consumo WHERE utilidade = 'Água' AND cenario = 'Real') * 1.0 / (SELECT SUM(quantidade) FROM consumo WHERE utilidade = 'Água' AND cenario = 'Meta')) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "NOI de {noi}, {ating} da meta, com margem de {margem}",
+                "values": [
+                  {
+                    "name": "noi",
+                    "fmt": "R$ #,0"
+                  },
+                  {
+                    "name": "ating",
+                    "fmt": "0%"
+                  },
+                  {
+                    "name": "margem",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "ating",
+                  ">=",
+                  1
+                ]
+              },
+              {
+                "text": "Inadimplência líquida de {il}, contra a meta de até 4%; a bruta está em {ib}",
+                "values": [
+                  {
+                    "name": "il",
+                    "fmt": "0.0%"
+                  },
+                  {
+                    "name": "ib",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "il",
+                  "<=",
+                  0.04
+                ]
+              },
+              {
+                "text": "{loja} é o maior ofensor, com {valor} em aberto",
+                "values": [
+                  {
+                    "name": "loja",
+                    "fmt": null
+                  },
+                  {
+                    "name": "valor",
+                    "fmt": "R$ #,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "Consumo de energia em {e} da meta e de água em {a}",
+                "values": [
+                  {
+                    "name": "e",
+                    "fmt": "0%"
+                  },
+                  {
+                    "name": "a",
+                    "fmt": "0%"
+                  }
+                ],
+                "tone": [
+                  "e",
+                  "<=",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Resultado operacional",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "NOI do shopping contra a meta, mês a mês"
+          }
+        },
+        {
+          "id": "noi_mensal",
+          "kind": "timeseries",
+          "title": "NOI realizado e meta",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, SUM(CASE WHEN cenario = 'Real' THEN receita - despesa END), SUM(CASE WHEN cenario = 'Meta' THEN receita - despesa END) FROM resultado GROUP BY k",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "NOI realizado",
+                "kind": "bar"
+              },
+              {
+                "name": "Meta",
+                "kind": "line"
+              }
+            ],
+            "fmt": "R$ #,0"
+          }
+        },
+        {
+          "id": "metas",
+          "kind": "progress",
+          "title": "Metas do período",
+          "span": 1,
+          "sql": "SELECT SUM(CASE WHEN cenario = 'Real' THEN receita - despesa END), SUM(CASE WHEN cenario = 'Meta' THEN receita - despesa END), SUM(CASE WHEN cenario = 'Real' THEN receita END), SUM(CASE WHEN cenario = 'Meta' THEN receita END), SUM(CASE WHEN cenario = 'Real' THEN despesa END), SUM(CASE WHEN cenario = 'Meta' THEN despesa END) FROM resultado",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "label": "NOI",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "Receita",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "Despesa (quanto menor, melhor)",
+                "fmt": "R$ #,0"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Inadimplência",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Quanto do faturado ficou em aberto e quem concentra a dívida"
+          }
+        },
+        {
+          "id": "inadimplencia",
+          "kind": "timeseries",
+          "title": "Inadimplência bruta e líquida",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, SUM(faturado - recebido) * 1.0 / SUM(faturado), SUM(faturado - recebido - recuperado) * 1.0 / SUM(faturado) FROM cobranca GROUP BY k",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "Bruta",
+                "kind": "line"
+              },
+              {
+                "name": "Líquida",
+                "kind": "line"
+              }
+            ],
+            "fmt": "0.0%"
+          }
+        },
+        {
+          "id": "ofensores",
+          "kind": "bars",
+          "title": "Maiores ofensores (em aberto líquido)",
+          "span": 1,
+          "sql": "SELECT l.lojista, SUM(c.faturado - c.recebido - c.recuperado) FROM cobranca c JOIN lojistas l USING (id_lojista) GROUP BY l.lojista",
+          "extra_sql": null,
+          "options": {
+            "fmt": "R$ #,0",
+            "top": 10,
+            "tone": 2,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "s3",
+          "kind": "section",
+          "title": "3 · Condomínio",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Consumo de energia e água contra a meta"
+          }
+        },
+        {
+          "id": "energia",
+          "kind": "timeseries",
+          "title": "Energia (kWh)",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, SUM(CASE WHEN cenario = 'Real' THEN quantidade END), SUM(CASE WHEN cenario = 'Meta' THEN quantidade END) FROM consumo WHERE utilidade = 'Energia' GROUP BY k",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "Realizado",
+                "kind": "bar"
+              },
+              {
+                "name": "Meta",
+                "kind": "line"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        },
+        {
+          "id": "agua",
+          "kind": "timeseries",
+          "title": "Água (m³)",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, SUM(CASE WHEN cenario = 'Real' THEN quantidade END), SUM(CASE WHEN cenario = 'Meta' THEN quantidade END) FROM consumo WHERE utilidade = 'Água' GROUP BY k",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "Realizado",
+                "kind": "bar"
+              },
+              {
+                "name": "Meta",
+                "kind": "line"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        },
+        {
+          "id": "s4",
+          "kind": "section",
+          "title": "4 · Onde agir",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Lojistas com maior valor em aberto"
+          }
+        },
+        {
+          "id": "lojistas",
+          "kind": "table",
+          "title": "Lojistas inadimplentes",
+          "span": 2,
+          "sql": "SELECT l.lojista, l.segmento, l.luc, SUM(c.faturado - c.recebido - c.recuperado), SUM(c.faturado - c.recebido - c.recuperado) * 1.0 / SUM(c.faturado), SUM(c.faturado) FROM cobranca c JOIN lojistas l USING (id_lojista) GROUP BY l.lojista, l.segmento, l.luc HAVING SUM(c.faturado - c.recebido - c.recuperado) > 0",
+          "extra_sql": null,
+          "options": {
+            "groups": [
+              {
+                "label": "Lojista"
+              },
+              {
+                "label": "Segmento"
+              },
+              {
+                "label": "LUC"
+              }
+            ],
+            "values": [
+              {
+                "label": "Em aberto líquido",
+                "fmt": "R$ #,0"
+              },
+              {
+                "label": "Inadimplência",
+                "fmt": "0.0%"
+              },
+              {
+                "label": "Faturado",
+                "fmt": "R$ #,0"
+              }
+            ],
+            "top": 15,
+            "order": "desc"
+          }
+        }
+      ]
+    }
+  ]
+}

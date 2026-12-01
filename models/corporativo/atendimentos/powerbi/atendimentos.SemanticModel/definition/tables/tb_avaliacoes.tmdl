@@ -1,0 +1,47 @@
+table tb_avaliacoes
+	lineageTag: 975bb804-abf9-5c6d-8dcd-5704bcc5c733
+
+	column id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2658e9d1-6edf-50ba-ac37-8f88b5eacbb1
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nota
+		dataType: int64
+		formatString: #,0
+		lineageTag: b7fee206-b401-5227-b4db-24f893b716e3
+		summarizeBy: none
+		sourceColumn: nota
+
+		annotation SummarizationSetBy = Automatic
+
+	column avaliacao
+		dataType: string
+		lineageTag: d0edfa01-e419-57d8-9b41-db29ae61c6f8
+		summarizeBy: none
+		sourceColumn: avaliacao
+		sortByColumn: nota
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 690c62e8-81e0-5d33-a3db-23a4a775e6e7
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_avaliacoes = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_avaliacoes"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id", Int64.Type}, {"nota", Int64.Type}, {"avaliacao", type text}, {"data", type date}})
+				in
+				    Typed

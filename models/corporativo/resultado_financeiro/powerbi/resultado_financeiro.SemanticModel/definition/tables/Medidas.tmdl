@@ -1,0 +1,103 @@
+table Medidas
+	lineageTag: e8978c81-993c-5dad-b580-5a0db630df3a
+
+	measure receita = ```
+			CALCULATE(SUM('tb_caixa'[valor]), 'tb_caixa'[grupo_caixa] IN {"1 · Receitas (+)"})
+			```
+		formatString: R$ #,0
+		lineageTag: 8ad6c018-196d-5f93-a73e-3b5d2b7fe25b
+
+	measure despesa = ```
+			-CALCULATE(SUM('tb_caixa'[valor]), 'tb_caixa'[grupo_caixa] IN {"2 · Despesas (−)"})
+			```
+		formatString: R$ #,0
+		lineageTag: cce8607b-53df-5e7a-b00d-08dda23ec136
+
+	measure resultado_bruto = ```
+			CALCULATE(SUM('tb_caixa'[valor]), 'tb_caixa'[grupo_caixa] IN {"1 · Receitas (+)", "2 · Despesas (−)"})
+			```
+		formatString: R$ #,0
+		lineageTag: e6d0accc-dd9a-5405-a5bf-6875ff9a771f
+
+	measure resultado_liquido = ```
+			SUM('tb_caixa'[valor])
+			```
+		formatString: R$ #,0
+		lineageTag: 3850591f-09a6-5c7d-a275-2b5c5910c80e
+
+	measure mutuos_aportes = ```
+			CALCULATE(SUM('tb_caixa'[valor]), 'tb_caixa'[grupo_caixa] IN {"3 · Mútuos e aportes (±)"})
+			```
+		formatString: R$ #,0
+		lineageTag: 97247bfc-536c-5aff-b733-5fce527b0863
+
+	measure margem_bruta = ```
+			DIVIDE([resultado_bruto], [receita])
+			```
+		formatString: 0.0%
+		lineageTag: 0c6a7ff6-d5d1-5ef1-9da6-3dffc0dbcdd7
+
+	measure margem_liquida = ```
+			DIVIDE([resultado_liquido], [receita])
+			```
+		formatString: 0.0%
+		lineageTag: 00ebc3c8-bfa5-52e7-a420-ed16b41fde2d
+
+	measure peso_despesa = ```
+			DIVIDE([despesa], [receita])
+			```
+		formatString: 0.0%
+		lineageTag: 083099bd-3859-5d1c-b646-9eb961f42349
+
+	measure valor = ```
+			SUM('tb_caixa'[valor])
+			```
+		formatString: R$ #,0
+		lineageTag: 9edfa7f9-1052-5962-af69-978061f70301
+
+	measure pct_receita = ```
+			DIVIDE([valor], CALCULATE([receita], REMOVEFILTERS('tb_caixa'[grupo_caixa], 'tb_caixa'[subgrupo])))
+			```
+		formatString: 0.0%
+		lineageTag: d87af6bf-8dba-5f8c-84d8-0df154583571
+
+	measure insight_destaques_1 = ```
+			IF([margem_liquida] >= 0.1, "✔ ", "⚠ ") & "Resultado líquido de " & FORMAT([resultado_liquido], "R$ #,0") & ", margem de " & FORMAT([margem_liquida], "0.0%") & " sobre a receita"
+			```
+		displayFolder: Insights
+		lineageTag: 209d9c1c-2432-5217-843d-143f8b19aec4
+
+	measure insight_destaques_2 = ```
+			IF([peso_despesa] <= 0.8, "✔ ", "⚠ ") & "Despesas consomem " & FORMAT([peso_despesa], "0.0%") & " da receita"
+			```
+		displayFolder: Insights
+		lineageTag: 3288cd3b-2114-5131-86c5-6f5294d8d611
+
+	measure insight_destaques_3 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_caixa'[centro_custo]), NOT ISBLANK([despesa])), [despesa], DESC), 'tb_caixa'[centro_custo]) & " é o centro de custos com maior despesa: " & FORMAT(MAXX(VALUES('tb_caixa'[centro_custo]), [despesa]), "R$ #,0")
+			```
+		displayFolder: Insights
+		lineageTag: 68efb45a-3eec-59d1-ae1b-50fa51682951
+
+	measure insight_destaques_4 = ```
+			IF(MINX(VALUES('tb_caixa'[projeto]), [resultado_bruto]) >= 0, "✔ ", "⚠ ") & MAXX(TOPN(1, FILTER(VALUES('tb_caixa'[projeto]), NOT ISBLANK([resultado_bruto])), [resultado_bruto], ASC), 'tb_caixa'[projeto]) & " tem o pior resultado operacional (" & FORMAT(MINX(VALUES('tb_caixa'[projeto]), [resultado_bruto]), "R$ #,0") & "); " & MAXX(TOPN(1, FILTER(VALUES('tb_caixa'[projeto]), NOT ISBLANK([resultado_bruto])), [resultado_bruto], DESC), 'tb_caixa'[projeto]) & " lidera com " & FORMAT(MAXX(VALUES('tb_caixa'[projeto]), [resultado_bruto]), "R$ #,0")
+			```
+		displayFolder: Insights
+		lineageTag: c6c66412-fdc6-5121-8695-ddda7fccbfe1
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 80425220-b66c-557e-90d5-0c3f03e08c52
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

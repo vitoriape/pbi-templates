@@ -1,0 +1,486 @@
+{
+  "title": "Ordens de Serviço",
+  "subtitle": "Serviços em execução nas lojas e áreas comuns, prazos e equipes autorizadas",
+  "core": "shopping",
+  "coreLabel": "Shopping Center",
+  "database": "ordens_servico",
+  "layout": "operacional",
+  "kicker": "Acompanhamento operacional",
+  "theme": {
+    "light": {
+      "bg": "#f2f6f7",
+      "onAccent": "#ffffff",
+      "surface": "#ffffff",
+      "surface2": "#f5f9fa",
+      "border": "#dce6e8",
+      "rule": "#a9bfc3",
+      "text": "#0f2a30",
+      "text2": "#46646a",
+      "text3": "#6c868b",
+      "accent": "#1d8f99",
+      "accentSoft": "#dcf0f2",
+      "track": "#e6eef0"
+    },
+    "dark": {
+      "bg": "#071a1f",
+      "onAccent": "#071a1f",
+      "surface": "#0c252b",
+      "surface2": "#102d34",
+      "border": "#1b3e46",
+      "rule": "#2a5560",
+      "text": "#e4f2f3",
+      "text2": "#a5c4c8",
+      "text3": "#7c9ea3",
+      "accent": "#3cc6d1",
+      "accentSoft": "#11393f",
+      "track": "#173840"
+    },
+    "palette": [
+      "#1d8f99",
+      "#f2b705",
+      "#e0435a",
+      "#7cc6a1",
+      "#0f4c5c",
+      "#f28c38",
+      "#9b8cd9",
+      "#5aa9e6"
+    ],
+    "icon": "<path d='M5 8h14l-1 12H6z'/><path d='M9 8V6a3 3 0 0 1 6 0v2'/>",
+    "chrome": {
+      "banner": "#1d8f99",
+      "band": "#0b3a42",
+      "onChrome": "#ffffff",
+      "sidebar": "#0b3a42"
+    },
+    "font": "Red Hat Display"
+  },
+  "latest_sql": "SELECT MAX(dt_cadastro) FROM os",
+  "filters": [
+    {
+      "id": "ano",
+      "label": "Ano",
+      "options_sql": "SELECT strftime('%Y', dt_cadastro) AS y, COUNT(*) FROM tb_os WHERE dt_cadastro IS NOT NULL GROUP BY y ORDER BY y"
+    },
+    {
+      "id": "setor",
+      "label": "Setor",
+      "options_sql": "SELECT setor, COUNT(*) FROM tb_os GROUP BY setor ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "options_sql": "SELECT status, COUNT(*) FROM tb_os GROUP BY status ORDER BY COUNT(*) DESC, 1"
+    },
+    {
+      "id": "tipo",
+      "label": "Tipo de serviço",
+      "options_sql": "SELECT tipo, COUNT(*) FROM tb_os GROUP BY tipo ORDER BY COUNT(*) DESC, 1"
+    }
+  ],
+  "views": [
+    {
+      "name": "os",
+      "sql": "SELECT * FROM tb_os",
+      "where": {
+        "ano": "strftime('%Y', dt_cadastro)",
+        "setor": "setor",
+        "status": "status",
+        "tipo": "tipo"
+      }
+    },
+    {
+      "name": "autorizados",
+      "sql": "SELECT * FROM tb_os_autorizados WHERE id_os IN (SELECT id_os FROM os)",
+      "where": {}
+    }
+  ],
+  "pages": [
+    {
+      "name": "Ordens de serviço",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT COUNT(*), SUM(status IN ('Aberta', 'Em execução')), SUM(status = 'Concluída' AND dt_conclusao <= dt_prazo) * 1.0 / SUM(status = 'Concluída'), SUM(status IN ('Aberta', 'Em execução') AND dt_prazo < (SELECT MAX(dt_cadastro) FROM tb_os)), AVG(CASE WHEN status = 'Concluída' THEN julianday(dt_conclusao) - julianday(dt_inicio) END), SUM(status = 'Concluída') FROM os",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', dt_cadastro) AS INTEGER) AS k, COUNT(*) AS v FROM os WHERE dt_cadastro IS NOT NULL GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', dt_conclusao) AS INTEGER) AS k, AVG(julianday(dt_conclusao) - julianday(dt_inicio)) AS v FROM os WHERE dt_conclusao IS NOT NULL AND status = 'Concluída' GROUP BY k) ORDER BY i, k",
+          "options": {
+            "items": [
+              {
+                "label": "OS registradas",
+                "fmt": "#,0",
+                "note": "{} concluídas",
+                "note_fmt": "#,0",
+                "icon": null,
+                "chart": "columns"
+              },
+              {
+                "label": "Em aberto",
+                "fmt": "#,0",
+                "note": "abertas ou em execução",
+                "note_fmt": null,
+                "icon": null,
+                "chart": null
+              },
+              {
+                "label": "Concluídas no prazo",
+                "fmt": "0.0%",
+                "note": "meta de 90%",
+                "note_fmt": null,
+                "icon": null,
+                "chart": "bar"
+              },
+              {
+                "label": "Atrasadas",
+                "fmt": "#,0",
+                "note": "em aberto após o prazo",
+                "note_fmt": null,
+                "icon": null,
+                "chart": null
+              },
+              {
+                "label": "Prazo médio",
+                "fmt": "#,0.0 dias",
+                "note": "do início à conclusão",
+                "note_fmt": null,
+                "icon": null,
+                "chart": "spark"
+              }
+            ]
+          }
+        },
+        {
+          "id": "destaques",
+          "kind": "insights",
+          "title": "Destaques",
+          "span": 2,
+          "sql": "SELECT 0 AS ordem, x.* FROM (SELECT COUNT(*), SUM(status = 'Concluída'), SUM(status IN ('Aberta', 'Em execução')) FROM os) AS x UNION ALL SELECT 1 AS ordem, x.*, NULL, NULL FROM (SELECT SUM(status = 'Concluída' AND dt_conclusao <= dt_prazo) * 1.0 / SUM(status = 'Concluída') FROM os) AS x UNION ALL SELECT 2 AS ordem, x.*, NULL, NULL FROM (SELECT SUM(status IN ('Aberta', 'Em execução') AND dt_prazo < (SELECT MAX(dt_cadastro) FROM tb_os)) FROM os) AS x UNION ALL SELECT 3 AS ordem, x.* FROM (SELECT (SELECT setor FROM os GROUP BY setor ORDER BY COUNT(*) DESC LIMIT 1), (SELECT COUNT(*) FROM os GROUP BY setor ORDER BY COUNT(*) DESC LIMIT 1) * 1.0 / (SELECT COUNT(*) FROM os), (SELECT prestador FROM os GROUP BY prestador ORDER BY COUNT(*) DESC LIMIT 1)) AS x ORDER BY ordem",
+          "extra_sql": null,
+          "options": {
+            "items": [
+              {
+                "text": "{n} ordens de serviço no período: {c} concluídas e {a} em aberto",
+                "values": [
+                  {
+                    "name": "n",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "c",
+                    "fmt": "#,0"
+                  },
+                  {
+                    "name": "a",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": null
+              },
+              {
+                "text": "{p} das OS concluídas dentro do prazo, contra a meta de 90%",
+                "values": [
+                  {
+                    "name": "p",
+                    "fmt": "0.0%"
+                  }
+                ],
+                "tone": [
+                  "p",
+                  ">=",
+                  0.9
+                ]
+              },
+              {
+                "text": "{atr} OS em aberto já passaram do prazo",
+                "values": [
+                  {
+                    "name": "atr",
+                    "fmt": "#,0"
+                  }
+                ],
+                "tone": [
+                  "atr",
+                  "<=",
+                  0
+                ]
+              },
+              {
+                "text": "{setor} concentra {share} das OS; {prest} é o prestador mais acionado",
+                "values": [
+                  {
+                    "name": "setor",
+                    "fmt": null
+                  },
+                  {
+                    "name": "share",
+                    "fmt": "0%"
+                  },
+                  {
+                    "name": "prest",
+                    "fmt": null
+                  }
+                ],
+                "tone": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "kind": "section",
+          "title": "1 · Volume",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Quantas OS entram por mês e em que situação estão"
+          }
+        },
+        {
+          "id": "mensal",
+          "kind": "timeseries",
+          "title": "OS registradas por mês",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', dt_cadastro) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', dt_cadastro) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', dt_cadastro), 3, 2) AS l, COUNT(*) FROM os GROUP BY k",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "OS",
+                "kind": "bar"
+              }
+            ],
+            "fmt": "#,0"
+          }
+        },
+        {
+          "id": "status",
+          "kind": "donut",
+          "title": "OS por status",
+          "span": 1,
+          "sql": "SELECT status, COUNT(*) FROM os GROUP BY status",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "center": "OS",
+            "colours": {}
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "section",
+          "title": "2 · Prazo e demanda",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Cumprimento de prazo por setor e tipos de serviço mais pedidos"
+          }
+        },
+        {
+          "id": "prazo_setor",
+          "kind": "bullet",
+          "title": "Concluídas no prazo por setor",
+          "span": 1,
+          "sql": "SELECT setor, SUM(status = 'Concluída' AND dt_conclusao <= dt_prazo) * 1.0 / SUM(status = 'Concluída'), 0.9 FROM os GROUP BY setor",
+          "extra_sql": null,
+          "options": {
+            "fmt": "0.0%",
+            "better": "higher",
+            "target_label": "Meta"
+          }
+        },
+        {
+          "id": "tipos",
+          "kind": "bars",
+          "title": "OS por tipo de serviço",
+          "span": 1,
+          "sql": "SELECT tipo, COUNT(*) FROM os GROUP BY tipo",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 1,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "s3",
+          "kind": "section",
+          "title": "3 · Onde agir",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "OS em aberto que já passaram do prazo, da mais atrasada para a menos"
+          }
+        },
+        {
+          "id": "atrasadas",
+          "kind": "table",
+          "title": "OS atrasadas",
+          "span": 2,
+          "sql": "SELECT id_os, tipo, setor, prestador, dt_prazo, CAST(julianday((SELECT MAX(dt_cadastro) FROM tb_os)) - julianday(dt_prazo) AS INTEGER) FROM os WHERE status IN ('Aberta', 'Em execução') AND dt_prazo < (SELECT MAX(dt_cadastro) FROM tb_os)",
+          "extra_sql": null,
+          "options": {
+            "groups": [
+              {
+                "label": "OS"
+              },
+              {
+                "label": "Tipo"
+              },
+              {
+                "label": "Setor"
+              },
+              {
+                "label": "Prestador"
+              },
+              {
+                "label": "Prazo"
+              }
+            ],
+            "values": [
+              {
+                "label": "Dias de atraso",
+                "fmt": "#,0"
+              }
+            ],
+            "top": 25,
+            "order": "desc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pessoas autorizadas",
+      "visuals": [
+        {
+          "id": "kpis",
+          "kind": "kpis",
+          "title": "",
+          "span": 1,
+          "sql": "SELECT COUNT(*), SUM(status IN ('Aberta', 'Em execução')), SUM(status = 'Concluída' AND dt_conclusao <= dt_prazo) * 1.0 / SUM(status = 'Concluída'), SUM(status IN ('Aberta', 'Em execução') AND dt_prazo < (SELECT MAX(dt_cadastro) FROM tb_os)), AVG(CASE WHEN status = 'Concluída' THEN julianday(dt_conclusao) - julianday(dt_inicio) END), SUM(status = 'Concluída') FROM os",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', dt_cadastro) AS INTEGER) AS k, COUNT(*) AS v FROM os WHERE dt_cadastro IS NOT NULL GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', dt_conclusao) AS INTEGER) AS k, AVG(julianday(dt_conclusao) - julianday(dt_inicio)) AS v FROM os WHERE dt_conclusao IS NOT NULL AND status = 'Concluída' GROUP BY k) ORDER BY i, k",
+          "options": {
+            "items": [
+              {
+                "label": "OS registradas",
+                "fmt": "#,0",
+                "note": "{} concluídas",
+                "note_fmt": "#,0",
+                "icon": null,
+                "chart": "columns"
+              },
+              {
+                "label": "Em aberto",
+                "fmt": "#,0",
+                "note": "abertas ou em execução",
+                "note_fmt": null,
+                "icon": null,
+                "chart": null
+              },
+              {
+                "label": "Concluídas no prazo",
+                "fmt": "0.0%",
+                "note": "meta de 90%",
+                "note_fmt": null,
+                "icon": null,
+                "chart": "bar"
+              },
+              {
+                "label": "Atrasadas",
+                "fmt": "#,0",
+                "note": "em aberto após o prazo",
+                "note_fmt": null,
+                "icon": null,
+                "chart": null
+              },
+              {
+                "label": "Prazo médio",
+                "fmt": "#,0.0 dias",
+                "note": "do início à conclusão",
+                "note_fmt": null,
+                "icon": null,
+                "chart": "spark"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1",
+          "kind": "section",
+          "title": "1 · Equipes em campo",
+          "span": 2,
+          "sql": "",
+          "extra_sql": null,
+          "options": {
+            "subtitle": "Pessoas autorizadas a prestar serviço, por prestador e por OS"
+          }
+        },
+        {
+          "id": "por_prestador",
+          "kind": "bars",
+          "title": "Pessoas autorizadas por prestador",
+          "span": 1,
+          "sql": "SELECT prestador, COUNT(*) FROM autorizados GROUP BY prestador",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "top": null,
+            "tone": 4,
+            "diverging": false,
+            "order": "value"
+          }
+        },
+        {
+          "id": "setor_autorizados",
+          "kind": "donut",
+          "title": "OS por setor",
+          "span": 1,
+          "sql": "SELECT setor, COUNT(*) FROM os GROUP BY setor",
+          "extra_sql": null,
+          "options": {
+            "fmt": "#,0",
+            "center": "OS",
+            "colours": {}
+          }
+        },
+        {
+          "id": "lista",
+          "kind": "table",
+          "title": "Autorizações por OS",
+          "span": 2,
+          "sql": "SELECT a.id_os, a.nome, a.documento, a.prestador, julianday(o.dt_prazo) - julianday(o.dt_inicio) FROM autorizados a JOIN os o USING (id_os) ORDER BY o.dt_inicio DESC",
+          "extra_sql": null,
+          "options": {
+            "groups": [
+              {
+                "label": "OS"
+              },
+              {
+                "label": "Pessoa"
+              },
+              {
+                "label": "Documento"
+              },
+              {
+                "label": "Prestador"
+              }
+            ],
+            "values": [
+              {
+                "label": "Duração prevista (dias)",
+                "fmt": "#,0"
+              }
+            ],
+            "top": 60,
+            "order": "desc"
+          }
+        }
+      ]
+    }
+  ]
+}

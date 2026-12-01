@@ -282,7 +282,8 @@ function hover(el, selector, html) {
 
 function drawBars(el, o, rows) {
   if (o.diverging) return drawDiverging(el, o, rows);
-  const data = rows.filter((r) => r[1]).sort((a, b) => b[1] - a[1]).slice(0, o.top || undefined);
+  const byLabel = (a, b) => String(a[0]).localeCompare(String(b[0]), 'pt-BR', {numeric: true});
+  const data = rows.filter((r) => r[1]).sort((a, b) => (o.order === 'label' ? byLabel(a, b) : b[1] - a[1])).slice(0, o.top || undefined);
   if (!data.length) return empty(el);
   const max = Math.max(...data.map((r) => Math.abs(r[1])));
   el.innerHTML = `<div class="bars">${data.map((r) => `<div class="bar-row"><span title="${esc(r[0])}">${esc(r[0])}</span><div class="track"><i style="--tone:${palette(o.tone)}" data-width="${(Math.abs(r[1]) / max * 100).toFixed(1)}"></i></div><b>${esc(fmt(r[1], o.fmt))}</b></div>`).join('')}</div>`;
@@ -436,7 +437,9 @@ function drawDiverging(el, o, rows) {
 function drawTable(el, o, rows) {
   const g = o.groups.length;
   const direction = o.order === 'asc' ? 1 : -1;
-  const data = rows.filter((r) => r[g] !== null).sort((a, b) => direction * (a[g] - b[g])).slice(0, o.top || undefined);
+  const byLabel = (a, b) => String(a[0]).localeCompare(String(b[0]), 'pt-BR', {numeric: true}) || b[g] - a[g];
+  const data = rows.filter((r) => r[g] !== null).sort((a, b) => (o.order === 'label' ? byLabel(a, b) : direction * (a[g] - b[g])))
+    .slice(0, o.top || undefined);
   if (!data.length) return empty(el);
   const max = Math.max(...data.map((r) => r[g])) || 1;
   const head = o.groups.map((c) => `<th>${esc(c.label)}</th>`).join('') + o.values.map((c) => `<th class="num">${esc(c.label)}</th>`).join('');
@@ -493,22 +496,25 @@ function drawMap(el, o, rows) {
       {maxZoom: 21, maxNativeZoom: 19, attribution: 'Imagens &copy; Esri'});
     const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 21, maxNativeZoom: 19,
       attribution: '&copy; OpenStreetMap'});
-    satellite.addTo(map);
+    (o.base === 'streets' ? streets : satellite).addTo(map);
     const details = (json) => (json ? JSON.parse(json) : []).filter(([, v]) => v !== null && v !== '')
       .map(([k, v, f]) => `<br>${esc(k)}: <b>${esc(f ? fmt(v, f, true) : fmt(v))}</b>`).join('');
     const groups = {};
     const add = (key, layer) => (groups[key] ||= L.layerGroup()).addLayer(layer);
-    rows.forEach(([lon, lat, category, label, polygon, info, layerName]) => {
+    const sizes = rows.map((r) => r[7]).filter((v) => typeof v === 'number');
+    const maxSize = sizes.length ? Math.max(...sizes) : 0;
+    rows.forEach(([lon, lat, category, label, polygon, info, layerName, size]) => {
       const kind = layerName || 'lotes';
       const shape = polygon ? JSON.parse(polygon) : null;
       const popup = `<strong>${esc(label)}</strong><br>${esc(category)}${details(info)}`;
       if (kind === 'lotes') {
         const colour = o.colours[category] || palette(0);
         const layer = shape ? L.polygon(shape, {color: '#ffffff', weight: 1, fillColor: colour, fillOpacity: 0.7})
-          : L.circleMarker([lat, lon], {radius: 6, color: colour, fillOpacity: 0.8});
+          : L.circleMarker([lat, lon], {radius: maxSize && typeof size === 'number' ? 6 + 18 * Math.sqrt(size / maxSize) : 6,
+            color: '#ffffff', weight: 1.5, fillColor: colour, fillOpacity: 0.75});
         layer.bindPopup(popup);
         layer.on('mouseover', () => layer.setStyle({fillOpacity: 0.95}));
-        layer.on('mouseout', () => layer.setStyle({fillOpacity: 0.7}));
+        layer.on('mouseout', () => layer.setStyle({fillOpacity: shape ? 0.7 : 0.75}));
         add(`lotes:${category}`, layer);
       } else if (shape) {
         const colour = (o.layer_colours[kind] || {})[category] || '#cbd5e1';

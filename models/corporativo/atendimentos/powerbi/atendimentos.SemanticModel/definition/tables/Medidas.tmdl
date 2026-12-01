@@ -1,0 +1,175 @@
+table Medidas
+	lineageTag: 861fd865-f0ac-59c8-b44b-49538d8b2cda
+
+	measure atendimentos = ```
+			COUNTROWS('tb_atendimentos')
+			```
+		formatString: #,0
+		lineageTag: c750a2ae-3f27-5989-b11d-82bb4a0cf376
+
+	measure clientes_atendidos = ```
+			COALESCE(DISTINCTCOUNT('tb_atendimentos'[id_cliente]), 0)
+			```
+		formatString: #,0
+		lineageTag: e07e4897-4ff8-5792-a252-9f42398903b7
+
+	measure novos_clientes = ```
+			CALCULATE(DISTINCTCOUNT('tb_atendimentos'[id_cliente]), 'tb_atendimentos'[novo_cliente] = "Sim")
+			```
+		formatString: #,0
+		lineageTag: 2455d7f8-b58f-57c0-8368-10805831a794
+
+	measure clientes_recorrentes = ```
+			[clientes_atendidos] - [novos_clientes]
+			```
+		formatString: #,0
+		lineageTag: 540edeaf-6038-5e6c-a3c6-cf9ba3f7c1bb
+
+	measure ocorrencias_registradas = ```
+			COALESCE(CALCULATE(COUNTROWS('tb_servicos'), CONTAINSSTRING('tb_servicos'[servico], "Ocorrência")), 0)
+			```
+		formatString: #,0
+		lineageTag: 20ace6b1-0484-5e6c-ac2d-38829ce90194
+
+	measure boletos_emitidos = ```
+			COALESCE(CALCULATE(COUNTROWS('tb_servicos'), CONTAINSSTRING('tb_servicos'[servico], "Boleto")), 0)
+			```
+		formatString: #,0
+		lineageTag: d526737c-573f-5696-af84-4f994dff1728
+
+	measure saldos_consultados = ```
+			COALESCE(CALCULATE(COUNTROWS('tb_servicos'), CONTAINSSTRING('tb_servicos'[servico], "Saldo")), 0)
+			```
+		formatString: #,0
+		lineageTag: 9cdd86f9-ce12-5112-a953-18a4e5da275e
+
+	measure clientes_atendidos_mes_anterior = ```
+			CALCULATE([clientes_atendidos], DATEADD('calendario'[data], -1, MONTH))
+			```
+		formatString: #,0
+		lineageTag: c4444532-f89a-5d0f-b005-8fe658378675
+
+	measure ocorrencias_mes_anterior = ```
+			CALCULATE([ocorrencias_registradas], DATEADD('calendario'[data], -1, MONTH))
+			```
+		formatString: #,0
+		lineageTag: e79b9906-f2d1-526e-bf0a-0e91debfe2f8
+
+	measure boletos_mes_anterior = ```
+			CALCULATE([boletos_emitidos], DATEADD('calendario'[data], -1, MONTH))
+			```
+		formatString: #,0
+		lineageTag: e7298415-f173-509f-861e-ae05367a6294
+
+	measure saldos_mes_anterior = ```
+			CALCULATE([saldos_consultados], DATEADD('calendario'[data], -1, MONTH))
+			```
+		formatString: #,0
+		lineageTag: dec6fc83-7628-54d2-badf-6c9d83787765
+
+	measure interacoes_ia = ```
+			COUNTROWS('tb_interacoes_ia')
+			```
+		formatString: #,0
+		lineageTag: 478f2a65-3d1d-5f25-983a-c41f18d84db9
+
+	measure tempo_resposta_h = ```
+			DIVIDE(AVERAGE('tb_atendimento_humano'[tempo_resposta_min]), 60)
+			```
+		formatString: #,0.0 h
+		lineageTag: 25accad8-aac9-55dc-b53d-5edf207e7502
+
+	measure meta_tempo_resposta_h = ```
+			24
+			```
+		formatString: #,0 h
+		lineageTag: cd58b7f2-0026-52c2-9d83-26fd26a29ff8
+
+	measure resolvidos = ```
+			DIVIDE(CALCULATE(COUNTROWS('tb_contato_final'), 'tb_contato_final'[resolvido] = "Sim"), COUNTROWS('tb_contato_final'))
+			```
+		formatString: 0.0%
+		lineageTag: b36c61ad-4d71-5207-b5e6-4c86713afe54
+
+	measure respostas_finais = ```
+			COUNTROWS('tb_contato_final')
+			```
+		formatString: #,0
+		lineageTag: 56e4e7e7-76ab-5bf1-92c3-e2a9a779dc65
+
+	measure avaliacoes = ```
+			COUNTROWS('tb_avaliacoes')
+			```
+		formatString: #,0
+		lineageTag: 5f5e21c1-c3e7-5549-8fd6-f50884665aef
+
+	measure nota_media = ```
+			AVERAGE('tb_avaliacoes'[nota])
+			```
+		formatString: 0.0
+		lineageTag: c9088289-c7b5-5305-909b-bed710398fa7
+
+	measure satisfeitos = ```
+			DIVIDE(CALCULATE(COUNTROWS('tb_avaliacoes'), 'tb_avaliacoes'[nota] >= 4), COUNTROWS('tb_avaliacoes'))
+			```
+		formatString: 0.0%
+		lineageTag: 981abeb5-002a-5a58-a696-0cea108a16b9
+
+	measure participacao_maior_motivo = ```
+			DIVIDE(MAXX(VALUES('tb_contato_inicial'[motivo]), COUNTROWS('tb_contato_inicial')), COUNTROWS('tb_contato_inicial'))
+			```
+		formatString: 0%
+		lineageTag: de88d597-aa01-52f5-80f3-f66b23428963
+
+	measure contatos = ```
+			COUNTROWS('tb_contato_inicial')
+			```
+		formatString: #,0
+		lineageTag: d824e738-3128-53ed-9470-962448a6940b
+
+	measure insight_destaques_1 = ```
+			"• " & FORMAT([clientes_atendidos], "#,0") & " clientes atendidos no período, " & FORMAT([novos_clientes], "#,0") & " deles pela primeira vez"
+			```
+		displayFolder: Insights
+		lineageTag: ff4c6858-2b8a-5776-9a07-29981f22ec78
+
+	measure insight_destaques_2 = ```
+			IF([resolvidos] >= 0.8, "✔ ", "⚠ ") & FORMAT([resolvidos], "0.0%") & " dos clientes que responderam tiveram o problema resolvido"
+			```
+		displayFolder: Insights
+		lineageTag: c19485d5-f641-5ad0-bb81-0521177159b0
+
+	measure insight_destaques_3 = ```
+			IF([tempo_resposta_h] <= 24, "✔ ", "⚠ ") & "Tempo médio de resposta do atendimento humano: " & FORMAT([tempo_resposta_h], "#,0.0 h") & ", contra a meta de 24 h"
+			```
+		displayFolder: Insights
+		lineageTag: 42774c5b-73c2-5333-9c5f-1e339bdd881f
+
+	measure insight_destaques_4 = ```
+			IF([satisfeitos] >= 0.75, "✔ ", "⚠ ") & "Nota média de " & FORMAT([nota_media], "0.0") & " em 5, com " & FORMAT([satisfeitos], "0%") & " de avaliações 4 ou 5"
+			```
+		displayFolder: Insights
+		lineageTag: 0bbe4abf-2aca-5281-b471-26a34afcdee2
+
+	measure insight_destaques_5 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_contato_inicial'[motivo]), NOT ISBLANK([contatos])), [contatos], DESC), 'tb_contato_inicial'[motivo]) & " é o principal motivo de contato (" & FORMAT([participacao_maior_motivo], "0%") & ")"
+			```
+		displayFolder: Insights
+		lineageTag: 637047ab-a5b1-5977-a6bc-fb62bb33f8d0
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 2ab9c9d6-e5dc-56ea-affb-4ed1ceaebc63
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

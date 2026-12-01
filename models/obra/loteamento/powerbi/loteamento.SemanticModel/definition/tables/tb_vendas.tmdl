@@ -1,0 +1,119 @@
+table tb_vendas
+	lineageTag: 6d01f759-fecf-5513-b794-d6b6841f39a2
+
+	column lote
+		dataType: string
+		lineageTag: 01dedc67-a3d4-57cd-964b-d1f7831716c4
+		summarizeBy: none
+		sourceColumn: lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_venda
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: f2cccabe-869c-5480-938b-610181ad8acd
+		summarizeBy: none
+		sourceColumn: data_venda
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_pessoa
+		dataType: string
+		lineageTag: 78e0008b-e0c8-521e-b5b8-6afd3af73506
+		summarizeBy: none
+		sourceColumn: tipo_pessoa
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 28e176de-0946-5eff-9f5f-54708624ac4a
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_renda
+		dataType: string
+		lineageTag: 92309db4-fcc7-59d8-96db-eb4349842f7e
+		summarizeBy: none
+		sourceColumn: faixa_renda
+
+		annotation SummarizationSetBy = Automatic
+
+	column setor_economico
+		dataType: string
+		lineageTag: 6ccc6602-f08a-5bd7-8da9-790875e7c94d
+		summarizeBy: none
+		sourceColumn: setor_economico
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade_comprador
+		dataType: string
+		lineageTag: 986328e9-b979-58d5-8141-7e806423a698
+		summarizeBy: none
+		sourceColumn: cidade_comprador
+
+		annotation SummarizationSetBy = Automatic
+
+	column imobiliaria
+		dataType: string
+		lineageTag: a459a4aa-5ddc-52b5-9877-6ea5932d86a6
+		summarizeBy: none
+		sourceColumn: imobiliaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column corretor
+		dataType: string
+		lineageTag: 04382e3f-0649-5604-9b1d-b78671f101d4
+		summarizeBy: none
+		sourceColumn: corretor
+
+		annotation SummarizationSetBy = Automatic
+
+	column plano
+		dataType: string
+		lineageTag: 3013e1e7-e4c0-53ee-b946-ea11daad2f4c
+		summarizeBy: none
+		sourceColumn: plano
+
+		annotation SummarizationSetBy = Automatic
+
+	column parcelas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8a54f21d-5500-5853-8167-7969b9934ad0
+		summarizeBy: sum
+		sourceColumn: parcelas
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_ato
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: e3ca5f3d-15d0-5c76-84f2-28a9bf640adf
+		summarizeBy: sum
+		sourceColumn: valor_ato
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_parcela
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: aa5bf5a6-7635-596f-af66-571ab48a76d3
+		summarizeBy: sum
+		sourceColumn: valor_parcela
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_vendas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_vendas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"lote", type text}, {"data_venda", type date}, {"tipo_pessoa", type text}, {"sexo", type text}, {"faixa_renda", type text}, {"setor_economico", type text}, {"cidade_comprador", type text}, {"imobiliaria", type text}, {"corretor", type text}, {"plano", type text}, {"parcelas", Int64.Type}, {"valor_ato", type number}, {"valor_parcela", type number}})
+				in
+				    Typed

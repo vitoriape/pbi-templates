@@ -1,0 +1,95 @@
+table tb_os
+	lineageTag: f5df074f-1cae-56ef-8ac0-d83ed758db62
+
+	column id_os
+		dataType: string
+		lineageTag: 226eb266-a7a9-520b-a892-6d89ed9a362b
+		summarizeBy: none
+		sourceColumn: id_os
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: e034b4f9-d30b-514f-beab-6516e4e33fea
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column prestador
+		dataType: string
+		lineageTag: d691bd4e-5431-517d-b919-718f93fd2502
+		summarizeBy: none
+		sourceColumn: prestador
+
+		annotation SummarizationSetBy = Automatic
+
+	column setor
+		dataType: string
+		lineageTag: ba8dec89-d0c8-5128-85d2-364f6688631d
+		summarizeBy: none
+		sourceColumn: setor
+
+		annotation SummarizationSetBy = Automatic
+
+	column lojista
+		dataType: string
+		lineageTag: 183f5a6b-fc69-5bc0-8ca0-c44181c2adb0
+		summarizeBy: none
+		sourceColumn: lojista
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_cadastro
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 8fd9469e-db3c-5005-93dc-af96c6642e7d
+		summarizeBy: none
+		sourceColumn: dt_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_inicio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: f724e6ec-6f0b-530f-9d87-7a794ed4b374
+		summarizeBy: none
+		sourceColumn: dt_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_prazo
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 4352c523-9f1d-5441-bb51-ce06f9ca9233
+		summarizeBy: none
+		sourceColumn: dt_prazo
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_conclusao
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: c65eb502-ac56-518c-82b8-3d08101a557d
+		summarizeBy: none
+		sourceColumn: dt_conclusao
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 1b06feb4-b7df-5f52-9ac1-53ab1661cb27
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_os = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_os"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_os", type text}, {"tipo", type text}, {"prestador", type text}, {"setor", type text}, {"lojista", type text}, {"dt_cadastro", type date}, {"dt_inicio", type date}, {"dt_prazo", type date}, {"dt_conclusao", type date}, {"status", type text}})
+				in
+				    Typed

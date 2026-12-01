@@ -1,0 +1,83 @@
+table calendario
+	lineageTag: 527177ae-63be-5ac2-98d9-5706ac2fbead
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 4a27125b-59bc-514b-881e-493292cc6a62
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [data]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 790dc900-8f9e-5c2a-986a-93519d3b4a75
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1012c7e3-b276-590d-a717-f5d75fd53a48
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [mes_num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: string
+		lineageTag: a2873367-e39f-54e5-80a9-3c3b0dfa9206
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [mes]
+		sortByColumn: mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1375cdf-e717-5915-b9b7-543296519ac7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ano_mes_num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_ano
+		dataType: string
+		lineageTag: 5b3c178b-0608-5339-87b4-cdf871ab5759
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [mes_ano]
+		sortByColumn: ano_mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendario = calculated
+		mode: import
+		source = ```
+				VAR _inicio = DATE(YEAR(MIN('tb_atendimentos'[data])), 1, 1)
+				VAR _fim = DATE(YEAR(MAX('tb_atendimentos'[data])), 12, 31)
+				RETURN
+				    SELECTCOLUMNS(
+				        CALENDAR(_inicio, _fim),
+				        "data", [Date],
+				        "ano", YEAR([Date]),
+				        "mes_num", MONTH([Date]),
+				        "mes", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3),
+				        "ano_mes_num", YEAR([Date]) * 100 + MONTH([Date]),
+				        "mes_ano", MID("janfevmarabrmaijunjulagosetoutnovdez", (MONTH([Date]) - 1) * 3 + 1, 3) & "/" & RIGHT(YEAR([Date]), 2)
+				    )
+				```

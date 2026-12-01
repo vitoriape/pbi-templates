@@ -248,7 +248,8 @@
             "fmt": "#,0",
             "top": null,
             "tone": 0,
-            "diverging": false
+            "diverging": false,
+            "order": "value"
           }
         },
         {

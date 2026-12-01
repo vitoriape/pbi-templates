@@ -126,6 +126,76 @@ table Medidas
 		formatString: #,0
 		lineageTag: cd63d62b-27ca-5788-9d2c-aaf389b3e138
 
+	measure compradores = ```
+			COUNTROWS('tb_vendas')
+			```
+		formatString: #,0
+		displayFolder: Comercialização
+		lineageTag: f6ac65ff-d347-58e6-b52f-99bbdb19f8ed
+
+	measure valor_ato = ```
+			SUM('tb_vendas'[valor_ato])
+			```
+		formatString: R$ #,0
+		displayFolder: Comercialização
+		lineageTag: e2ab4d5a-0d47-5bc8-8399-0a3912b2eac1
+
+	measure parcela_media = ```
+			CALCULATE(AVERAGE('tb_vendas'[valor_parcela]), 'tb_vendas'[parcelas] > 1)
+			```
+		formatString: R$ #,0
+		displayFolder: Comercialização
+		lineageTag: d4500dd2-290f-5df2-8450-6e9793763bb0
+
+	measure prazo_medio = ```
+			AVERAGE('tb_vendas'[parcelas])
+			```
+		formatString: #,0
+		displayFolder: Comercialização
+		lineageTag: 027579e5-cd51-5df5-baac-78d2efbec618
+
+	measure vendas_financiadas = ```
+			DIVIDE(CALCULATE(COUNTROWS('tb_vendas'), 'tb_vendas'[parcelas] > 1), COUNTROWS('tb_vendas'))
+			```
+		formatString: 0%
+		displayFolder: Comercialização
+		lineageTag: 41cb2986-40df-5eff-baa9-222f9ea3d48e
+
+	measure recebido = ```
+			CALCULATE(SUM('tb_recebiveis'[valor]), 'tb_recebiveis'[situacao] = "Recebido")
+			```
+		formatString: R$ #,0
+		displayFolder: Recebíveis
+		lineageTag: c48057c7-8b2a-59fd-898e-bfba35a69414
+
+	measure a_receber = ```
+			CALCULATE(SUM('tb_recebiveis'[valor]), 'tb_recebiveis'[situacao] = "A receber")
+			```
+		formatString: R$ #,0
+		displayFolder: Recebíveis
+		lineageTag: 564d6db1-90f5-5a70-92b6-e3813e1f5184
+
+	measure em_atraso = ```
+			CALCULATE(SUM('tb_recebiveis'[valor]), 'tb_recebiveis'[situacao] = "Em atraso")
+			```
+		formatString: R$ #,0
+		displayFolder: Recebíveis
+		lineageTag: cb87fd4e-7093-5fc2-93c8-cfaa9e0736a6
+
+	measure recebiveis = ```
+			SUM('tb_recebiveis'[valor])
+			```
+		formatString: R$ #,0
+		displayFolder: Recebíveis
+		lineageTag: e8a227e7-7a84-551b-8da6-82baba22fd6d
+
+	measure inadimplencia = ```
+			DIVIDE([em_atraso], [recebido] + [em_atraso])
+			```
+		formatString: 0.0%
+		displayFolder: Recebíveis
+		lineageTag: ecd23c25-6bc0-5c3f-848b-86bbcba8bf6a
+
 	measure insight_destaques_1 = ```
 			IF([desvio_absorcao] >= 0, "✔ ", "⚠ ") & FORMAT([pct_vendido], "0.0%") & " dos lotes vendidos, " & FORMAT([desvio_absorcao], "+0.0%;-0.0%;0.0%") & " em relação à meta de " & FORMAT([meta_absorcao_hoje], "0%") & " até hoje"
 			```
@@ -149,6 +219,30 @@ table Medidas
 			```
 		displayFolder: Insights
 		lineageTag: 8840ca2c-8332-5b06-bf85-4d760253af57
+
+	measure insight_destaques_com_1 = ```
+			"• " & FORMAT([vendas_financiadas], "0%") & " das vendas são financiadas, com parcela média de " & FORMAT([parcela_media], "R$ #,0")
+			```
+		displayFolder: Insights
+		lineageTag: b2882bbb-4441-5d43-9481-da28b766dd64
+
+	measure insight_destaques_com_2 = ```
+			IF([inadimplencia] <= 0.05, "✔ ", "⚠ ") & FORMAT([inadimplencia], "0.0%") & " da carteira vencida está em atraso (" & FORMAT([em_atraso], "R$ #,0") & ")"
+			```
+		displayFolder: Insights
+		lineageTag: 24abcc29-274a-59a9-b1f8-888312e52fd9
+
+	measure insight_destaques_com_3 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_vendas'[imobiliaria]), NOT ISBLANK([compradores])), [compradores], DESC), 'tb_vendas'[imobiliaria]) & " lidera as vendas, com " & FORMAT(MAXX(VALUES('tb_vendas'[imobiliaria]), [compradores]), "#,0") & " lotes"
+			```
+		displayFolder: Insights
+		lineageTag: 199be37a-0ebd-5da7-9fca-709fde235c03
+
+	measure insight_destaques_com_4 = ```
+			"• " & MAXX(TOPN(1, FILTER(VALUES('tb_vendas'[cidade_comprador]), NOT ISBLANK([compradores])), [compradores], DESC), 'tb_vendas'[cidade_comprador]) & " concentra " & FORMAT(DIVIDE(MAXX(VALUES('tb_vendas'[cidade_comprador]), [compradores]), [compradores]), "0%") & " dos compradores"
+			```
+		displayFolder: Insights
+		lineageTag: 71127091-d7cf-518f-a2bf-18f434b87e97
 
 	column Medidas
 		dataType: string

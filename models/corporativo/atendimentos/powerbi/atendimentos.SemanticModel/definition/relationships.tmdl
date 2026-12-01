@@ -1,0 +1,27 @@
+relationship 979f5b24-63f5-52ae-b470-e99a7688dedc
+	fromColumn: tb_contato_inicial.id
+	toColumn: tb_atendimentos.id
+
+relationship 47236a73-e7bc-5950-bcd5-913b04391ecf
+	fromColumn: tb_interacoes_ia.id
+	toColumn: tb_atendimentos.id
+
+relationship 3393b371-4a75-5c7e-beb2-a9d9c954237e
+	fromColumn: tb_servicos.id
+	toColumn: tb_atendimentos.id
+
+relationship f5d2668f-95e9-5768-977e-44e54550dcc3
+	fromColumn: tb_atendimento_humano.id
+	toColumn: tb_atendimentos.id
+
+relationship e783e635-876f-5dbd-a3f0-e32ffd152816
+	fromColumn: tb_contato_final.id
+	toColumn: tb_atendimentos.id
+
+relationship c9ae7585-1273-5413-9774-348c81839362
+	fromColumn: tb_avaliacoes.id
+	toColumn: tb_atendimentos.id
+
+relationship ee27f6f0-8c71-5bb1-b890-78fee8f5e59c
+	fromColumn: tb_atendimentos.data
+	toColumn: calendario.data
