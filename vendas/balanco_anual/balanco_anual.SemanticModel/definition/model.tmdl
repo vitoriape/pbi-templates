@@ -1,0 +1,14 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table calendario
+ref table tb_produtos
+ref table tb_lojas
+ref table tb_vendas
+ref table tb_metas
+ref table Medidas

@@ -1,0 +1,11 @@
+relationship 3a21205b-f2ba-5088-81fa-7acafd55aba7
+	fromColumn: tb_bovinos.propriedade
+	toColumn: tb_propriedades.propriedade
+
+relationship dbada00a-bc9d-5988-a0ca-8ca2df2249e0
+	fromColumn: tb_inventario_mensal.propriedade
+	toColumn: tb_propriedades.propriedade
+
+relationship 8e62c714-2a97-50ae-aea8-d4a3d480b5ed
+	fromColumn: tb_inventario_mensal.data
+	toColumn: calendario.data

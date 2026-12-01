@@ -1,0 +1,37 @@
+table tb_estacoes
+	lineageTag: 8bbb2699-2d36-5aff-82af-e496c38658e1
+
+	column estacao
+		dataType: string
+		lineageTag: 0dccc2ed-89a8-5c17-8f57-1bdf6fcd6087
+		summarizeBy: none
+		sourceColumn: estacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 3f03fd4e-8fe9-5341-bc1c-74c256317373
+		summarizeBy: none
+		sourceColumn: inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: af89545e-3c9a-5006-b0df-71ebc7ad7491
+		summarizeBy: none
+		sourceColumn: fim
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_estacoes = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_estacoes"),
+				    Typed = Table.TransformColumnTypes(Source, {{"estacao", type text}, {"inicio", type date}, {"fim", type date}})
+				in
+				    Typed

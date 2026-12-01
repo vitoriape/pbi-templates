@@ -1,0 +1,28 @@
+table tb_propriedades
+	lineageTag: 5e68f2f5-9a20-503b-b520-4a80db88c188
+
+	column propriedade
+		dataType: string
+		lineageTag: 8030b20a-c421-5c67-8464-648c328cf33b
+		summarizeBy: none
+		sourceColumn: propriedade
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_ha
+		dataType: double
+		formatString: #,0.0 ha
+		lineageTag: 90765de4-49fb-50e0-9155-3e8ef7d856e4
+		summarizeBy: sum
+		sourceColumn: area_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_propriedades = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_propriedades"),
+				    Typed = Table.TransformColumnTypes(Source, {{"propriedade", type text}, {"area_ha", type number}})
+				in
+				    Typed

@@ -1,0 +1,78 @@
+table tb_bovinos
+	lineageTag: 055ba242-ef3d-5e0f-97cc-be05c8a79030
+
+	column id_animal
+		dataType: int64
+		formatString: #,0
+		lineageTag: 227e26b9-e153-575b-835d-e410d581e567
+		summarizeBy: none
+		sourceColumn: id_animal
+
+		annotation SummarizationSetBy = Automatic
+
+	column propriedade
+		dataType: string
+		lineageTag: bb1b91fa-db57-515d-9c5e-52caa2d25657
+		summarizeBy: none
+		sourceColumn: propriedade
+
+		annotation SummarizationSetBy = Automatic
+
+	column regime
+		dataType: string
+		lineageTag: f8d9c3f2-13ae-5c33-b5d0-d2ec5bba255b
+		summarizeBy: none
+		sourceColumn: regime
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 5f8f59dc-d05d-5cb6-896f-d8b1ad276ea3
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column raca
+		dataType: string
+		lineageTag: 72a53639-e5f3-5aab-9816-974fb376114b
+		summarizeBy: none
+		sourceColumn: raca
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 364f46b5-53e1-5055-881f-cbf691e4a9d4
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_kg
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e003eccf-3740-5f15-b8ae-56a824f1c707
+		summarizeBy: sum
+		sourceColumn: peso_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ua
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8a57690e-7b69-5228-a66b-5fcb9bb35852
+		summarizeBy: sum
+		sourceColumn: ua
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_bovinos = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_bovinos"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_animal", Int64.Type}, {"propriedade", type text}, {"regime", type text}, {"categoria", type text}, {"raca", type text}, {"sexo", type text}, {"peso_kg", type number}, {"ua", type number}})
+				in
+				    Typed

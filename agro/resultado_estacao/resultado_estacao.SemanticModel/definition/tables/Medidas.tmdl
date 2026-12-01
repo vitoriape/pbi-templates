@@ -1,0 +1,165 @@
+table Medidas
+	lineageTag: 05378b00-e19e-53cd-8b79-c09aa7e72d6e
+
+	measure expostas = ```
+			COUNTROWS('tb_estacao')
+			```
+		formatString: #,0
+		lineageTag: f55166fb-6cc9-57d4-8424-2364564aa269
+
+	measure prenhes = ```
+			CALCULATE(COUNTROWS('tb_estacao'), 'tb_estacao'[diagnostico] = "Prenhe")
+			```
+		formatString: #,0
+		lineageTag: 8bfe7b72-a79c-5a48-9089-33bf296c0d19
+
+	measure taxa_prenhez = ```
+			DIVIDE([prenhes], [expostas])
+			```
+		formatString: 0.0%
+		lineageTag: 11b89768-efaa-5b61-892c-fc78dd04baf8
+
+	measure partos = ```
+			COUNTROWS('tb_partos')
+			```
+		formatString: #,0
+		lineageTag: 65f131d9-cfe4-5185-919e-3950e4ecb72a
+
+	measure nascidos_vivos = ```
+			CALCULATE(COUNTROWS('tb_partos'), 'tb_partos'[situacao] = "Vivo")
+			```
+		formatString: #,0
+		lineageTag: 07e8b0c3-3c1b-5415-b64b-545cfc0938a8
+
+	measure taxa_natalidade = ```
+			DIVIDE([nascidos_vivos], [expostas])
+			```
+		formatString: 0.0%
+		lineageTag: 9574d99f-a1f2-5d4e-b26b-5509238ecfa5
+
+	measure peso_nascer = ```
+			AVERAGE('tb_partos'[peso_nascer])
+			```
+		formatString: #,0.0 kg
+		lineageTag: 2077fa83-50b4-55b4-9f6a-2da5fbec603b
+
+	measure meta_prenhez = ```
+			[expostas] * 0.8
+			```
+		formatString: #,0
+		lineageTag: 985d7c2e-f8de-5a13-9d3b-5755607ddd58
+
+	measure html_header = ```
+			VAR _d = MAX('tb_partos'[data_parto])
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='hd'><div><h1>Resultado da Estação de Monta</h1><p>Prenhez, partos e desempenho por protocolo</p></div><span>"
+			        & IF(ISBLANK(_d), "Sem dados", "Dados até " & FORMAT(_d, "dd/MM/yyyy")) & "</span></div>"
+			```
+		displayFolder: HTML
+		lineageTag: 8cbaa632-869e-5402-933e-03db7c1cca83
+
+	measure html_kpis = ```
+			VAR _k0 = [expostas]
+			VAR _k1 = [prenhes]
+			VAR _k2 = [taxa_prenhez]
+			VAR _k3 = [partos]
+			VAR _k4 = [peso_nascer]
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='kp'>" & "<div style='--c:#2563eb'><span>Matrizes expostas</span><b>" & IF(ISBLANK(_k0), "–", FORMAT(_k0, "#,0")) & "</b><small>" & "na estação" & "</small></div>"
+			        & "<div style='--c:#16a34a'><span>Prenhes</span><b>" & IF(ISBLANK(_k1), "–", FORMAT(_k1, "#,0")) & "</b><small>" & "diagnóstico positivo" & "</small></div>"
+			        & "<div style='--c:#f59e0b'><span>Taxa de prenhez</span><b>" & IF(ISBLANK(_k2), "–", FORMAT(_k2, "0.0%")) & "</b><small>" & "meta 80%" & "</small></div>"
+			        & "<div style='--c:#db2777'><span>Partos</span><b>" & IF(ISBLANK(_k3), "–", FORMAT(_k3, "#,0")) & "</b><small>" & FORMAT([taxa_natalidade], "0.0%") & " de natalidade" & "</small></div>"
+			        & "<div style='--c:#7c3aed'><span>Peso ao nascer</span><b>" & IF(ISBLANK(_k4), "–", FORMAT(_k4, "#,0.0 kg")) & "</b><small>" & "média dos bezerros" & "</small></div>" & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: e7b3b7d0-ed72-5ef4-a0f8-1c0bddcdf30e
+
+	measure html_protocolo = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('tb_estacao'[protocolo]), "@v", [taxa_prenhez]), NOT ISBLANK([@v]) && [@v] <> 0)
+			VAR _r = _t
+			VAR _max = MAXX(_r, ABS([@v]))
+			VAR _body =
+			    CONCATENATEX(
+			        _r,
+			        "<div class='br'><span title='" & 'tb_estacao'[protocolo] & "'>" & 'tb_estacao'[protocolo] & "</span><div class='tr'><i style='--c:#2563eb;width:"
+			            & FORMAT(DIVIDE(ABS([@v]), _max) * 100, "0.0", "en-US") & "%'></i></div><b>" & FORMAT([@v], "0.0%") & "</b></div>",
+			        "",
+			        [@v], DESC
+			    )
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Taxa de prenhez por protocolo</h3>" & IF(ISBLANK(_max), "<p class='e'>Sem dados para os filtros</p>", "<div class='bs'>" & _body & "</div>") & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 80093c24-af1e-5d21-845a-940a94548300
+
+	measure html_categoria = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('tb_matrizes'[categoria]), "@v", [taxa_prenhez]), NOT ISBLANK([@v]) && [@v] <> 0)
+			VAR _r = _t
+			VAR _max = MAXX(_r, ABS([@v]))
+			VAR _body =
+			    CONCATENATEX(
+			        _r,
+			        "<div class='br'><span title='" & 'tb_matrizes'[categoria] & "'>" & 'tb_matrizes'[categoria] & "</span><div class='tr'><i style='--c:#16a34a;width:"
+			            & FORMAT(DIVIDE(ABS([@v]), _max) * 100, "0.0", "en-US") & "%'></i></div><b>" & FORMAT([@v], "0.0%") & "</b></div>",
+			        "",
+			        [@v], DESC
+			    )
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Taxa de prenhez por categoria</h3>" & IF(ISBLANK(_max), "<p class='e'>Sem dados para os filtros</p>", "<div class='bs'>" & _body & "</div>") & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 82712f6b-02bf-5a8a-abd7-68e194001149
+
+	measure html_partos = ```
+			VAR _t = FILTER(ADDCOLUMNS(SUMMARIZE('calendario', 'calendario'[ano_mes_num], 'calendario'[mes_ano]), "@s0", [partos]), NOT ISBLANK([@s0]))
+			VAR _x = ADDCOLUMNS(_t, "@i", RANKX(_t, 'calendario'[ano_mes_num], , ASC, Dense))
+			VAR _n = COUNTROWS(_t)
+			VAR _m0 = MAXX(_t, [@s0])
+			VAR _max = MAX(0, COALESCE(_m0, 0))
+			VAR _bw = DIVIDE(560, _n)
+			VAR _step = MAX(1, CEILING(DIVIDE(_n, 12), 1))
+			VAR _svg =
+			    "<svg viewBox='0 0 600 220' style='width:100%;flex:1;min-height:0'><line x1='40' x2='600' y1='25' y2='25' stroke='#eef2f7'/><line x1='40' x2='600' y1='80' y2='80' stroke='#eef2f7'/><line x1='40' x2='600' y1='135' y2='135' stroke='#eef2f7'/><line x1='40' x2='600' y1='190' y2='190' stroke='#eef2f7'/>"
+			        & "<text x='36' y='29' font-size='10' fill='#94a3b8' text-anchor='end'>" & FORMAT(_max, "#,0") & "</text>"
+			        & CONCATENATEX(FILTER(_x, NOT ISBLANK([@s0])),
+			            "<rect x='" & FORMAT(40 + ([@i] - 1) * _bw + _bw * 0.15 + 0 * _bw * 0.7 / 1, "0.0", "en-US") & "' y='" & FORMAT(190 - DIVIDE([@s0], _max) * 165, "0.0", "en-US") & "' width='" & FORMAT(_bw * 0.7 / 1, "0.0", "en-US")
+			                & "' height='" & FORMAT(DIVIDE([@s0], _max) * 165, "0.0", "en-US") & "' rx='2' fill='#db2777'><title>" & 'calendario'[mes_ano] & ": " & FORMAT([@s0], "#,0") & "</title></rect>",
+			            "", 'calendario'[ano_mes_num], ASC)
+			        & CONCATENATEX(FILTER(_x, MOD([@i] - 1, _step) = 0),
+			            "<text x='" & FORMAT(40 + ([@i] - 0.5) * _bw, "0.0", "en-US") & "' y='212' font-size='10' fill='#94a3b8' text-anchor='middle'>" & 'calendario'[mes_ano] & "</text>",
+			            "", 'calendario'[ano_mes_num], ASC)
+			        & "</svg>"
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Partos por mês</h3>" & "<div class='lg'><span><i style='background:#db2777'></i>Partos</span></div>" & IF(_n = 0 || _max = 0, "<p class='e'>Sem dados para os filtros</p>", _svg) & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 27e41873-4e07-569e-8f0f-879523124685
+
+	measure html_lotes = ```
+			VAR _t = ADDCOLUMNS(SUMMARIZE('tb_matrizes', 'tb_matrizes'[lote]), "@0", [taxa_prenhez], "@1", [expostas], "@2", [prenhes], "@3", [partos])
+			VAR _f = FILTER(_t, NOT ISBLANK([@0]))
+			VAR _r = _f
+			VAR _mx = MAXX(_r, [@0])
+			VAR _body = CONCATENATEX(_r, "<tr>" & "<td>" & 'tb_matrizes'[lote] & "</td>" & "<td class='n' style='background:linear-gradient(90deg,#dbeafe " & FORMAT(DIVIDE([@0], _mx) * 100, "0.0", "en-US") & "%,transparent 0)'>" & FORMAT([@0], "0.0%") & "</td>" & "<td class='n'>" & FORMAT([@1], "#,0") & "</td>" & "<td class='n'>" & FORMAT([@2], "#,0") & "</td>" & "<td class='n'>" & FORMAT([@3], "#,0") & "</td>" & "</tr>", "", [@0], DESC)
+			RETURN
+			    "<style>.w,.kp,.hd{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;box-sizing:border-box}.w{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:14px 16px;height:100%;overflow:hidden;display:flex;flex-direction:column}.w h3{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}.e{margin:auto;color:#94a3b8;font-size:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 20px;border-radius:14px;background:linear-gradient(120deg,#0f2a44,#1d4f7a);color:#fff}.hd h1{margin:0;font-size:20px;font-weight:700}.hd p{margin:2px 0 0;font-size:12px;opacity:.75}.hd span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}.kp{display:flex;gap:12px;height:100%}.kp>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;background:#fff;border:1px solid #e5e9f0;border-top:3px solid var(--c);border-radius:14px}.kp span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}.kp b{margin-top:4px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp small{margin-top:2px;font-size:11px;color:#94a3b8;white-space:nowrap}.bs{display:flex;flex-direction:column;gap:7px;overflow:auto}.br{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:10px;font-size:12px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}.br b{font-weight:600;min-width:64px;text-align:right}.tr{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:var(--c,#2563eb)}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 6px;font-size:11px;color:#64748b}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}svg text{font-family:Segoe UI,Arial,sans-serif}.dn{display:flex;align-items:center;gap:14px;flex:1;min-height:0}.dn svg{height:100%;max-height:190px;flex:0 0 auto}.dn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;flex:1}.dn li{display:flex;align-items:center;gap:8px;color:#475569}.dn li i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}.dn li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn li b{color:#1f2937}.tb{overflow:auto;flex:1}.tb table{width:100%;border-collapse:collapse;font-size:12px}.tb th{position:sticky;top:0;background:#f8fafc;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #e5e9f0}.tb td{padding:6px 8px;border-bottom:1px solid #f1f4f8;white-space:nowrap}.tb .n{text-align:right;font-variant-numeric:tabular-nums}.pg{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;color:#475569}.pr b{color:#1f2937}.pr .tr{grid-column:1/3;height:12px}.pr small{grid-column:1/3;color:#94a3b8;font-size:11px}</style><div class='w'><h3>Resultado por lote</h3>" & "<div class='tb'><table><thead><tr><th>Lote</th><th class='n'>Prenhez</th><th class='n'>Expostas</th><th class='n'>Prenhes</th><th class='n'>Partos</th></tr></thead><tbody>" & _body & "</tbody></table></div>" & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: 2c1391b7-4052-566a-94f1-75cab0c2f0b9
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 69aefa04-926f-5440-b435-75843bf42f1f
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Medidas = text], {})
+				in
+				    Source

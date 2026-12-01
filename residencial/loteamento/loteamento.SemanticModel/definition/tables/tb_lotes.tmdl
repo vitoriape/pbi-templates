@@ -1,0 +1,106 @@
+table tb_lotes
+	lineageTag: 0534f070-b456-5c2b-9fcb-2ad99503d5b2
+
+	column lote
+		dataType: string
+		lineageTag: ddf0aa8e-1d6b-57c7-b0e6-df5aceffe304
+		summarizeBy: none
+		sourceColumn: lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column quadra
+		dataType: string
+		lineageTag: 5b3d7cbf-9ac9-5307-b030-317cdd388930
+		summarizeBy: none
+		sourceColumn: quadra
+
+		annotation SummarizationSetBy = Automatic
+
+	column zona
+		dataType: string
+		lineageTag: 49ed4823-3630-5ba1-b8ca-3631099f6ef0
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_m2
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 126daa8c-248e-5132-adcc-53cc228a52d9
+		summarizeBy: sum
+		sourceColumn: area_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column frente_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 31e5c225-f75e-5387-98b5-8d88dd6bd662
+		summarizeBy: sum
+		sourceColumn: frente_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_m2
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 584de0fc-f497-52e8-a44f-b7606721f186
+		summarizeBy: sum
+		sourceColumn: valor_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_total
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: a7f10de4-eae4-5e32-8b91-c2811386bb88
+		summarizeBy: sum
+		sourceColumn: valor_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 32b98407-547e-5475-8172-f4bb7b0362f2
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 98c998e8-a1ae-5dc4-9779-1f0429da9c26
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		formatString: 0.000000
+		lineageTag: d181fe29-714d-59a1-b919-bc4cb66ac8be
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_venda
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 383d8b7d-c5d0-50eb-8238-305ef2d529c5
+		summarizeBy: none
+		sourceColumn: data_venda
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_lotes = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_lotes"),
+				    Typed = Table.TransformColumnTypes(Source, {{"lote", type text}, {"quadra", type text}, {"zona", type text}, {"area_m2", type number}, {"frente_m", type number}, {"valor_m2", type number}, {"valor_total", type number}, {"status", type text}, {"latitude", type number}, {"longitude", type number}, {"data_venda", type date}})
+				in
+				    Typed

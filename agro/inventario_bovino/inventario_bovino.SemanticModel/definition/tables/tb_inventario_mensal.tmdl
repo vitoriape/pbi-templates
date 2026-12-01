@@ -1,0 +1,46 @@
+table tb_inventario_mensal
+	lineageTag: be233787-7acb-5289-802e-42313411a6bf
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 5f3f0e41-d6bb-5a5f-b5a3-84dafa14b894
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column propriedade
+		dataType: string
+		lineageTag: 0a04c180-59c7-5445-900e-4b80ba810b09
+		summarizeBy: none
+		sourceColumn: propriedade
+
+		annotation SummarizationSetBy = Automatic
+
+	column cabecas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 184b73d9-bb26-5253-8ce0-9e48a42cdec7
+		summarizeBy: sum
+		sourceColumn: cabecas
+
+		annotation SummarizationSetBy = Automatic
+
+	column ua
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e6d2b7d4-3918-5c7a-b18a-8b0ccb16451e
+		summarizeBy: sum
+		sourceColumn: ua
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_inventario_mensal = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_inventario_mensal"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"propriedade", type text}, {"cabecas", Int64.Type}, {"ua", type number}})
+				in
+				    Typed

@@ -1,0 +1,175 @@
+table tb_folha
+	lineageTag: af74507f-e446-5f96-a0f6-d4b8b338bf4b
+
+	column id_lancamento
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0619fa1c-d356-5608-ac0b-c2247cd1fe7b
+		summarizeBy: none
+		sourceColumn: id_lancamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column semana
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 77788b31-9f2c-5258-8230-0053fee0cfea
+		summarizeBy: none
+		sourceColumn: semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		lineageTag: 473f6ad9-c023-58de-b42b-3d1cebb27b98
+		summarizeBy: none
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column projeto
+		dataType: string
+		lineageTag: a065e245-195d-5f9f-a20e-9a14bf2978c9
+		summarizeBy: none
+		sourceColumn: projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column centro_custos
+		dataType: string
+		lineageTag: 0a29647c-ed68-5b11-ab4b-8864ffefc8ab
+		summarizeBy: none
+		sourceColumn: centro_custos
+
+		annotation SummarizationSetBy = Automatic
+
+	column cc_superior
+		dataType: string
+		lineageTag: dc6e928d-a1cb-502d-8d50-ec48de2cddc8
+		summarizeBy: none
+		sourceColumn: cc_superior
+
+		annotation SummarizationSetBy = Automatic
+
+	column funcao
+		dataType: string
+		lineageTag: 551a02c5-0668-5028-853b-b5a645c48911
+		summarizeBy: none
+		sourceColumn: funcao
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_pagamento
+		dataType: string
+		lineageTag: b072ef77-fbc3-570b-b624-399847c2f4a3
+		summarizeBy: none
+		sourceColumn: tipo_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column colaborador
+		dataType: string
+		lineageTag: 74298649-ff0c-556f-b31e-80a02878aab4
+		summarizeBy: none
+		sourceColumn: colaborador
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_trabalhados
+		dataType: int64
+		formatString: #,0
+		lineageTag: 20813eb1-a726-5de5-9ea1-f2d6bde0899d
+		summarizeBy: sum
+		sourceColumn: dias_trabalhados
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_diaria
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 81869236-31e1-53f3-9ebf-a5ec5c61f766
+		summarizeBy: sum
+		sourceColumn: custo_diaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_diaria
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 831559c1-8423-5af7-b4db-abe0144faafd
+		summarizeBy: sum
+		sourceColumn: total_diaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora_extra
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: de8b341d-e6a2-59ab-91ff-c654ced1a830
+		summarizeBy: sum
+		sourceColumn: hora_extra
+
+		annotation SummarizationSetBy = Automatic
+
+	column alimentacao
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: b3ffff70-1733-5deb-878b-70f6ac9ad1d6
+		summarizeBy: sum
+		sourceColumn: alimentacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column combustivel
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 56422ab2-0d90-5ad8-bb3e-4339381b332c
+		summarizeBy: sum
+		sourceColumn: combustivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column material
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 23809074-38dc-5a63-b359-f4144a00ce3d
+		summarizeBy: sum
+		sourceColumn: material
+
+		annotation SummarizationSetBy = Automatic
+
+	column impostos
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 071fa305-356f-529e-a901-7b34abd1caf2
+		summarizeBy: sum
+		sourceColumn: impostos
+
+		annotation SummarizationSetBy = Automatic
+
+	column outros
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: d96561d7-7f48-574c-b092-f0cbff222b1d
+		summarizeBy: sum
+		sourceColumn: outros
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 08cfe9a6-4a8c-5e25-a997-780af9bcac60
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_folha = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_folha"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_lancamento", Int64.Type}, {"semana", type date}, {"periodo", type text}, {"projeto", type text}, {"centro_custos", type text}, {"cc_superior", type text}, {"funcao", type text}, {"tipo_pagamento", type text}, {"colaborador", type text}, {"dias_trabalhados", Int64.Type}, {"custo_diaria", type number}, {"total_diaria", type number}, {"hora_extra", type number}, {"alimentacao", type number}, {"combustivel", type number}, {"material", type number}, {"impostos", type number}, {"outros", type number}, {"total", type number}})
+				in
+				    Typed

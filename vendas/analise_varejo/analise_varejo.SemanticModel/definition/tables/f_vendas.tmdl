@@ -1,0 +1,110 @@
+table f_vendas
+	lineageTag: 812174c6-50ed-56ba-91c4-e4433a57e98a
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 295794f8-8051-5a7b-b614-3f3d1952c944
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produto
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7feb6c69-cc12-5581-9c4b-e16f59cc95c2
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_loja
+		dataType: int64
+		formatString: #,0
+		lineageTag: db916fbf-22d1-5be0-b028-337a2f734eac
+		summarizeBy: none
+		sourceColumn: id_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_promocao
+		dataType: int64
+		formatString: #,0
+		lineageTag: a3cc8cad-49d5-5cc1-b8ec-92409feea8be
+		summarizeBy: none
+		sourceColumn: id_promocao
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0db9a00b-5e56-542e-8ea0-06b996b01148
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_unitario
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: a39285ab-5783-5cf8-9998-2e2fe3eac073
+		summarizeBy: sum
+		sourceColumn: preco_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_unitario
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: e954e748-bc23-54b5-a76f-16c6043a9f1e
+		summarizeBy: sum
+		sourceColumn: custo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_bruto
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: d38f6d76-0b42-53e5-b9ab-84be09fd4de4
+		summarizeBy: sum
+		sourceColumn: valor_bruto
+
+		annotation SummarizationSetBy = Automatic
+
+	column desconto
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 4eff27c9-1389-52b0-91db-43ac56aba067
+		summarizeBy: sum
+		sourceColumn: desconto
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_liquido
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 076ead3c-e04e-5908-9fdc-1a3fd2fffb99
+		summarizeBy: sum
+		sourceColumn: valor_liquido
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_total
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: fa10221c-2221-546a-b817-fc26679f20ef
+		summarizeBy: sum
+		sourceColumn: custo_total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_vendas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("f_vendas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"id_produto", Int64.Type}, {"id_loja", Int64.Type}, {"id_promocao", Int64.Type}, {"quantidade", Int64.Type}, {"preco_unitario", type number}, {"custo_unitario", type number}, {"valor_bruto", type number}, {"desconto", type number}, {"valor_liquido", type number}, {"custo_total", type number}})
+				in
+				    Typed

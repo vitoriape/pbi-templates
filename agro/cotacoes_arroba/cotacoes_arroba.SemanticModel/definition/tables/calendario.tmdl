@@ -1,0 +1,69 @@
+table calendario
+	lineageTag: 78e8c6de-446b-5d87-a659-59bbb400ef37
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 3e72889b-4a50-5eab-adf0-ef3e62026bab
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 9008359a-4abf-5ca8-b8a2-07dab7d6f4ca
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 06ffead7-3de7-5f0d-9e52-574b0e069da3
+		summarizeBy: none
+		sourceColumn: mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: string
+		lineageTag: 13c1f2d0-e8cc-5244-8c3c-1520f71281a8
+		summarizeBy: none
+		sourceColumn: mes
+		sortByColumn: mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e8102ce-83fc-5134-a934-fa4e6c728dac
+		summarizeBy: none
+		sourceColumn: ano_mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_ano
+		dataType: string
+		lineageTag: 46633579-a4b7-52ac-8975-6fb2d65813e8
+		summarizeBy: none
+		sourceColumn: mes_ano
+		sortByColumn: ano_mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendario = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("calendario"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"ano", Int64.Type}, {"mes_num", Int64.Type}, {"mes", type text}, {"ano_mes_num", Int64.Type}, {"mes_ano", type text}})
+				in
+				    Typed

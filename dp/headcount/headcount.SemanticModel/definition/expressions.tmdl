@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\dp\headcount" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 03a3f098-28de-58c6-b2e6-a0efcf90f39b
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\headcount.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: 2ff22c27-ebf8-5dcb-8dd9-d7bf2b73dc54
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM calendario LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\headcount.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: 4a11ecb5-775e-5886-9063-0833c58d78b9
+
+	annotation PBI_ResultType = Function

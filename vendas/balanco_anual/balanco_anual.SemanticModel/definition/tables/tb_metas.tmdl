@@ -1,0 +1,37 @@
+table tb_metas
+	lineageTag: 72854df1-6a22-5a34-bca4-e03f40318e3e
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 114a3b86-a9e9-527c-b2d1-97d365ba7652
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column loja
+		dataType: string
+		lineageTag: 50a7aa0e-cd58-5b42-8300-78706b60b017
+		summarizeBy: none
+		sourceColumn: loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 3a4b840e-bb52-5db9-9025-921c2d316b8d
+		summarizeBy: sum
+		sourceColumn: meta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_metas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_metas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"loja", type text}, {"meta", type number}})
+				in
+				    Typed

@@ -1,0 +1,45 @@
+table d_promocoes
+	lineageTag: fe6e199b-f951-5327-a799-096f8bbcd4ab
+
+	column id_promocao
+		dataType: int64
+		formatString: #,0
+		lineageTag: 12a76ed5-6237-5717-9a7f-207fb344eb92
+		summarizeBy: none
+		sourceColumn: id_promocao
+
+		annotation SummarizationSetBy = Automatic
+
+	column promocao
+		dataType: string
+		lineageTag: 6fbd29ba-22ee-5bd2-b980-df996930da11
+		summarizeBy: none
+		sourceColumn: promocao
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: b29256b1-d7ea-56e2-b113-2dcd099b656a
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column percentual_desconto
+		dataType: double
+		formatString: 0%
+		lineageTag: 61c91843-6f3a-5209-81c2-b3bcb91c5ae3
+		summarizeBy: sum
+		sourceColumn: percentual_desconto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_promocoes = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("d_promocoes"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_promocao", Int64.Type}, {"promocao", type text}, {"tipo", type text}, {"percentual_desconto", type number}})
+				in
+				    Typed

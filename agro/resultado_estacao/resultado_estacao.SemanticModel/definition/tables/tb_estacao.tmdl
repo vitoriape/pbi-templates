@@ -1,0 +1,62 @@
+table tb_estacao
+	lineageTag: a3e80683-9169-55b7-ac48-d16e196dc7d9
+
+	column id_matriz
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7d33bae9-df26-5d0b-851c-461487bb0b36
+		summarizeBy: none
+		sourceColumn: id_matriz
+
+		annotation SummarizationSetBy = Automatic
+
+	column estacao
+		dataType: string
+		lineageTag: e874287b-a60a-5d5f-944b-044726bcb908
+		summarizeBy: none
+		sourceColumn: estacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column protocolo
+		dataType: string
+		lineageTag: a825e8e1-94a4-5c8e-9138-9c21deb936c7
+		summarizeBy: none
+		sourceColumn: protocolo
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_inicio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 5a828c04-a89f-59a3-a8b9-5f34dc28cddf
+		summarizeBy: none
+		sourceColumn: data_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_diagnostico
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: e7f270a2-94d6-5b6f-84b0-c566ac726a92
+		summarizeBy: none
+		sourceColumn: data_diagnostico
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnostico
+		dataType: string
+		lineageTag: e8946b47-09fc-5e2d-a81e-6f32bc9c2c31
+		summarizeBy: none
+		sourceColumn: diagnostico
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_estacao = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_estacao"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_matriz", Int64.Type}, {"estacao", type text}, {"protocolo", type text}, {"data_inicio", type date}, {"data_diagnostico", type date}, {"diagnostico", type text}})
+				in
+				    Typed

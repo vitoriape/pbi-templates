@@ -1,0 +1,135 @@
+table tb_colaboradores
+	lineageTag: 53b3f73f-5bad-55e5-9956-263da07b0c21
+
+	column matricula
+		dataType: string
+		lineageTag: 3a1d6651-8a0a-5a83-bc43-57490852add0
+		summarizeBy: none
+		sourceColumn: matricula
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidade
+		dataType: string
+		lineageTag: a158440f-053c-5b67-96f4-b7c1a31ff234
+		summarizeBy: none
+		sourceColumn: unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column centro_resultado
+		dataType: string
+		lineageTag: e7ef898a-c37a-5ce7-b48e-f1eb9c7ba3b6
+		summarizeBy: none
+		sourceColumn: centro_resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cargo_grupo
+		dataType: string
+		lineageTag: 361e8ff8-5469-5bba-a03a-085a152c93d2
+		summarizeBy: none
+		sourceColumn: cargo_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 26239fe0-5764-5e75-af23-de7e6b7c4b93
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_nascimento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 431bb8c1-e302-5bd6-ae6b-b118c7e9314d
+		summarizeBy: none
+		sourceColumn: data_nascimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_admissao
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 906b5c73-cd08-5c8f-ad4e-f968df66f290
+		summarizeBy: none
+		sourceColumn: data_admissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_desligamento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 9370f00d-aaab-54cb-836b-ed635d8ec030
+		summarizeBy: none
+		sourceColumn: data_desligamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column motivo_desligamento
+		dataType: string
+		lineageTag: 5b8b18fa-003f-5a83-bb89-fa7aac27deeb
+		summarizeBy: none
+		sourceColumn: motivo_desligamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column vinculo
+		dataType: string
+		lineageTag: dd428e81-81d8-5417-874f-fc408b41e4f1
+		summarizeBy: none
+		sourceColumn: vinculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column escolaridade
+		dataType: string
+		lineageTag: c9712f1b-cd0a-5cdf-8d70-9c3a2cb64675
+		summarizeBy: none
+		sourceColumn: escolaridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column salario
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: ca5eb8f7-c551-526f-80a6-30d8654ddf13
+		summarizeBy: sum
+		sourceColumn: salario
+
+		annotation SummarizationSetBy = Automatic
+
+	column pcd
+		dataType: string
+		lineageTag: cf997029-dfc6-5887-b04b-8b3ab5671305
+		summarizeBy: none
+		sourceColumn: pcd
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_etaria
+		dataType: string
+		lineageTag: 458638f5-2ada-5e62-bb76-f6a58a242b30
+		summarizeBy: none
+		sourceColumn: faixa_etaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_tempo_casa
+		dataType: string
+		lineageTag: d769ff1f-d2be-5f16-9033-ead4a32c93a3
+		summarizeBy: none
+		sourceColumn: faixa_tempo_casa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_colaboradores = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_colaboradores"),
+				    Typed = Table.TransformColumnTypes(Source, {{"matricula", type text}, {"unidade", type text}, {"centro_resultado", type text}, {"cargo_grupo", type text}, {"sexo", type text}, {"data_nascimento", type date}, {"data_admissao", type date}, {"data_desligamento", type date}, {"motivo_desligamento", type text}, {"vinculo", type text}, {"escolaridade", type text}, {"salario", type number}, {"pcd", type text}, {"faixa_etaria", type text}, {"faixa_tempo_casa", type text}})
+				in
+				    Typed

@@ -1,0 +1,45 @@
+table tb_produtos
+	lineageTag: 83afb7b1-e033-53e4-9343-7c2bdb9f7825
+
+	column id_produto
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0d931e2a-5beb-53d4-81a1-359188419155
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column produto
+		dataType: string
+		lineageTag: 26a48f9d-773d-5022-9841-6cfc43dd56cd
+		summarizeBy: none
+		sourceColumn: produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: b9d7cc0e-935e-5d1f-9522-41cd88107129
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_lista
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: ab267049-d439-56c0-94ea-eefcd9e55edd
+		summarizeBy: sum
+		sourceColumn: preco_lista
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_produtos = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_produtos"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_produto", Int64.Type}, {"produto", type text}, {"categoria", type text}, {"preco_lista", type number}})
+				in
+				    Typed

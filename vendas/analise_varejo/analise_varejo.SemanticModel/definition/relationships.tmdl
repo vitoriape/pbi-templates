@@ -1,0 +1,15 @@
+relationship cdaffef8-4052-504e-9f46-b64e7ad431e5
+	fromColumn: f_vendas.id_produto
+	toColumn: d_produtos.id_produto
+
+relationship 4c9b5943-7b2d-572e-8aef-bae6141b5eaf
+	fromColumn: f_vendas.id_loja
+	toColumn: d_lojas.id_loja
+
+relationship 910d4827-2acb-5b71-964b-bda9aa8efffd
+	fromColumn: f_vendas.id_promocao
+	toColumn: d_promocoes.id_promocao
+
+relationship 4db20902-afb1-5038-8e13-f69f7fcc2dd5
+	fromColumn: f_vendas.data
+	toColumn: calendario.data

@@ -1,0 +1,60 @@
+table d_lojas
+	lineageTag: bc4ea7c0-e32d-5140-b526-2b34446357b0
+
+	column id_loja
+		dataType: int64
+		formatString: #,0
+		lineageTag: bc6fddd6-f305-5643-891c-7f98d1608f48
+		summarizeBy: none
+		sourceColumn: id_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column loja
+		dataType: string
+		lineageTag: aeda6cde-21dd-5154-81c3-b8a08493a13d
+		summarizeBy: none
+		sourceColumn: loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_loja
+		dataType: string
+		lineageTag: 7f694746-d7c5-5488-a815-36bef37faf70
+		summarizeBy: none
+		sourceColumn: tipo_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 24ae25f7-3499-577b-9418-86b778527858
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 800db7d2-4d51-5d7d-b026-3860081e9560
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: fc53e93f-5963-5553-9309-48b0d05c92ed
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_lojas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("d_lojas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_loja", Int64.Type}, {"loja", type text}, {"tipo_loja", type text}, {"cidade", type text}, {"estado", type text}, {"regiao", type text}})
+				in
+				    Typed

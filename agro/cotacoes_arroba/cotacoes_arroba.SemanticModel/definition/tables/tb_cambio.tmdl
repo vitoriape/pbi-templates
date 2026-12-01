@@ -1,0 +1,29 @@
+table tb_cambio
+	lineageTag: 7434164a-a059-56cd-a9ea-ca51573d8bbc
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: a3358df2-4fc3-5215-a05e-dd4285009aee
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column vlr_atual
+		dataType: double
+		formatString: R$ #,0.0000
+		lineageTag: ecdd7d59-a6ab-57ed-b120-63426ab398e6
+		summarizeBy: sum
+		sourceColumn: vlr_atual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_cambio = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_cambio"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"vlr_atual", type number}})
+				in
+				    Typed

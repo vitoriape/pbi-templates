@@ -1,0 +1,55 @@
+table tb_regional
+	lineageTag: aed50039-2650-5e0c-9ab9-ca927ed1debc
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 8d269eb2-b027-5773-8433-ed2fb82b38c1
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 6ef20dbc-61ee-5856-a36d-f24ac01a57ec
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column vlr_minimo
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: e3630a39-2120-5782-b1ce-689060524788
+		summarizeBy: sum
+		sourceColumn: vlr_minimo
+
+		annotation SummarizationSetBy = Automatic
+
+	column vlr_medio
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: c6c03a63-ce53-569f-a28a-caeecc6a6ebf
+		summarizeBy: sum
+		sourceColumn: vlr_medio
+
+		annotation SummarizationSetBy = Automatic
+
+	column vlr_maximo
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 1ac742be-a332-5619-b2ee-d0977cb62723
+		summarizeBy: sum
+		sourceColumn: vlr_maximo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_regional = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_regional"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"tipo", type text}, {"vlr_minimo", type number}, {"vlr_medio", type number}, {"vlr_maximo", type number}})
+				in
+				    Typed

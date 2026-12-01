@@ -1,0 +1,11 @@
+relationship 7d36e6d5-8bb9-5848-988f-ec7ce9024c81
+	fromColumn: tb_indicador.data
+	toColumn: calendario.data
+
+relationship 8b41972a-452a-51fe-8acc-ae06dc326e93
+	fromColumn: tb_cambio.data
+	toColumn: calendario.data
+
+relationship f88e328b-733b-5d7d-9110-b5b814ae96f2
+	fromColumn: tb_regional.data
+	toColumn: calendario.data

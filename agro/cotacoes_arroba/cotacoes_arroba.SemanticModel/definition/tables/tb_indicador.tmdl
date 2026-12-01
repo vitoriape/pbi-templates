@@ -1,0 +1,38 @@
+table tb_indicador
+	lineageTag: 37679706-1d4b-518c-8118-487973abef04
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 6b3a89ff-d2ae-5e49-9e82-6346fdf1a211
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column vlr_real
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: fa8b61a6-71fc-579d-8324-d61d6a88dbaa
+		summarizeBy: sum
+		sourceColumn: vlr_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column vlr_dolar
+		dataType: double
+		formatString: US$ #,0.00
+		lineageTag: 7fe8b985-8723-5951-912d-829ca900837e
+		summarizeBy: sum
+		sourceColumn: vlr_dolar
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_indicador = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_indicador"),
+				    Typed = Table.TransformColumnTypes(Source, {{"data", type date}, {"vlr_real", type number}, {"vlr_dolar", type number}})
+				in
+				    Typed

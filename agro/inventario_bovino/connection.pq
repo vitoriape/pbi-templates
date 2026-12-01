@@ -1,0 +1,25 @@
+// Power Query (M) connection for Inventário Bovino.
+// The semantic model already contains these three queries; this file is the reference copy.
+// Requirement: the free SQLite ODBC driver ("SQLite3 ODBC Driver"), see the repository README.
+
+// 1. ProjectFolder (parameter) - the folder of this project on your machine.
+//    Change it in Power BI: Transform data > Edit parameters, or run scripts/set-local-path.ps1 once.
+ProjectFolder = "C:\pbi-templates\agro\inventario_bovino" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true];
+
+// 2. SQLiteTable - loads one table of data/inventario_bovino.sqlite. Every table of the model uses it:
+//    Source = SQLiteTable("calendario")
+SQLiteTable = (tableName as text) as table =>
+let
+    // Every table of the project database, through the SQLite ODBC driver
+    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\inventario_bovino.sqlite;", [HierarchicalNavigation = false]),
+    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+in
+    Data;
+
+// 3. SQLiteQuery - runs any SQL against the same database (Power BI asks once to approve native queries).
+SQLiteQuery = (sql as text) as table =>
+let
+    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM calendario LIMIT 10")
+    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\inventario_bovino.sqlite;", sql)
+in
+    Source;

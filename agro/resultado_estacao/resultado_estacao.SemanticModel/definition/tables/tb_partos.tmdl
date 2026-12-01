@@ -1,0 +1,62 @@
+table tb_partos
+	lineageTag: 742a6338-9886-5cc3-9068-917d8c44318b
+
+	column id_matriz
+		dataType: int64
+		formatString: #,0
+		lineageTag: 69baac06-a4d5-5423-a5d4-28d5549b68d7
+		summarizeBy: none
+		sourceColumn: id_matriz
+
+		annotation SummarizationSetBy = Automatic
+
+	column estacao
+		dataType: string
+		lineageTag: 3e820eec-4884-555f-8ee5-95f2ff000140
+		summarizeBy: none
+		sourceColumn: estacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_parto
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 2bc0a37e-05a1-5720-bdc0-6716ae985311
+		summarizeBy: none
+		sourceColumn: data_parto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo_bezerro
+		dataType: string
+		lineageTag: 2c4eb72d-34f9-5809-8b4b-a2b11c5552a1
+		summarizeBy: none
+		sourceColumn: sexo_bezerro
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_nascer
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6ecf4891-2099-54a5-b9be-d9c8acd8c76f
+		summarizeBy: sum
+		sourceColumn: peso_nascer
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: a5cc2155-bee5-574f-a213-2d374312c058
+		summarizeBy: none
+		sourceColumn: situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_partos = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_partos"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_matriz", Int64.Type}, {"estacao", type text}, {"data_parto", type date}, {"sexo_bezerro", type text}, {"peso_nascer", type number}, {"situacao", type text}})
+				in
+				    Typed

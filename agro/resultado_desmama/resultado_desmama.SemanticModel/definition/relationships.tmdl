@@ -1,0 +1,15 @@
+relationship 908060f4-12d5-5ec5-a200-81312797e323
+	fromColumn: tb_desmame.id_animal
+	toColumn: tb_rebanho.id_animal
+
+relationship 3533caa5-bf3b-53f6-9792-29281072457f
+	fromColumn: tb_baixas.id_animal
+	toColumn: tb_rebanho.id_animal
+
+relationship 12967fda-4907-5979-b645-7f41acb57d4e
+	fromColumn: tb_desmame.data_venda
+	toColumn: calendario.data
+
+relationship 8a0fff4b-1744-5b7a-b919-08f5402c76ff
+	fromColumn: tb_baixas.data
+	toColumn: calendario.data

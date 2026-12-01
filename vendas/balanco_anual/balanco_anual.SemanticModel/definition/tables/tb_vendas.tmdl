@@ -1,0 +1,73 @@
+table tb_vendas
+	lineageTag: ab308a72-727a-5ed6-b70f-ea108c78078f
+
+	column id_venda
+		dataType: int64
+		formatString: #,0
+		lineageTag: 02efcc9c-7f43-5336-8d3e-fa251886502d
+		summarizeBy: none
+		sourceColumn: id_venda
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: f2068631-f5a6-57e9-a92c-c25aaddcb51c
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produto
+		dataType: int64
+		formatString: #,0
+		lineageTag: 57f81d41-7877-5f14-b947-d5a3e98565bd
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column loja
+		dataType: string
+		lineageTag: 98ac51e4-774b-5be4-b064-5c06971ab8f1
+		summarizeBy: none
+		sourceColumn: loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade
+		dataType: int64
+		formatString: #,0
+		lineageTag: f7617f87-7bd8-5864-ad65-68cf4cafedec
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column faturamento
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 5eee5681-40b0-5a5a-b2b1-2ac467236241
+		summarizeBy: sum
+		sourceColumn: faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 187a6439-4509-5425-804f-bbbcea212f1a
+		summarizeBy: sum
+		sourceColumn: custo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_vendas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_vendas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_venda", Int64.Type}, {"data", type date}, {"id_produto", Int64.Type}, {"loja", type text}, {"quantidade", Int64.Type}, {"faturamento", type number}, {"custo", type number}})
+				in
+				    Typed

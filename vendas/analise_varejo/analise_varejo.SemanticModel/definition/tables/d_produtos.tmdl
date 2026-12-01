@@ -1,0 +1,70 @@
+table d_produtos
+	lineageTag: ebd4e003-43f5-5a19-9802-d13e619a6328
+
+	column id_produto
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4bdfe765-b61c-5f6d-ad85-71940e715d3e
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column produto
+		dataType: string
+		lineageTag: 3ec0e4d8-a13a-5511-a9a1-69111d68201c
+		summarizeBy: none
+		sourceColumn: produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategoria
+		dataType: string
+		lineageTag: 22338205-b596-5645-9333-8a8c7cb9f3a0
+		summarizeBy: none
+		sourceColumn: subcategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 90d58f20-8d03-5301-b844-a1feddd1b89d
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column marca
+		dataType: string
+		lineageTag: b29a9fca-4ef8-561e-831d-e63301e10698
+		summarizeBy: none
+		sourceColumn: marca
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_unitario
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 81b9e864-0d7b-5723-9add-28d50462fae9
+		summarizeBy: sum
+		sourceColumn: preco_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_unitario
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: d752d126-4066-5643-94fa-76fc8110e810
+		summarizeBy: sum
+		sourceColumn: custo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_produtos = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("d_produtos"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_produto", Int64.Type}, {"produto", type text}, {"subcategoria", type text}, {"categoria", type text}, {"marca", type text}, {"preco_unitario", type number}, {"custo_unitario", type number}})
+				in
+				    Typed

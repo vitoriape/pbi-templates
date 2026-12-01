@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\residencial\loteamento" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 027fa923-15f9-58fe-8e4d-ea1bbd0ac406
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\loteamento.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: 9924c22f-ce3e-56d0-9c41-3ee5bf4c4feb
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM calendario LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\loteamento.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: 2f4f0abf-d5aa-50d3-952d-30b6d9de7804
+
+	annotation PBI_ResultType = Function

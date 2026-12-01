@@ -1,0 +1,19 @@
+table tb_lojas
+	lineageTag: 9cf4f90c-dee1-5cf7-8f08-361ecd77a2b0
+
+	column loja
+		dataType: string
+		lineageTag: c1d4e5ae-ab99-5c96-a6de-fcd19773eba7
+		summarizeBy: none
+		sourceColumn: loja
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_lojas = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_lojas"),
+				    Typed = Table.TransformColumnTypes(Source, {{"loja", type text}})
+				in
+				    Typed

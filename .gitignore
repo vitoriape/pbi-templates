@@ -1,0 +1,9 @@
+# Power BI Desktop local state for .pbip projects
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.abf
+
+# Python
+__pycache__/
+*.pyc
+.venv/

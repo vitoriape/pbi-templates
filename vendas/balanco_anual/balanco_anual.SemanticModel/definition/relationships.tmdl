@@ -1,0 +1,19 @@
+relationship cfbaaa85-182f-5948-aa75-90db68a19fc3
+	fromColumn: tb_vendas.id_produto
+	toColumn: tb_produtos.id_produto
+
+relationship 331be19e-97f9-57eb-8bcb-8eff87e28216
+	fromColumn: tb_vendas.loja
+	toColumn: tb_lojas.loja
+
+relationship c5a28f98-f70a-572b-a221-0c024e41b59f
+	fromColumn: tb_vendas.data
+	toColumn: calendario.data
+
+relationship 891b82c8-8b9c-520f-b349-7396aa5c504e
+	fromColumn: tb_metas.loja
+	toColumn: tb_lojas.loja
+
+relationship b68f7cf8-6d4b-5211-b47c-ed4bdb6be052
+	fromColumn: tb_metas.data
+	toColumn: calendario.data

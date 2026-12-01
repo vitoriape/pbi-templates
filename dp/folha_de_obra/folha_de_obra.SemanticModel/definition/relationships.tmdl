@@ -1,0 +1,3 @@
+relationship 66405c33-51a0-51dd-b76a-368c3fe14099
+	fromColumn: tb_folha.semana
+	toColumn: calendario.data

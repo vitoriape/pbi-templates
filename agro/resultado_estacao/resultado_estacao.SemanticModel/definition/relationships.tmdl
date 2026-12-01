@@ -1,0 +1,19 @@
+relationship 75a15531-8203-5990-a68d-3ca929d7a011
+	fromColumn: tb_estacao.id_matriz
+	toColumn: tb_matrizes.id_matriz
+
+relationship fa8df342-8886-56a3-a2c5-9d2cf6955f59
+	fromColumn: tb_partos.id_matriz
+	toColumn: tb_matrizes.id_matriz
+
+relationship e9e24241-9367-594c-8bc3-28a299282613
+	fromColumn: tb_estacao.estacao
+	toColumn: tb_estacoes.estacao
+
+relationship d71cacda-f7d1-54df-b41d-65d15b770fc3
+	fromColumn: tb_partos.estacao
+	toColumn: tb_estacoes.estacao
+
+relationship 180804b0-300b-5ddc-95a7-7aeef84108c1
+	fromColumn: tb_partos.data_parto
+	toColumn: calendario.data

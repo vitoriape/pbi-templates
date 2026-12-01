@@ -1,0 +1,3 @@
+relationship 6baf1d59-d461-500e-8e91-89405c3155fb
+	fromColumn: tb_lotes.data_venda
+	toColumn: calendario.data

@@ -1,0 +1,70 @@
+table tb_rebanho
+	lineageTag: 716c16b6-aaf0-5679-a558-81f593b1e6f1
+
+	column id_animal
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5632e173-129b-5d91-bc6e-6a9d75bf0c49
+		summarizeBy: none
+		sourceColumn: id_animal
+
+		annotation SummarizationSetBy = Automatic
+
+	column brinco
+		dataType: string
+		lineageTag: 11a88fde-3825-566f-8c35-fd2edde95159
+		summarizeBy: none
+		sourceColumn: brinco
+
+		annotation SummarizationSetBy = Automatic
+
+	column raca
+		dataType: string
+		lineageTag: c6757f14-299c-5bc3-9bc5-ecc81d6fb678
+		summarizeBy: none
+		sourceColumn: raca
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 10273c14-fe6e-5e1a-a166-0eaf0d2c4366
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column manejo
+		dataType: string
+		lineageTag: c85e3224-512e-5f8c-aed9-65ff0fdfc6ae
+		summarizeBy: none
+		sourceColumn: manejo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nascimento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 774a08c7-a1b1-5fa9-9ec5-f18e9223b02f
+		summarizeBy: none
+		sourceColumn: nascimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_aquisicao
+		dataType: double
+		formatString: R$ #,0.00
+		lineageTag: 96d727c8-19c6-5627-9dc2-fd076f1d80f7
+		summarizeBy: sum
+		sourceColumn: valor_aquisicao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tb_rebanho = m
+		mode: import
+		source =
+				let
+				    Source = SQLiteTable("tb_rebanho"),
+				    Typed = Table.TransformColumnTypes(Source, {{"id_animal", Int64.Type}, {"brinco", type text}, {"raca", type text}, {"sexo", type text}, {"manejo", type text}, {"nascimento", type date}, {"valor_aquisicao", type number}})
+				in
+				    Typed

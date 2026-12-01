@@ -1,0 +1,29 @@
+expression ProjectFolder = "C:\pbi-templates\agro\resultado_desmama" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6ab89b7c-e87a-5ec3-a437-adb37b9032d3
+
+	annotation PBI_ResultType = Text
+
+expression SQLiteTable = ```
+		(tableName as text) as table =>
+		let
+		    // Every table of the project database, through the SQLite ODBC driver
+		    Source = Odbc.DataSource("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\resultado_desmama.sqlite;", [HierarchicalNavigation = false]),
+		    Data = Table.SelectRows(Source, each [Name] = tableName){0}[Data]
+		in
+		    Data
+		```
+	lineageTag: 9d6ca081-56ad-59b2-bf2d-360e4ddf0af1
+
+	annotation PBI_ResultType = Function
+
+expression SQLiteQuery = ```
+		(sql as text) as table =>
+		let
+		    // Any SQL against the project database, e.g. SQLiteQuery("SELECT * FROM calendario LIMIT 10")
+		    Source = Odbc.Query("Driver={SQLite3 ODBC Driver};Database=" & ProjectFolder & "\data\resultado_desmama.sqlite;", sql)
+		in
+		    Source
+		```
+	lineageTag: 311a646b-d7ac-513c-a47f-ffad0677def2
+
+	annotation PBI_ResultType = Function
