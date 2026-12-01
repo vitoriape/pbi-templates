@@ -51,7 +51,8 @@
       "band": "#3f1d5e",
       "onChrome": "#ffffff",
       "sidebar": "#4a2170"
-    }
+    },
+    "font": "Poppins"
   },
   "latest_sql": "SELECT MAX(data) FROM vendas",
   "filters": [
@@ -106,6 +107,7 @@
           "title": "",
           "span": 1,
           "sql": "SELECT f, mt, f / mt, f - c, (f - c) / f, q, f / n FROM (SELECT SUM(faturamento) f, SUM(custo) c, SUM(quantidade) q, COUNT(*) n, (SELECT SUM(meta) FROM metas) mt FROM vendas)",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(faturamento) AS v FROM vendas WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(meta) AS v FROM metas WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(faturamento) - SUM(custo) AS v FROM vendas WHERE data IS NOT NULL GROUP BY k) ORDER BY i, k",
           "options": {
             "items": [
               {
@@ -113,35 +115,40 @@
                 "fmt": "R$ #,0",
                 "note": "{} itens vendidos",
                 "note_fmt": "#,0",
-                "icon": "money"
+                "icon": "money",
+                "chart": "spark"
               },
               {
                 "label": "Meta",
                 "fmt": "R$ #,0",
                 "note": "soma das metas das lojas",
                 "note_fmt": null,
-                "icon": "check"
+                "icon": "check",
+                "chart": "columns"
               },
               {
                 "label": "Atingimento",
                 "fmt": "0.0%",
                 "note": "faturamento sobre a meta",
                 "note_fmt": null,
-                "icon": "percent"
+                "icon": "percent",
+                "chart": "bar"
               },
               {
                 "label": "Lucro",
                 "fmt": "R$ #,0",
                 "note": "faturamento menos custo",
                 "note_fmt": null,
-                "icon": "trend"
+                "icon": "trend",
+                "chart": "spark"
               },
               {
                 "label": "Rentabilidade",
                 "fmt": "0.0%",
                 "note": "ticket médio de {}",
                 "note_fmt": "R$ #,0",
-                "icon": "percent"
+                "icon": "percent",
+                "chart": "bar"
               }
             ]
           }
@@ -152,6 +159,7 @@
           "title": "Faturamento e meta",
           "span": 1,
           "sql": "SELECT k, l, SUM(f), SUM(mt) FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, faturamento f, NULL mt FROM vendas UNION ALL SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, NULL, meta FROM metas) GROUP BY k",
+          "extra_sql": null,
           "options": {
             "series": [
               {
@@ -172,6 +180,7 @@
           "title": "Top 10 produtos",
           "span": 1,
           "sql": "SELECT p.produto, SUM(v.faturamento) FROM vendas v JOIN produtos p USING (id_produto) GROUP BY p.produto",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "top": 10,
@@ -184,6 +193,7 @@
           "title": "Faturamento por categoria",
           "span": 1,
           "sql": "SELECT p.categoria, SUM(v.faturamento) FROM vendas v JOIN produtos p USING (id_produto) GROUP BY p.categoria",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "center": "faturamento",
@@ -196,6 +206,7 @@
           "title": "Atingimento da meta por loja",
           "span": 1,
           "sql": "SELECT loja, (SELECT SUM(faturamento) FROM vendas v WHERE v.loja = m.loja) / SUM(meta) FROM metas m GROUP BY loja",
+          "extra_sql": null,
           "options": {
             "fmt": "0.0%",
             "top": null,

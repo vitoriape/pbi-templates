@@ -51,7 +51,8 @@
       "band": "#3b2418",
       "onChrome": "#ffffff",
       "sidebar": "#3b2418"
-    }
+    },
+    "font": "Barlow"
   },
   "latest_sql": "SELECT MAX(data_venda) FROM desmame",
   "filters": [
@@ -111,6 +112,7 @@
           "title": "",
           "span": 1,
           "sql": "SELECT (SELECT COUNT(*) FROM rebanho), (SELECT COUNT(data_venda) FROM desmame), (SELECT SUM(valor_venda) FROM desmame), (SELECT AVG(peso_venda) FROM desmame), (SELECT COUNT(*) FROM baixas) * 1.0 / (SELECT COUNT(*) FROM rebanho), (SELECT SUM(valor_venda) FROM desmame) / (SELECT SUM(peso_venda) FROM desmame), (SELECT COUNT(*) FROM baixas)",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', nascimento) AS INTEGER) AS k, COUNT(*) AS v FROM rebanho WHERE nascimento IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, COUNT(*) AS v FROM desmame WHERE data_venda IS NOT NULL GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, SUM(valor_venda) AS v FROM desmame WHERE data_venda IS NOT NULL GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, AVG(peso_venda) AS v FROM desmame WHERE data_venda IS NOT NULL GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, COUNT(*) AS v FROM baixas WHERE data IS NOT NULL GROUP BY k) ORDER BY i, k",
           "options": {
             "items": [
               {
@@ -118,35 +120,40 @@
                 "fmt": "#,0",
                 "note": "animais cadastrados",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               },
               {
                 "label": "Desmamados",
                 "fmt": "#,0",
                 "note": "vendidos na desmama",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               },
               {
                 "label": "Faturamento",
                 "fmt": "R$ #,0",
                 "note": "preço médio {}/kg",
                 "note_fmt": "R$ #,0.00",
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Peso médio",
                 "fmt": "#,0.0 kg",
                 "note": "na venda",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Mortalidade",
                 "fmt": "0.0%",
                 "note": "{} baixas",
                 "note_fmt": "#,0",
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               }
             ]
           }
@@ -157,6 +164,7 @@
           "title": "Faturamento mensal",
           "span": 1,
           "sql": "SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data_venda) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data_venda), 3, 2) AS l, SUM(valor_venda) FROM desmame WHERE data_venda IS NOT NULL GROUP BY k",
+          "extra_sql": null,
           "options": {
             "series": [
               {
@@ -173,6 +181,7 @@
           "title": "Metas",
           "span": 1,
           "sql": "SELECT (SELECT SUM(valor_venda) FROM desmame), (SELECT COUNT(*) FROM rebanho) * 3500, (SELECT COUNT(data_venda) FROM desmame), (SELECT COUNT(*) FROM rebanho) * 0.85",
+          "extra_sql": null,
           "options": {
             "items": [
               {
@@ -192,6 +201,7 @@
           "title": "Rebanho por raça",
           "span": 1,
           "sql": "SELECT raca, COUNT(*) FROM rebanho GROUP BY raca",
+          "extra_sql": null,
           "options": {
             "fmt": "#,0",
             "center": "animais",
@@ -204,6 +214,7 @@
           "title": "Baixas por causa",
           "span": 1,
           "sql": "SELECT causa, COUNT(*) FROM baixas GROUP BY causa",
+          "extra_sql": null,
           "options": {
             "fmt": "#,0",
             "top": null,
@@ -221,6 +232,7 @@
           "title": "",
           "span": 1,
           "sql": "SELECT (SELECT COUNT(*) FROM rebanho), (SELECT COUNT(data_venda) FROM desmame), (SELECT SUM(valor_venda) FROM desmame), (SELECT AVG(peso_venda) FROM desmame), (SELECT COUNT(*) FROM baixas) * 1.0 / (SELECT COUNT(*) FROM rebanho), (SELECT SUM(valor_venda) FROM desmame) / (SELECT SUM(peso_venda) FROM desmame), (SELECT COUNT(*) FROM baixas)",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', nascimento) AS INTEGER) AS k, COUNT(*) AS v FROM rebanho WHERE nascimento IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, COUNT(*) AS v FROM desmame WHERE data_venda IS NOT NULL GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, SUM(valor_venda) AS v FROM desmame WHERE data_venda IS NOT NULL GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, AVG(peso_venda) AS v FROM desmame WHERE data_venda IS NOT NULL GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, COUNT(*) AS v FROM baixas WHERE data IS NOT NULL GROUP BY k) ORDER BY i, k",
           "options": {
             "items": [
               {
@@ -228,35 +240,40 @@
                 "fmt": "#,0",
                 "note": "animais cadastrados",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               },
               {
                 "label": "Desmamados",
                 "fmt": "#,0",
                 "note": "vendidos na desmama",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               },
               {
                 "label": "Faturamento",
                 "fmt": "R$ #,0",
                 "note": "preço médio {}/kg",
                 "note_fmt": "R$ #,0.00",
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Peso médio",
                 "fmt": "#,0.0 kg",
                 "note": "na venda",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Mortalidade",
                 "fmt": "0.0%",
                 "note": "{} baixas",
                 "note_fmt": "#,0",
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               }
             ]
           }
@@ -267,6 +284,7 @@
           "title": "Peso médio por manejo",
           "span": 1,
           "sql": "SELECT r.manejo, AVG(d.peso_venda) FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.manejo",
+          "extra_sql": null,
           "options": {
             "fmt": "#,0.0 kg",
             "top": null,
@@ -279,6 +297,7 @@
           "title": "Desmamados por sexo",
           "span": 1,
           "sql": "SELECT r.sexo, COUNT(d.data_venda) FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.sexo",
+          "extra_sql": null,
           "options": {
             "fmt": "#,0",
             "center": "bezerros",
@@ -291,6 +310,7 @@
           "title": "Resultado por manejo",
           "span": 2,
           "sql": "SELECT r.manejo, SUM(d.valor_venda), COUNT(d.data_venda), AVG(d.peso_venda), SUM(d.valor_venda) / SUM(d.peso_venda) FROM desmame d JOIN rebanho r USING (id_animal) GROUP BY r.manejo",
+          "extra_sql": null,
           "options": {
             "groups": [
               {

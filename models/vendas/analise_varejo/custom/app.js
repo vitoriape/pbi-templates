@@ -26,7 +26,8 @@ const ICONS = {
 // ---------------------------------------------------------------- formatting (Power BI style, pt-BR)
 const group = (digits) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-function fmt(value, pattern = '#,0') {
+// Values of a million or more are reduced (R$ 9,4 mi, 1,2 bi) unless `full` is set (tooltips, popups).
+function fmt(value, pattern = '#,0', full = false) {
   if (value === null || value === undefined || Number.isNaN(value)) return '–';
   if (typeof value === 'string') {
     const date = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -41,6 +42,13 @@ function fmt(value, pattern = '#,0') {
   const match = section.match(/[#0][#0,.]*/);
   if (!match) return section;
   const spec = match[0];
+  if (!full && !section.includes('%') && Math.abs(number) >= 1e6) {
+    const [size, unit] = Math.abs(number) >= 1e9 ? [1e9, 'bi'] : [1e6, 'mi'];
+    const scaled = Math.abs(number) / size;
+    const digits = scaled >= 100 ? 0 : 1;
+    const reduced = scaled.toFixed(digits).replace('.', ',').replace(/,0$/, '');
+    return section.slice(0, match.index) + (number < 0 ? '-' : '') + `${reduced} ${unit}` + section.slice(match.index + spec.length);
+  }
   const decimals = spec.includes('.') ? spec.split('.')[1].length : 0;
   const [whole, fraction] = Math.abs(number).toFixed(decimals).split('.');
   const text = (number < 0 ? '-' : '') + (spec.includes(',') ? group(whole) : whole) + (fraction ? ',' + fraction : '');
@@ -78,6 +86,16 @@ const tipRow = (colour, name, value) => `<div><span>${colour ? `<i style="backgr
 
 // ---------------------------------------------------------------- theme
 const cssName = (key) => `--${key.replace(/([A-Z])/g, '-$1').replace(/(\d)/, '-$1').toLowerCase()}`;
+
+function loadFont(family) {
+  if (!family || document.querySelector('link[data-font]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.dataset.font = family;
+  link.href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:wght@400;500;600;700&display=swap`;
+  document.head.append(link);
+  document.documentElement.style.setProperty('--font', `"${family}", "Segoe UI Variable Text", "Segoe UI", system-ui, Arial, sans-serif`);
+}
 
 function applyTheme(mode) {
   const root = document.documentElement;
@@ -184,36 +202,71 @@ function renderPage() {
   main.classList.remove('loading');
   main.innerHTML = kpis.map((v) => `<section class="kpis" data-visual="${esc(v.id)}"></section>`).join('')
     + `<section class="grid">${cards.map((v) => `<article class="card kind-${v.kind}${v.span === 2 ? ' span-2' : ''}"><h2>${esc(v.title)}</h2><div class="card-body" data-visual="${esc(v.id)}"></div></article>`).join('')}</section>`;
-  page.visuals.forEach((v) => draw(v, $(`[data-visual="${CSS.escape(v.id)}"]`, main), results[v.id] || []));
+  page.visuals.forEach((v) => draw(v, $(`[data-visual="${CSS.escape(v.id)}"]`, main), results[v.id] || [],
+    (state.data.extras || {})[v.id] || []));
   // Rendered height, read by tools that capture the page.
   requestAnimationFrame(() => { document.documentElement.dataset.height = String(Math.ceil($('#app').getBoundingClientRect().height)); });
 }
 
-function draw(visual, el, rows) {
+function draw(visual, el, rows, extra = []) {
   const renderers = {kpis: drawKpis, bars: drawBars, donut: drawDonut, timeseries: drawTimeseries, table: drawTable, progress: drawProgress, map: drawMap};
-  renderers[visual.kind](el, visual.options, rows);
+  renderers[visual.kind](el, visual.options, rows, extra);
 }
 
 const empty = (el) => { el.innerHTML = '<div class="empty">Sem dados para os filtros selecionados</div>'; };
 
-function drawKpis(el, o, rows) {
+// KPI cards: value, note and an element - a sparkline or mini columns of the monthly trend (with the change against
+// the previous month) or a bar for ratios. extra: rows of (KPI index, month key, value).
+function drawKpis(el, o, rows, extra = []) {
   const row = rows[0] || [];
-  let extra = row.slice(o.items.length);
+  let notes = row.slice(o.items.length);
   const showIcons = layout() !== 'operacional';
+  const series = (i) => extra.filter((r) => r[0] === i && r[2] !== null).sort((a, b) => a[1] - b[1]).map((r) => r[2]);
   el.innerHTML = o.items.map((item, i) => {
     let note = item.note || '';
-    if (note.includes('{}')) { note = note.replace('{}', fmt(extra[0], item.note_fmt)); extra = extra.slice(1); }
+    if (note.includes('{}')) { note = note.replace('{}', fmt(notes[0], item.note_fmt)); notes = notes.slice(1); }
     const icon = showIcons && item.icon && ICONS[item.icon] ? `<span class="kpi-icon">${ICONS[item.icon]}</span>` : '';
-    return `<div class="kpi" style="--tone:${palette(i)}"><div class="kpi-head">${icon}<span>${esc(item.label)}</span></div><b data-i="${i}">${esc(fmt(row[i], item.fmt))}</b><small>${esc(note)}</small></div>`;
+    const values = series(i);
+    let element = '', badge = '';
+    if ((item.chart === 'spark' || item.chart === 'columns') && values.length > 1) {
+      element = item.chart === 'spark' ? sparkline(values, i) : columns(values);
+      const [prev, last] = values.slice(-2);
+      // Only trends of the value itself (sparklines) get a change badge; columns show monthly activity.
+      if (prev && item.chart === 'spark') {
+        const change = (last - prev) / Math.abs(prev);
+        badge = `<em class="delta ${change >= 0 ? 'up' : 'down'}" title="Último mês contra o anterior">${change >= 0 ? '▲' : '▼'} ${fmt(Math.abs(change), '0.0%')}</em>`;
+      }
+    } else if (item.chart === 'bar' && typeof row[i] === 'number') {
+      element = `<div class="kpi-bar"><i data-width="${(Math.max(0, Math.min(row[i], 1)) * 100).toFixed(1)}"></i></div>`;
+    }
+    const full = typeof row[i] === 'number' ? fmt(row[i], item.fmt, true) : '';
+    return `<div class="kpi${element ? ` has-${item.chart}` : ''}" style="--tone:${palette(i)}"><div class="kpi-head">${icon}<span title="${esc(item.label)}">${esc(item.label)}</span></div>`
+      + `<div class="kpi-value"><b data-i="${i}" title="${esc(full)}">${esc(fmt(row[i], item.fmt))}</b>${badge}</div><small>${esc(note)}</small>${element}</div>`;
   }).join('');
-  // A value wider than its card switches to the compact form (R$ 4,9 mi); the full value stays in the title.
+  requestAnimationFrame(() => el.querySelectorAll('[data-width]').forEach((bar) => { bar.style.width = `${bar.dataset.width}%`; }));
+  // Still too wide for its card: the compact form (R$ 292,77 stays, R$ 13 mil-level values shrink).
   el.querySelectorAll('b[data-i]').forEach((b) => {
     const value = row[Number(b.dataset.i)], item = o.items[Number(b.dataset.i)];
-    if (typeof value === 'number' && b.scrollWidth > b.clientWidth + 1 && !item.fmt.includes('%')) {
-      b.title = b.textContent;
-      b.textContent = short(value, item.fmt);
-    }
+    if (typeof value === 'number' && b.scrollWidth > b.clientWidth + 1 && !item.fmt.includes('%')) b.textContent = short(value, item.fmt);
   });
+}
+
+function sparkline(values, index) {
+  const width = 200, height = 40, max = Math.max(...values), min = Math.min(...values), span = (max - min) || 1;
+  const points = values.map((v, i) => [i / (values.length - 1) * width, height - 4 - (v - min) / span * (height - 8)]);
+  const line = points.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
+  const id = `spark-${index}-${Math.random().toString(36).slice(2, 7)}`;
+  const [lx, ly] = points[points.length - 1];
+  return `<svg class="kpi-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--tone)" stop-opacity=".28"/><stop offset="1" stop-color="var(--tone)" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line}L${width} ${height}L0 ${height}Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="var(--tone)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3" fill="var(--tone)" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+function columns(values) {
+  const recent = values.slice(-12), width = 200, height = 40, max = Math.max(...recent) || 1, band = width / recent.length;
+  return `<svg class="kpi-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${recent.map((v, i) =>
+    `<rect x="${(i * band + band * 0.18).toFixed(1)}" y="${(height - v / max * height).toFixed(1)}" width="${(band * 0.64).toFixed(1)}" height="${(v / max * height).toFixed(1)}" rx="1.5" fill="var(--tone)" opacity="${i === recent.length - 1 ? 1 : 0.45}"/>`).join('')}</svg>`;
 }
 
 function hover(el, selector, html) {
@@ -229,7 +282,7 @@ function drawBars(el, o, rows) {
   const max = Math.max(...data.map((r) => Math.abs(r[1])));
   el.innerHTML = `<div class="bars">${data.map((r) => `<div class="bar-row"><span title="${esc(r[0])}">${esc(r[0])}</span><div class="track"><i style="--tone:${palette(o.tone)}" data-width="${(Math.abs(r[1]) / max * 100).toFixed(1)}"></i></div><b>${esc(fmt(r[1], o.fmt))}</b></div>`).join('')}</div>`;
   requestAnimationFrame(() => el.querySelectorAll('[data-width]').forEach((i) => { i.style.width = `${i.dataset.width}%`; }));
-  hover(el, '.bar-row', (_, i) => `<strong>${esc(data[i][0])}</strong>${tipRow(palette(o.tone), 'Valor', fmt(data[i][1], o.fmt))}`);
+  hover(el, '.bar-row', (_, i) => `<strong>${esc(data[i][0])}</strong>${tipRow(palette(o.tone), 'Valor', fmt(data[i][1], o.fmt, true))}`);
 }
 
 function drawDonut(el, o, rows) {
@@ -253,7 +306,7 @@ function drawDonut(el, o, rows) {
     el.querySelectorAll('circle[data-i]').forEach((c) => c.classList.toggle('muted', i !== null && Number(c.dataset.i) !== i));
     el.querySelectorAll('li[data-i]').forEach((li) => li.classList.toggle('on', Number(li.dataset.i) === i));
     if (i === null) return hideTip();
-    showTip(`<strong>${esc(data[i][0])}</strong>${tipRow(tone(i), 'Valor', fmt(data[i][1], o.fmt))}${tipRow(null, 'Participação', pct(data[i][1]))}`, event);
+    showTip(`<strong>${esc(data[i][0])}</strong>${tipRow(tone(i), 'Valor', fmt(data[i][1], o.fmt, true))}${tipRow(null, 'Participação', pct(data[i][1]))}`, event);
   };
   el.querySelectorAll('[data-i]').forEach((node) => {
     node.addEventListener('mousemove', (e) => focus(Number(node.dataset.i), e));
@@ -308,7 +361,7 @@ function drawTimeseries(el, o, rows) {
       const x = left + (i + 0.5) * band;
       guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('visibility', 'visible');
       el.querySelectorAll('rect[data-col]').forEach((b) => b.classList.toggle('muted', Number(b.dataset.col) !== i));
-      showTip(`<strong>${esc(data[i][1])}</strong>${series.map((s, k) => tipRow(palette(k), s.name, fmt(data[i][2 + k], o.fmt))).join('')}`, e);
+      showTip(`<strong>${esc(data[i][1])}</strong>${series.map((s, k) => tipRow(palette(k), s.name, fmt(data[i][2 + k], o.fmt, true))).join('')}`, e);
     });
     hit.addEventListener('mouseleave', () => {
       guide.setAttribute('visibility', 'hidden');
@@ -379,7 +432,7 @@ function drawMap(el, o, rows) {
       attribution: '&copy; OpenStreetMap'});
     satellite.addTo(map);
     const details = (json) => (json ? JSON.parse(json) : []).filter(([, v]) => v !== null && v !== '')
-      .map(([k, v, f]) => `<br>${esc(k)}: <b>${esc(f ? fmt(v, f) : fmt(v))}</b>`).join('');
+      .map(([k, v, f]) => `<br>${esc(k)}: <b>${esc(f ? fmt(v, f, true) : fmt(v))}</b>`).join('');
     const groups = {};
     const add = (key, layer) => (groups[key] ||= L.layerGroup()).addLayer(layer);
     rows.forEach(([lon, lat, category, label, polygon, info, layerName]) => {
@@ -454,7 +507,7 @@ addEventListener('resize', () => {
     if (!state.data) return;
     const page = state.report.pages[state.page];
     page.visuals.filter((v) => v.kind === 'timeseries')
-      .forEach((v) => draw(v, $(`[data-visual="${CSS.escape(v.id)}"]`), state.data.visuals[v.id] || []));
+      .forEach((v) => draw(v, $(`[data-visual="${CSS.escape(v.id)}"]`), state.data.visuals[v.id] || [], (state.data.extras || {})[v.id] || []));
     state.maps.forEach((m) => m.invalidateSize());
   }, 150);
 });
@@ -462,6 +515,7 @@ addEventListener('resize', () => {
 (async function start() {
   state.report = await (await fetch('/api/report')).json();
   readUrl();
+  loadFont(state.report.theme.font);
   renderFrame();
   applyTheme(initialTheme());
   await load();

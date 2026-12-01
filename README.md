@@ -464,7 +464,7 @@ erDiagram
 </details>
 
 <details>
-<summary><strong>Loteamento</strong> · Resultado · Land subdivision sales: lots and common areas on the municipal subdivision layer, sales value (VGV) by month and block.</summary>
+<summary><strong>Loteamento</strong> · Resultado · Land subdivision results: lots and common areas on the municipal subdivision layer, sales pace against target and stock.</summary>
 
 <br>
 
@@ -526,7 +526,7 @@ erDiagram
     }
 ```
 
-**Measures:** `lotes`, `vendidos`, `disponiveis`, `pct_vendido`, `vgv`, `vgv_vendido`, `area_total`, `area_media`, `valor_m2_medio`
+**Measures:** `lotes`, `vendidos`, `disponiveis`, `pct_vendido`, `vgv`, `vgv_vendido`, `area_total`, `area_media`, `valor_m2_medio`, `ticket_medio`, `vgv_disponivel`, `absorcao_acumulada`, `meta_absorcao`
 
 > Lots are synthetic, laid out inside the registered boundary of subdivision 62 of the municipal subdivision layer (`tb_loteamentos`, the KML used as the map's reference layer), as many as its record lists.
 

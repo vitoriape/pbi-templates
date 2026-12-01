@@ -54,7 +54,7 @@ def client_report() -> dict:
         filters = [{"id": f["id"], "label": f["label"],
                     "options": [{"value": str(v), "count": c} for v, c in db.execute(f["options_sql"]).fetchall() if v is not None]}
                    for f in REPORT["filters"]]
-    pages = [{"name": p["name"], "visuals": [{k: v for k, v in visual.items() if k != "sql"} for visual in p["visuals"]]}
+    pages = [{"name": p["name"], "visuals": [{k: v for k, v in visual.items() if k not in ("sql", "extra_sql")} for visual in p["visuals"]]}
              for p in REPORT["pages"]]
     return {key: REPORT[key] for key in ("title", "subtitle", "core", "coreLabel", "layout", "kicker", "theme")} | {"filters": filters, "pages": pages}
 
@@ -92,8 +92,9 @@ class Handler(BaseHTTPRequestHandler):
             selected = {k: v[0] for k, v in args.items() if k in FILTER_IDS and v and v[0]}
             with connect() as db:
                 latest = run(db, REPORT["latest_sql"], selected)
-                return self.json({"latest": latest[0][0] if latest else None,
-                                  "visuals": {v["id"]: run(db, v["sql"], selected) for v in page["visuals"]}})
+                visuals = {v["id"]: run(db, v["sql"], selected) for v in page["visuals"]}
+                extras = {v["id"]: run(db, v["extra_sql"], selected) for v in page["visuals"] if v.get("extra_sql")}
+                return self.json({"latest": latest[0][0] if latest else None, "visuals": visuals, "extras": extras})
         self.json({"error": "not found"}, HTTPStatus.NOT_FOUND)
 
 

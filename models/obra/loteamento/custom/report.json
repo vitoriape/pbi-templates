@@ -51,7 +51,8 @@
       "band": "#2f3a46",
       "onChrome": "#ffffff",
       "sidebar": "#2f3a46"
-    }
+    },
+    "font": "Archivo"
   },
   "latest_sql": "SELECT MAX(data_venda) FROM lotes",
   "filters": [
@@ -85,43 +86,49 @@
           "kind": "kpis",
           "title": "",
           "span": 1,
-          "sql": "SELECT COUNT(*), SUM(status = 'Vendido'), AVG(status = 'Vendido'), SUM(valor_total), SUM(CASE WHEN status = 'Vendido' THEN valor_total END), SUM(area_m2), SUM(status = 'Disponível'), SUM(valor_total) / SUM(area_m2), SUM(CASE WHEN status = 'Vendido' THEN valor_total END) / SUM(valor_total) FROM lotes",
+          "sql": "SELECT SUM(status = 'Vendido'), AVG(status = 'Vendido'), SUM(CASE WHEN status = 'Vendido' THEN valor_total END), SUM(CASE WHEN status = 'Vendido' THEN valor_total END) / SUM(status = 'Vendido'), SUM(status = 'Disponível'), COUNT(*), MIN(40, ((CAST(strftime('%Y', MAX(data_venda)) AS INTEGER) - 2024) * 12 + CAST(strftime('%m', MAX(data_venda)) AS INTEGER))) * 0.025, SUM(CASE WHEN status = 'Vendido' THEN valor_total END) / SUM(valor_total), SUM(CASE WHEN status = 'Vendido' THEN valor_total END) / SUM(CASE WHEN status = 'Vendido' THEN area_m2 END), SUM(CASE WHEN status = 'Disponível' THEN valor_total END) FROM lotes",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, COUNT(*) AS v FROM lotes WHERE data_venda IS NOT NULL GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT k, SUM(v) OVER (ORDER BY k) AS v FROM (SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, SUM(valor_total) AS v FROM lotes WHERE data_venda IS NOT NULL GROUP BY k)) ORDER BY i, k",
           "options": {
             "items": [
               {
-                "label": "Lotes",
+                "label": "Lotes vendidos",
                 "fmt": "#,0",
-                "note": "{} m²",
+                "note": "de {} lotes",
                 "note_fmt": "#,0",
-                "icon": "grid"
-              },
-              {
-                "label": "Vendidos",
-                "fmt": "#,0",
-                "note": "{} disponíveis",
-                "note_fmt": "#,0",
-                "icon": "check"
+                "icon": "check",
+                "chart": "columns"
               },
               {
                 "label": "Vendido",
                 "fmt": "0.0%",
-                "note": "dos lotes",
-                "note_fmt": null,
-                "icon": "percent"
-              },
-              {
-                "label": "VGV total",
-                "fmt": "R$ #,0",
-                "note": "{}/m² em média",
-                "note_fmt": "R$ #,0",
-                "icon": "money"
+                "note": "meta de {} até hoje",
+                "note_fmt": "0%",
+                "icon": "percent",
+                "chart": "bar"
               },
               {
                 "label": "VGV vendido",
                 "fmt": "R$ #,0",
-                "note": "{} do VGV",
+                "note": "{} do VGV total",
                 "note_fmt": "0%",
-                "icon": "trend"
+                "icon": "trend",
+                "chart": "spark"
+              },
+              {
+                "label": "Ticket médio",
+                "fmt": "R$ #,0",
+                "note": "{} por m²",
+                "note_fmt": "R$ #,0",
+                "icon": "money",
+                "chart": null
+              },
+              {
+                "label": "Em estoque",
+                "fmt": "#,0",
+                "note": "{} em VGV disponível",
+                "note_fmt": "R$ #,0",
+                "icon": "grid",
+                "chart": null
               }
             ]
           }
@@ -132,6 +139,7 @@
           "title": "Mapa de lotes",
           "span": 2,
           "sql": "SELECT longitude, latitude, status, 'Lote ' || lote, poligono, json_array(json_array('Quadra', quadra, ''), json_array('Área', area_m2, '#,0 m²'), json_array('Frente', frente_m, '#,0.0 m'), json_array('Valor', valor_total, 'R$ #,0'), json_array('Venda', data_venda, '')), 'lotes' FROM lotes UNION ALL SELECT longitude, latitude, zona, nome, poligono, json_array(json_array('Área', area_m2, '#,0 m²')), 'areas' FROM tb_areas UNION ALL SELECT NULL, NULL, situacao, codigo || '. ' || nome, poligono, json_array(json_array('Situação', situacao, ''), json_array('Fechamento', fechamento, ''), json_array('Tipologia', tipologia, ''), json_array('Alvará', ano_alvara, '0'), json_array('Lotes no cadastro', lotes_cadastro, '#,0')), 'referencia' FROM tb_loteamentos",
+          "extra_sql": null,
           "options": {
             "colours": {
               "Vendido": "#3f8f5a",
@@ -153,11 +161,33 @@
           }
         },
         {
+          "id": "absorcao",
+          "kind": "timeseries",
+          "title": "Absorção de vendas",
+          "span": 1,
+          "sql": "SELECT CAST(strftime('%Y%m', d) AS INTEGER), substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', d) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', d), 3, 2), (SELECT COUNT(*) FROM lotes WHERE status = 'Vendido' AND data_venda < date(d, '+1 month')) * 1.0 / (SELECT COUNT(*) FROM lotes), MIN(1, ((strftime('%Y', d) - 2024) * 12 + strftime('%m', d)) * 0.025) FROM (WITH RECURSIVE m(d) AS (SELECT '2024-01-01' UNION ALL SELECT date(d, '+1 month') FROM m WHERE d < '2025-12-01') SELECT d FROM m)",
+          "extra_sql": null,
+          "options": {
+            "series": [
+              {
+                "name": "Vendido acumulado",
+                "kind": "line"
+              },
+              {
+                "name": "Meta (2,5% ao mês)",
+                "kind": "line"
+              }
+            ],
+            "fmt": "0%"
+          }
+        },
+        {
           "id": "status",
           "kind": "donut",
-          "title": "Lotes por situação",
+          "title": "Situação dos lotes",
           "span": 1,
           "sql": "SELECT status, COUNT(*) FROM lotes GROUP BY status",
+          "extra_sql": null,
           "options": {
             "fmt": "#,0",
             "center": "lotes",
@@ -166,63 +196,6 @@
               "Reservado": "#e2b354",
               "Disponível": "#7d8a99"
             }
-          }
-        },
-        {
-          "id": "vendas",
-          "kind": "timeseries",
-          "title": "VGV vendido por mês",
-          "span": 1,
-          "sql": "SELECT CAST(strftime('%Y%m', data_venda) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data_venda) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data_venda), 3, 2) AS l, SUM(valor_total) FROM lotes WHERE data_venda IS NOT NULL GROUP BY k",
-          "options": {
-            "series": [
-              {
-                "name": "VGV vendido",
-                "kind": "bar"
-              }
-            ],
-            "fmt": "R$ #,0"
-          }
-        },
-        {
-          "id": "quadras",
-          "kind": "table",
-          "title": "Vendas por quadra",
-          "span": 2,
-          "sql": "SELECT quadra, SUM(valor_total), COUNT(*), SUM(status = 'Vendido'), AVG(status = 'Vendido'), AVG(area_m2), SUM(valor_total) / SUM(area_m2) FROM lotes GROUP BY quadra",
-          "options": {
-            "groups": [
-              {
-                "label": "Quadra"
-              }
-            ],
-            "values": [
-              {
-                "label": "VGV",
-                "fmt": "R$ #,0"
-              },
-              {
-                "label": "Lotes",
-                "fmt": "#,0"
-              },
-              {
-                "label": "Vendidos",
-                "fmt": "#,0"
-              },
-              {
-                "label": "Vendido",
-                "fmt": "0%"
-              },
-              {
-                "label": "Área média",
-                "fmt": "#,0 m²"
-              },
-              {
-                "label": "R$/m²",
-                "fmt": "R$ #,0"
-              }
-            ],
-            "top": null
           }
         }
       ]

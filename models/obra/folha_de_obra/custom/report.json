@@ -51,7 +51,8 @@
       "band": "#2f3a46",
       "onChrome": "#ffffff",
       "sidebar": "#2f3a46"
-    }
+    },
+    "font": "Archivo"
   },
   "latest_sql": "SELECT MAX(semana) FROM folha",
   "filters": [
@@ -98,6 +99,7 @@
           "title": "",
           "span": 1,
           "sql": "SELECT SUM(total), (SUM(total_diaria) + SUM(hora_extra)), SUM(dias_trabalhados), (SUM(total_diaria) + SUM(hora_extra)) / SUM(dias_trabalhados), COUNT(DISTINCT colaborador), (SUM(total_diaria) + SUM(hora_extra)) / SUM(total) FROM folha",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, SUM(total) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, SUM(total_diaria) + SUM(hora_extra) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, SUM(dias_trabalhados) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, (SUM(total_diaria) + SUM(hora_extra)) / SUM(dias_trabalhados) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, COUNT(DISTINCT colaborador) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) ORDER BY i, k",
           "options": {
             "items": [
               {
@@ -105,35 +107,40 @@
                 "fmt": "R$ #,0",
                 "note": "todos os custos da folha",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Mão de obra",
                 "fmt": "R$ #,0",
                 "note": "{} do total",
                 "note_fmt": "0%",
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               },
               {
                 "label": "Dias trabalhados",
                 "fmt": "#,0",
                 "note": "diárias pagas",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               },
               {
                 "label": "Custo médio por dia",
                 "fmt": "R$ #,0.00",
                 "note": "mão de obra por diária",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Colaboradores",
                 "fmt": "#,0",
                 "note": "distintos no período",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               }
             ]
           }
@@ -144,6 +151,7 @@
           "title": "Custo mensal",
           "span": 1,
           "sql": "SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', semana) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', semana), 3, 2) AS l, (SUM(total_diaria) + SUM(hora_extra)), SUM(total) - (SUM(total_diaria) + SUM(hora_extra)) FROM folha GROUP BY k",
+          "extra_sql": null,
           "options": {
             "series": [
               {
@@ -164,6 +172,7 @@
           "title": "Total por projeto",
           "span": 1,
           "sql": "SELECT projeto, SUM(total) FROM folha GROUP BY projeto",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "top": null,
@@ -176,6 +185,7 @@
           "title": "Mão de obra por função",
           "span": 1,
           "sql": "SELECT funcao, (SUM(total_diaria) + SUM(hora_extra)) FROM folha GROUP BY funcao",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "top": null,
@@ -188,6 +198,7 @@
           "title": "Tipo de pagamento",
           "span": 1,
           "sql": "SELECT tipo_pagamento, SUM(total) FROM folha GROUP BY tipo_pagamento",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "center": "total",
@@ -205,6 +216,7 @@
           "title": "",
           "span": 1,
           "sql": "SELECT SUM(material), SUM(alimentacao), SUM(combustivel), SUM(impostos), SUM(hora_extra) FROM folha",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, SUM(material) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, SUM(alimentacao) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, SUM(combustivel) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, SUM(impostos) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', semana) AS INTEGER) AS k, SUM(hora_extra) AS v FROM folha WHERE semana IS NOT NULL GROUP BY k) ORDER BY i, k",
           "options": {
             "items": [
               {
@@ -212,35 +224,40 @@
                 "fmt": "R$ #,0",
                 "note": "compras na obra",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               },
               {
                 "label": "Alimentação",
                 "fmt": "R$ #,0",
                 "note": "refeições",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Combustível",
                 "fmt": "R$ #,0",
                 "note": "deslocamentos",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Impostos",
                 "fmt": "R$ #,0",
                 "note": "encargos",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               },
               {
                 "label": "Hora extra",
                 "fmt": "R$ #,0",
                 "note": "adicional",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               }
             ]
           }
@@ -251,6 +268,7 @@
           "title": "Custos por centro de custos",
           "span": 1,
           "sql": "SELECT cc_superior, centro_custos, SUM(total), (SUM(total_diaria) + SUM(hora_extra)), SUM(material), SUM(dias_trabalhados) FROM folha GROUP BY cc_superior, centro_custos",
+          "extra_sql": null,
           "options": {
             "groups": [
               {
@@ -287,6 +305,7 @@
           "title": "Maiores custos por colaborador",
           "span": 1,
           "sql": "SELECT colaborador, funcao, SUM(total), SUM(dias_trabalhados), (SUM(total_diaria) + SUM(hora_extra)) / SUM(dias_trabalhados) FROM folha GROUP BY colaborador, funcao",
+          "extra_sql": null,
           "options": {
             "groups": [
               {

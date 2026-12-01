@@ -51,7 +51,8 @@
       "band": "#3b2418",
       "onChrome": "#ffffff",
       "sidebar": "#3b2418"
-    }
+    },
+    "font": "Barlow"
   },
   "latest_sql": "SELECT MAX(data) FROM indicador",
   "filters": [
@@ -100,6 +101,7 @@
           "title": "",
           "span": 1,
           "sql": "SELECT (SELECT vlr_real FROM indicador ORDER BY data DESC LIMIT 1), (SELECT vlr_dolar FROM indicador ORDER BY data DESC LIMIT 1), (SELECT vlr_atual FROM cambio ORDER BY data DESC LIMIT 1), (SELECT vlr_real FROM indicador ORDER BY data DESC LIMIT 1) / (SELECT vlr_real FROM indicador ORDER BY data LIMIT 1) - 1, (SELECT AVG(vlr_real) FROM indicador), (SELECT vlr_real FROM indicador ORDER BY data LIMIT 1)",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, AVG(vlr_real) AS v FROM indicador WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, AVG(vlr_dolar) AS v FROM indicador WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 2 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, AVG(vlr_atual) AS v FROM cambio WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 4 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, AVG(vlr_real) AS v FROM indicador WHERE data IS NOT NULL GROUP BY k) ORDER BY i, k",
           "options": {
             "items": [
               {
@@ -107,35 +109,40 @@
                 "fmt": "R$ #,0.00",
                 "note": "R$ por arroba",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Arroba em dólar",
                 "fmt": "US$ #,0.00",
                 "note": "US$ por arroba",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Dólar",
                 "fmt": "R$ #,0.0000",
                 "note": "taxa de referência",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "spark"
               },
               {
                 "label": "Variação no período",
                 "fmt": "+0.0%;-0.0%;0.0%",
                 "note": "desde {}",
                 "note_fmt": "R$ #,0.00",
-                "icon": null
+                "icon": null,
+                "chart": null
               },
               {
                 "label": "Média do período",
                 "fmt": "R$ #,0.00",
                 "note": "R$ por arroba",
                 "note_fmt": null,
-                "icon": null
+                "icon": null,
+                "chart": "columns"
               }
             ]
           }
@@ -146,6 +153,7 @@
           "title": "Arroba do boi gordo · média mensal",
           "span": 1,
           "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, AVG(vlr_real) FROM indicador GROUP BY k",
+          "extra_sql": null,
           "options": {
             "series": [
               {
@@ -162,6 +170,7 @@
           "title": "Dólar · média mensal",
           "span": 1,
           "sql": "SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, AVG(vlr_atual) FROM cambio GROUP BY k",
+          "extra_sql": null,
           "options": {
             "series": [
               {
@@ -178,6 +187,7 @@
           "title": "Preço médio por categoria (R$/@)",
           "span": 1,
           "sql": "SELECT tipo, AVG(vlr_medio) FROM regional GROUP BY tipo",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0.00",
             "top": null,
@@ -190,6 +200,7 @@
           "title": "Faixa de preços por categoria",
           "span": 1,
           "sql": "SELECT tipo, AVG(vlr_medio), AVG(vlr_minimo), AVG(vlr_maximo) FROM regional GROUP BY tipo",
+          "extra_sql": null,
           "options": {
             "groups": [
               {

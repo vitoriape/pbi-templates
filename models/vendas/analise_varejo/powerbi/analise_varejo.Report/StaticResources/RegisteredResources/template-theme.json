@@ -15,19 +15,24 @@
   "tableAccent": "#5b2a86",
   "textClasses": {
     "title": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Trebuchet MS",
       "fontSize": 12,
       "color": "#1d1b2e"
     },
     "callout": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Trebuchet MS",
       "fontSize": 26,
       "color": "#1d1b2e"
     },
     "label": {
-      "fontFace": "Segoe UI",
+      "fontFace": "Trebuchet MS",
       "fontSize": 11,
       "color": "#504d66"
+    },
+    "header": {
+      "fontFace": "Trebuchet MS",
+      "fontSize": 12,
+      "color": "#1d1b2e"
     }
   },
   "visualStyles": {

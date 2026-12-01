@@ -55,6 +55,33 @@ table Medidas
 		formatString: R$ #,0.00
 		lineageTag: ac32ce2b-406f-5fe9-9463-cb4e4cbd3e39
 
+	measure ticket_medio = ```
+			DIVIDE([vgv_vendido], [vendidos])
+			```
+		formatString: R$ #,0
+		lineageTag: b7a016fa-326e-562a-8ebf-7cc2fdebc5ed
+
+	measure vgv_disponivel = ```
+			CALCULATE([vgv], 'tb_lotes'[status] = "Disponível")
+			```
+		formatString: R$ #,0
+		lineageTag: ad7b5955-f722-52ad-9740-3e6f455656b4
+
+	measure absorcao_acumulada = ```
+			VAR _d = MAX('calendario'[data])
+			RETURN DIVIDE(CALCULATE([vendidos], 'calendario'[data] <= _d, REMOVEFILTERS('calendario')), CALCULATE([lotes], REMOVEFILTERS('calendario')))
+			```
+		formatString: 0%
+		lineageTag: 9dfe9a18-776c-56b4-96a0-784da504fdf2
+
+	measure meta_absorcao = ```
+			VAR _inicio = MINX(ALL('calendario'), 'calendario'[data])
+			VAR _d = MAX('calendario'[data])
+			RETURN MIN(1, ((YEAR(_d) - YEAR(_inicio)) * 12 + MONTH(_d)) * 0.025)
+			```
+		formatString: 0%
+		lineageTag: abec90a1-d95e-53b9-a1f0-1ffa63e8ed61
+
 	column Medidas
 		dataType: string
 		isHidden

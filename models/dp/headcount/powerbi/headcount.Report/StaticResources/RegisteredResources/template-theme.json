@@ -15,12 +15,12 @@
   "tableAccent": "#1f7a8c",
   "textClasses": {
     "title": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Segoe UI",
       "fontSize": 12,
       "color": "#1c2830"
     },
     "callout": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Segoe UI",
       "fontSize": 26,
       "color": "#1c2830"
     },
@@ -28,6 +28,11 @@
       "fontFace": "Segoe UI",
       "fontSize": 11,
       "color": "#4c5b66"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#1c2830"
     }
   },
   "visualStyles": {

@@ -51,7 +51,8 @@
       "band": "#3f1d5e",
       "onChrome": "#ffffff",
       "sidebar": "#4a2170"
-    }
+    },
+    "font": "Poppins"
   },
   "latest_sql": "SELECT MAX(data) FROM vendas",
   "filters": [
@@ -120,6 +121,7 @@
           "title": "",
           "span": 1,
           "sql": "SELECT SUM(valor_liquido), SUM(valor_liquido) - SUM(custo_total), (SUM(valor_liquido) - SUM(custo_total)) / SUM(valor_liquido), SUM(valor_liquido) / SUM(quantidade), (SELECT SUM(valor_liquido) FROM vendas_todas WHERE strftime('%Y', data) = (SELECT MAX(strftime('%Y', data)) FROM vendas)) * 1.0 / (SELECT SUM(valor_liquido) FROM vendas_todas WHERE strftime('%Y', data) = CAST((SELECT MAX(strftime('%Y', data)) FROM vendas) - 1 AS TEXT)) - 1, SUM(quantidade), (SELECT SUM(valor_liquido) FROM vendas_todas WHERE strftime('%Y', data) = CAST((SELECT MAX(strftime('%Y', data)) FROM vendas) - 1 AS TEXT)) FROM vendas",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(valor_liquido) AS v FROM vendas WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(valor_liquido) - SUM(custo_total) AS v FROM vendas WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 3 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(valor_liquido) / SUM(quantidade) AS v FROM vendas WHERE data IS NOT NULL GROUP BY k) ORDER BY i, k",
           "options": {
             "items": [
               {
@@ -127,35 +129,40 @@
                 "fmt": "R$ #,0",
                 "note": "{} unidades",
                 "note_fmt": "#,0",
-                "icon": "money"
+                "icon": "money",
+                "chart": "spark"
               },
               {
                 "label": "Margem",
                 "fmt": "R$ #,0",
                 "note": "vendas líquidas menos custo",
                 "note_fmt": null,
-                "icon": "trend"
+                "icon": "trend",
+                "chart": "spark"
               },
               {
                 "label": "Margem %",
                 "fmt": "0.0%",
                 "note": "sobre vendas líquidas",
                 "note_fmt": null,
-                "icon": "percent"
+                "icon": "percent",
+                "chart": "bar"
               },
               {
                 "label": "Preço médio",
                 "fmt": "R$ #,0.00",
                 "note": "por unidade",
                 "note_fmt": null,
-                "icon": "money"
+                "icon": "money",
+                "chart": "spark"
               },
               {
                 "label": "Vs. ano anterior",
                 "fmt": "+0.0%;-0.0%;0.0%",
                 "note": "último ano contra {}",
                 "note_fmt": "R$ #,0",
-                "icon": "calendar"
+                "icon": "calendar",
+                "chart": null
               }
             ]
           }
@@ -166,6 +173,7 @@
           "title": "Vendas líquidas e ano anterior",
           "span": 1,
           "sql": "SELECT c.k, c.l, c.atual, p.anterior FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, substr('janfevmarabrmaijunjulagosetoutnovdez', (CAST(strftime('%m', data) AS INTEGER) - 1) * 3 + 1, 3) || '/' || substr(strftime('%Y', data), 3, 2) AS l, SUM(valor_liquido) AS atual FROM vendas GROUP BY k) c LEFT JOIN (SELECT CAST(strftime('%Y%m', data) AS INTEGER) + 100 AS k, SUM(valor_liquido) AS anterior FROM vendas_todas GROUP BY 1) p ON p.k = c.k",
+          "extra_sql": null,
           "options": {
             "series": [
               {
@@ -186,6 +194,7 @@
           "title": "Vendas por categoria",
           "span": 1,
           "sql": "SELECT p.categoria, SUM(v.valor_liquido) FROM vendas v JOIN produtos p USING (id_produto) GROUP BY p.categoria",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "top": null,
@@ -198,6 +207,7 @@
           "title": "Vendas por região",
           "span": 1,
           "sql": "SELECT l.regiao, SUM(v.valor_liquido) FROM vendas v JOIN lojas l USING (id_loja) GROUP BY l.regiao",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "center": "vendas",
@@ -210,6 +220,7 @@
           "title": "Top 10 produtos",
           "span": 1,
           "sql": "SELECT p.produto, SUM(v.valor_liquido) FROM vendas v JOIN produtos p USING (id_produto) GROUP BY p.produto",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "top": 10,
@@ -227,6 +238,7 @@
           "title": "",
           "span": 1,
           "sql": "SELECT SUM(v.valor_bruto), SUM(v.desconto), SUM(CASE WHEN r.tipo <> 'Sem promoção' THEN v.valor_liquido END) / SUM(v.valor_liquido), (SUM(v.valor_liquido) - SUM(v.custo_total)) / SUM(v.valor_liquido), SUM(v.desconto) / SUM(v.valor_bruto) FROM vendas v JOIN produtos p USING (id_produto) JOIN lojas l USING (id_loja) JOIN promocoes r USING (id_promocao)",
+          "extra_sql": "SELECT 0 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(valor_bruto) AS v FROM vendas WHERE data IS NOT NULL GROUP BY k) UNION ALL SELECT 1 AS i, k, v FROM (SELECT CAST(strftime('%Y%m', data) AS INTEGER) AS k, SUM(desconto) AS v FROM vendas WHERE data IS NOT NULL GROUP BY k) ORDER BY i, k",
           "options": {
             "items": [
               {
@@ -234,28 +246,32 @@
                 "fmt": "R$ #,0",
                 "note": "antes de descontos",
                 "note_fmt": null,
-                "icon": "money"
+                "icon": "money",
+                "chart": "spark"
               },
               {
                 "label": "Descontos",
                 "fmt": "R$ #,0",
                 "note": "{} das vendas brutas",
                 "note_fmt": "0.0%",
-                "icon": "percent"
+                "icon": "percent",
+                "chart": "columns"
               },
               {
                 "label": "Com promoção",
                 "fmt": "0.0%",
                 "note": "das vendas líquidas",
                 "note_fmt": null,
-                "icon": "check"
+                "icon": "check",
+                "chart": "bar"
               },
               {
                 "label": "Margem %",
                 "fmt": "0.0%",
                 "note": "após descontos",
                 "note_fmt": null,
-                "icon": "percent"
+                "icon": "percent",
+                "chart": "bar"
               }
             ]
           }
@@ -266,6 +282,7 @@
           "title": "Vendas por promoção",
           "span": 1,
           "sql": "SELECT r.promocao, SUM(v.valor_liquido) FROM vendas v JOIN produtos p USING (id_produto) JOIN lojas l USING (id_loja) JOIN promocoes r USING (id_promocao) GROUP BY r.promocao",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "top": null,
@@ -278,6 +295,7 @@
           "title": "Tipo de promoção",
           "span": 1,
           "sql": "SELECT r.tipo, SUM(v.valor_liquido) FROM vendas v JOIN produtos p USING (id_produto) JOIN lojas l USING (id_loja) JOIN promocoes r USING (id_promocao) GROUP BY r.tipo",
+          "extra_sql": null,
           "options": {
             "fmt": "R$ #,0",
             "center": "vendas",
@@ -290,6 +308,7 @@
           "title": "Resultado por promoção",
           "span": 2,
           "sql": "SELECT r.promocao, r.tipo, SUM(v.valor_liquido), SUM(v.desconto), SUM(v.quantidade), (SUM(v.valor_liquido) - SUM(v.custo_total)) / SUM(v.valor_liquido) FROM vendas v JOIN produtos p USING (id_produto) JOIN lojas l USING (id_loja) JOIN promocoes r USING (id_promocao) GROUP BY r.promocao, r.tipo",
+          "extra_sql": null,
           "options": {
             "groups": [
               {

@@ -15,19 +15,24 @@
   "tableAccent": "#3e5a2b",
   "textClasses": {
     "title": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "DIN",
       "fontSize": 12,
       "color": "#2a2119"
     },
     "callout": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "DIN",
       "fontSize": 26,
       "color": "#2a2119"
     },
     "label": {
-      "fontFace": "Segoe UI",
+      "fontFace": "DIN",
       "fontSize": 11,
       "color": "#5c5145"
+    },
+    "header": {
+      "fontFace": "DIN",
+      "fontSize": 12,
+      "color": "#2a2119"
     }
   },
   "visualStyles": {

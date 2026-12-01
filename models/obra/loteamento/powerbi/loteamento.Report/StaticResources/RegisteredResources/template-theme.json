@@ -15,19 +15,24 @@
   "tableAccent": "#c97a1c",
   "textClasses": {
     "title": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Bahnschrift",
       "fontSize": 12,
       "color": "#22272e"
     },
     "callout": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Bahnschrift",
       "fontSize": 26,
       "color": "#22272e"
     },
     "label": {
-      "fontFace": "Segoe UI",
+      "fontFace": "Bahnschrift",
       "fontSize": 11,
       "color": "#525a64"
+    },
+    "header": {
+      "fontFace": "Bahnschrift",
+      "fontSize": 12,
+      "color": "#22272e"
     }
   },
   "visualStyles": {
