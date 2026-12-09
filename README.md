@@ -1,6 +1,7 @@
-# Power BI Templates <img src="assets/logo.svg" height="48" align="right" alt="Power BI Templates"/>
+# Power BI Templates <img src="assets/project-icon.svg" width="48" height="48" align="right" alt="Power BI Templates"/>
 
 ![Project](https://img.shields.io/badge/project-pbi--templates-475569?style=flat-square&logo=github&logoColor=white) ![Power BI](https://img.shields.io/badge/Power_BI-PBIP_%2B_TMDL-F2C811?logo=powerbi&logoColor=black) ![Custom](https://img.shields.io/badge/custom-HTML_%2B_CSS_%2B_JS-E34F26?logo=html5&logoColor=white) ![Server](https://img.shields.io/badge/server-Python-3776AB?logo=python&logoColor=white) ![Banco](https://img.shields.io/badge/banco-SQLite-003B57?logo=sqlite&logoColor=white)
+
 
 <details>
 <summary><strong>☰ Index</strong></summary>
@@ -116,8 +117,6 @@ models/<core>/<project>/
 
 ## Agro
 
-<details>
-<summary><strong>Resultado da Desmama</strong> · Operacional · Weaning results: herd size, calves sold at weaning, revenue against target, average weight and losses.</summary>
 
 <br>
 
@@ -178,10 +177,6 @@ erDiagram
 
 **Measures:** `rebanho`, `desmamados`, `faturamento`, `meta_faturamento`, `peso_medio`, `preco_medio_kg`, `baixas`, `mortalidade`, `meta_desmame`, `atingimento_faturamento`, `meta_peso_venda`, `desmames_pendentes`, `dias_atraso`
 
-</details>
-
-<details>
-<summary><strong>Cotações da Arroba</strong> · Operacional · Cattle price tracking: daily arroba indicator in BRL and USD, exchange rate and weekly regional prices by category.</summary>
 
 <br>
 
@@ -231,10 +226,6 @@ erDiagram
 
 **Measures:** `arroba_atual`, `arroba_atual_usd`, `dolar_atual`, `arroba_media`, `dolar_medio`, `arroba_inicial`, `variacao_periodo`, `regional_minimo`, `regional_medio`, `regional_maximo`, `arroba_maxima`, `data_arroba_maxima`
 
-</details>
-
-<details>
-<summary><strong>Inventário Bovino</strong> · Operacional · Herd inventory: head count and animal units by property, category, breed and ownership regime, with stocking rate.</summary>
 
 <br>
 
@@ -288,10 +279,6 @@ erDiagram
 
 **Measures:** `cabecas`, `ua_total`, `area_total`, `lotacao`, `pct_parceria`, `peso_medio`, `cabecas_mensal`, `lotacao_limite`, `participacao_maior_categoria`
 
-</details>
-
-<details>
-<summary><strong>Resultado da Estação de Monta</strong> · Operacional · Breeding-season results: cows exposed, pregnancy rate by protocol and category, calvings and birth weight.</summary>
 
 <br>
 
@@ -355,12 +342,9 @@ erDiagram
 
 **Measures:** `expostas`, `prenhes`, `taxa_prenhez`, `partos`, `nascidos_vivos`, `taxa_natalidade`, `peso_nascer`, `meta_taxa_prenhez`, `desvio_meta_prenhez`, `vazias`
 
-</details>
 
 ## Departamento Pessoal
 
-<details>
-<summary><strong>Headcount</strong> · Painel · People analytics: headcount over time, hires and exits, turnover, salaries and workforce profile by unit.</summary>
 
 <br>
 
@@ -414,12 +398,9 @@ erDiagram
 
 > Headcount is measured at the last date of the selected period; the calendar is not related to the employee table, so each measure reads the period dates itself.
 
-</details>
 
 ## Obra
 
-<details>
-<summary><strong>Folha de Obra</strong> · Operacional · Construction-site payroll: weekly labour cost, overtime and site expenses by project, cost centre, role and payment type.</summary>
 
 <br>
 
@@ -476,7 +457,6 @@ erDiagram
 
 **Measures:** `total_geral`, `mao_de_obra`, `demais_custos`, `dias_trabalhados`, `custo_medio_dia`, `colaboradores`, `material`, `alimentacao`, `combustivel`, `impostos`, `hora_extra`, `pct_hora_extra`, `limite_hora_extra`, `pct_mao_de_obra`, `participacao_maior_funcao`
 
-</details>
 
 <details>
 <summary><strong>Loteamento</strong> · Resultado · Land subdivision results: lots and common areas on the municipal subdivision layer, sales pace against target and stock, buyer profile, brokers, payment plans and receivables.</summary>
@@ -580,8 +560,6 @@ erDiagram
 
 ## Vendas
 
-<details>
-<summary><strong>Balanço Anual de Vendas</strong> · Painel · Annual sales balance: revenue against monthly store targets, profit and margin, top products and category mix.</summary>
 
 <br>
 
@@ -642,7 +620,6 @@ erDiagram
 
 > Targets are set per store and month, so the category filter changes revenue but not the target.
 
-</details>
 
 <details>
 <summary><strong>Análise de Varejo</strong> · Painel · Retail analysis on a star schema: net sales, margin and year-over-year change by product, store and region, plus promotions.</summary>
@@ -724,8 +701,6 @@ erDiagram
 
 ## Shopping Center
 
-<details>
-<summary><strong>Resultado do Shopping</strong> · Resultado · Shopping center result: NOI against target, gross and net delinquency with the largest offenders, and utilities against target.</summary>
 
 <br>
 
@@ -788,10 +763,6 @@ erDiagram
 
 **Measures:** `receita`, `despesa`, `noi`, `receita_meta`, `despesa_meta`, `noi_meta`, `margem_noi`, `atingimento_noi`, `noi_ano_anterior`, `faturado`, `em_aberto`, `em_aberto_liquido`, `inad_bruta`, `inad_liquida`, `meta_inad_liquida`, `energia`, `energia_meta`, `agua`, `agua_meta`, `energia_vs_meta`, `agua_vs_meta`
 
-</details>
-
-<details>
-<summary><strong>Público do Wi-Fi</strong> · Painel · Wi-Fi audience: unique and new users, age, sex and device, catchment areas on a map with penetration, and visit times.</summary>
 
 <br>
 
@@ -846,10 +817,6 @@ erDiagram
 
 > Users are pseudonymous identifiers; no personal document is stored.
 
-</details>
-
-<details>
-<summary><strong>Ordens de Serviço</strong> · Operacional · Work orders: volume and status, on-time completion by sector against target, late orders to act on, and authorised people.</summary>
 
 <br>
 
@@ -906,7 +873,6 @@ erDiagram
 
 > People and documents are fictitious and masked; no real identification is stored.
 
-</details>
 
 ## Corporativo
 
@@ -993,8 +959,6 @@ erDiagram
 
 </details>
 
-<details>
-<summary><strong>Demonstrativo de Resultado</strong> · Resultado · Cash-basis income statement: revenue, expenses, gross and net result, the statement by cash group, cost centres and projects.</summary>
 
 <br>
 
@@ -1040,9 +1004,3 @@ erDiagram
 ```
 
 **Measures:** `receita`, `despesa`, `resultado_bruto`, `resultado_liquido`, `mutuos_aportes`, `margem_bruta`, `margem_liquida`, `peso_despesa`, `valor`, `pct_receita`
-
-</details>
-
----
-
-© 2026 Power BI Templates · Todos os direitos reservados
